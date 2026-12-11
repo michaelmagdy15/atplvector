@@ -3,7 +3,7 @@ import { AuthStatus, View, User } from './types';
 import { GamificationProvider } from './context/GamificationContext';
 import { auth, db, doc, collection } from './lib/firebase';
 import { signInWithCustomToken } from 'firebase/auth';
-import { useUser, useAuth } from '@clerk/clerk-react';
+import { useUser, useAuth, AuthenticateWithRedirectCallback } from '@clerk/clerk-react';
 import { getDoc, setDoc, updateDoc, getDocs, increment, onSnapshot, query, where } from 'firebase/firestore';
 import { AnimatePresence } from 'framer-motion';
 import AnimatedPageWrapper from './components/AnimatedPageWrapper';
@@ -58,6 +58,8 @@ const App: React.FC = () => {
     const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
     const [unlockModalOpen, setUnlockModalOpen] = useState(false);
     const [devBypassed, setDevBypassed] = useState(() => localStorage.getItem('atpl_dev_bypass') === 'true');
+    const isSsoCallback =
+        typeof window !== 'undefined' && window.location.pathname.startsWith('/sso-callback');
     const [cheatsheetOpen, setCheatsheetOpen] = useState(false);
 
     useEffect(() => {
@@ -313,6 +315,10 @@ const App: React.FC = () => {
             const profileSnap = await getDoc(profileRef);
             let profile = profileSnap.data() as any;
 
+            const clerkFullName =
+                clerkUser?.fullName?.trim() ||
+                [clerkUser?.firstName, clerkUser?.lastName].filter(Boolean).join(' ').trim();
+
             // Auto-create profile if missing (Self-healing for existing users)
             if (!profile) {
                 console.log("Profile missing, creating new profile with trial access...");
@@ -321,7 +327,7 @@ const App: React.FC = () => {
                 profile = {
                     id: uid,
                     email: email,
-                    full_name: vipAccount?.fullName || preProvisionedProfile?.full_name || 'Pilot',
+                    full_name: vipAccount?.fullName || preProvisionedProfile?.full_name || clerkFullName || 'Pilot',
                     study_seconds: 0,
                     trial_start_date: trialStartDate,
                     trial_subjects: TRIAL_SUBJECTS,
@@ -345,10 +351,13 @@ const App: React.FC = () => {
                     await setDoc(subRef, { user_id: uid, plan: 'CUSTOM', status: 'inactive' });
                 }
             } else {
-                // If profile already exists, update current_device_id and ensure VIP name if generic
-                const updatedFullName = (vipAccount && (!profile.full_name || profile.full_name === 'Pilot'))
-                    ? vipAccount.fullName
-                    : profile.full_name;
+                // If profile already exists, update current_device_id and ensure VIP/Clerk name if generic
+                const updatedFullName =
+                    vipAccount && (!profile.full_name || profile.full_name === 'Pilot')
+                        ? vipAccount.fullName
+                        : clerkFullName && (!profile.full_name || profile.full_name === 'Pilot')
+                        ? clerkFullName
+                        : profile.full_name;
                 profile.full_name = updatedFullName;
                 await setDoc(profileRef, { full_name: updatedFullName, current_device_id: localDeviceId, last_active_at: nowIso, is_online: true, timezone: profile.timezone || detectedTz, country: profile.country || fallbackGeo.country, city: profile.city || fallbackGeo.city, country_code: profile.country_code || fallbackGeo.code }, { merge: true });
                 profile.current_device_id = localDeviceId;
@@ -725,6 +734,19 @@ const App: React.FC = () => {
         if (user.allowedSubjects?.includes('ALL')) return true;
         return user.allowedSubjects?.includes(code);
     };
+
+    if (isSsoCallback) {
+        return (
+            <div className="min-h-screen bg-[#030712] text-white flex flex-col items-center justify-center p-6 text-center">
+                <LoadingScreen />
+                <AuthenticateWithRedirectCallback
+                    signInForceRedirectUrl="/"
+                    signUpForceRedirectUrl="/"
+                    continueSignUpUrl="/"
+                />
+            </div>
+        );
+    }
 
     if (isLoading) {
         return <LoadingScreen />;

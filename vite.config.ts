@@ -71,7 +71,7 @@ export default defineConfig(({ mode }) => {
           clientsClaim: true,
           maximumFileSizeToCacheInBytes: 2 * 1024 * 1024,
           navigateFallback: '/',
-          navigateFallbackDenylist: [/^\/__\/auth/, /^\/api\//, /\/[^/?]+\.[a-z0-9]+$/i],
+          navigateFallbackDenylist: [/^\/__\/auth/, /^\/sso-callback/, /^\/api\//, /\/[^/?]+\.[a-z0-9]+$/i],
           runtimeCaching: [
             {
               // Route chunks + the vendor graph they pull in. Stale-while-revalidate

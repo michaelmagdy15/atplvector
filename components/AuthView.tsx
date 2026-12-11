@@ -159,16 +159,25 @@ const AuthView: React.FC<Props> = ({
     }
   };
 
+  const extractClerkError = (error: any, fallback: string): string =>
+    error?.errors?.[0]?.longMessage ||
+    error?.errors?.[0]?.message ||
+    error?.message ||
+    fallback;
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!signInLoaded) return;
+    if (!signInLoaded || !signIn) {
+      setErrorMsg('Authentication is still initializing. Please try again in a moment.');
+      return;
+    }
     setLoading(true);
     setErrorMsg('');
     setSuccessMsg('');
 
     try {
       const result = await signIn.create({
-        identifier: email,
+        identifier: email.trim(),
         password: password,
       });
       if (result.status === 'complete') {
@@ -179,25 +188,43 @@ const AuthView: React.FC<Props> = ({
       }
     } catch (error: any) {
       setLoading(false);
-      setErrorMsg(error.message || 'Invalid email or password.');
+      setErrorMsg(extractClerkError(error, 'Invalid email or password.'));
     }
   };
 
   const handleGoogleSignIn = async () => {
-    if (!signInLoaded) return;
     setLoading(true);
     setErrorMsg('');
     setSuccessMsg('');
 
     try {
-      await signIn.authenticateWithRedirect({
-        strategy: 'oauth_google',
-        redirectUrl: '/sso-callback',
-        redirectUrlComplete: '/',
-      });
+      const origin = window.location.origin;
+      if (view === 'SIGNUP') {
+        if (!signUpLoaded || !signUp) {
+          setErrorMsg('Authentication is still initializing. Please try again in a moment.');
+          setLoading(false);
+          return;
+        }
+        await signUp.authenticateWithRedirect({
+          strategy: 'oauth_google',
+          redirectUrl: `${origin}/sso-callback`,
+          redirectUrlComplete: `${origin}/`,
+        });
+      } else {
+        if (!signInLoaded || !signIn) {
+          setErrorMsg('Authentication is still initializing. Please try again in a moment.');
+          setLoading(false);
+          return;
+        }
+        await signIn.authenticateWithRedirect({
+          strategy: 'oauth_google',
+          redirectUrl: `${origin}/sso-callback`,
+          redirectUrlComplete: `${origin}/`,
+        });
+      }
     } catch (error: any) {
       setLoading(false);
-      setErrorMsg(error.message || 'Google sign-in failed. Please try again.');
+      setErrorMsg(extractClerkError(error, 'Google sign-in failed. Please try again.'));
     }
   };
 
@@ -207,39 +234,52 @@ const AuthView: React.FC<Props> = ({
     if (!agreeToTerms)
       return setErrorMsg('You must agree to the Terms, Privacy, and Refund Policies to sign up.');
     if (password !== confirmPassword) return setErrorMsg('Passwords do not match.');
-    if (passStrength < 3) return setErrorMsg('Password is too weak. Please use a stronger password.');
+    if (passStrength < 3) {
+      return setErrorMsg(
+        'Password is too weak. Use at least 8 characters with uppercase letters, numbers, or symbols.'
+      );
+    }
 
-    if (!signUpLoaded) return;
+    if (!signUpLoaded || !signUp) {
+      return setErrorMsg('Authentication service is still initializing. Please wait a moment and try again.');
+    }
     setLoading(true);
     setErrorMsg('');
     setSuccessMsg('');
 
     try {
       const initialStatus = 'FREE_TRIAL';
+      const cleanEmail = email.trim();
+      const nameParts = fullName.trim().split(/\s+/);
+      const firstName = nameParts[0] || '';
+      const lastName = nameParts.slice(1).join(' ');
 
-      sendAdminNotification(`New Signup Attempt (Clerk): ${email}`, {
-        email: email,
-        full_name: fullName,
+      sendAdminNotification(`New Signup Attempt (Clerk): ${cleanEmail}`, {
+        email: cleanEmail,
+        full_name: fullName.trim(),
         status: initialStatus,
         type: 'SIGNUP_ATTEMPT',
         timestamp: new Date().toISOString(),
       });
 
-      const firstName = fullName.split(' ')[0] || '';
-      const lastName = fullName.split(' ').slice(1).join(' ') || '';
-
-      await signUp.create({
-        emailAddress: email,
+      const signUpAttempt = await signUp.create({
+        emailAddress: cleanEmail,
         password: password,
-        firstName: firstName,
-        lastName: lastName,
+        ...(firstName ? { firstName } : {}),
+        ...(lastName ? { lastName } : {}),
       });
+
+      if (signUpAttempt.status === 'complete' && signUpAttempt.createdSessionId) {
+        await setSignUpActive({ session: signUpAttempt.createdSessionId });
+        setSuccessMsg('Account created! Logging you in...');
+        return;
+      }
 
       await signUp.prepareEmailAddressVerification({ strategy: 'email_code' });
       setVerifying(true);
-      setSuccessMsg('Verification code sent to your email.');
+      setSuccessMsg('Verification code sent to your email. Check your inbox and spam folder.');
     } catch (error: any) {
-      setErrorMsg(error.message || 'Signup failed. Please try again.');
+      setErrorMsg(extractClerkError(error, 'Signup failed. Please try again.'));
     } finally {
       setLoading(false);
     }
@@ -247,7 +287,10 @@ const AuthView: React.FC<Props> = ({
 
   const handleVerifyEmail = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!signUpLoaded) return;
+    if (!signUpLoaded || !signUp) {
+      setErrorMsg('Authentication is still initializing. Please try again in a moment.');
+      return;
+    }
     setLoading(true);
     setErrorMsg('');
     setSuccessMsg('');
@@ -259,11 +302,15 @@ const AuthView: React.FC<Props> = ({
       if (completeSignUp.status === 'complete') {
         await setSignUpActive({ session: completeSignUp.createdSessionId });
         setSuccessMsg('Email verified successfully! Logging you in...');
+      } else if (completeSignUp.status === 'missing_requirements') {
+        setErrorMsg(
+          `Additional details required: ${(completeSignUp.missingFields || []).join(', ') || 'please complete verification'}.`
+        );
       } else {
         setErrorMsg('Verification failed. Please check the code.');
       }
     } catch (error: any) {
-      setErrorMsg(error.message || 'Verification failed. Please check your code.');
+      setErrorMsg(extractClerkError(error, 'Verification failed. Please check your code.'));
     } finally {
       setLoading(false);
     }
@@ -271,22 +318,26 @@ const AuthView: React.FC<Props> = ({
 
   const handleForgotPassword = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email) return setErrorMsg('Please enter your email.');
-    if (!signInLoaded) return;
+    if (!email.trim()) return setErrorMsg('Please enter your email.');
+    if (!signInLoaded || !signIn) {
+      setErrorMsg('Authentication is still initializing. Please try again in a moment.');
+      return;
+    }
     setLoading(true);
     setErrorMsg('');
     setSuccessMsg('');
 
     try {
-      sendAdminNotification(`Reset Password Request: ${email}`, {
-        email: email,
+      const cleanEmail = email.trim();
+      sendAdminNotification(`Reset Password Request: ${cleanEmail}`, {
+        email: cleanEmail,
         type: 'PASSWORD_RESET_REQUEST',
         timestamp: new Date().toISOString(),
       });
 
       await signIn.create({
         strategy: 'reset_password_email_code',
-        identifier: email,
+        identifier: cleanEmail,
       });
       setSuccessMsg('Password reset code sent to your email.');
       setView('RESET_PASSWORD');
@@ -294,7 +345,7 @@ const AuthView: React.FC<Props> = ({
       setPassword('');
       setConfirmPassword('');
     } catch (error: any) {
-      setErrorMsg(error.message || 'Failed to send reset code.');
+      setErrorMsg(extractClerkError(error, 'Failed to send reset code.'));
     } finally {
       setLoading(false);
     }
@@ -303,8 +354,15 @@ const AuthView: React.FC<Props> = ({
   const handleResetPassword = async (e: React.FormEvent) => {
     e.preventDefault();
     if (password !== confirmPassword) return setErrorMsg('Passwords do not match.');
-    if (passStrength < 3) return setErrorMsg('Password is too weak. Please use a stronger password.');
-    if (!signInLoaded) return;
+    if (passStrength < 3) {
+      return setErrorMsg(
+        'Password is too weak. Use at least 8 characters with uppercase letters, numbers, or symbols.'
+      );
+    }
+    if (!signInLoaded || !signIn) {
+      setErrorMsg('Authentication is still initializing. Please try again in a moment.');
+      return;
+    }
     setLoading(true);
     setErrorMsg('');
     setSuccessMsg('');
@@ -322,14 +380,17 @@ const AuthView: React.FC<Props> = ({
         setErrorMsg('Password reset incomplete. Please verify the code and details.');
       }
     } catch (error: any) {
-      setErrorMsg(error.message || 'Failed to reset password. Please check the code.');
+      setErrorMsg(extractClerkError(error, 'Failed to reset password. Please check the code.'));
     } finally {
       setLoading(false);
     }
   };
 
   const handleResendCode = async () => {
-    if (!signUpLoaded) return;
+    if (!signUpLoaded || !signUp) {
+      setErrorMsg('Authentication is still initializing. Please try again in a moment.');
+      return;
+    }
     setResendLoading(true);
     setErrorMsg('');
     setSuccessMsg('');
@@ -337,29 +398,34 @@ const AuthView: React.FC<Props> = ({
       await signUp.prepareEmailAddressVerification({ strategy: 'email_code' });
       setSuccessMsg('A new verification code has been sent to your email.');
     } catch (error: any) {
-      setErrorMsg(error.message || 'Failed to resend verification code.');
+      setErrorMsg(extractClerkError(error, 'Failed to resend verification code.'));
     } finally {
       setResendLoading(false);
     }
   };
 
   const handleResendResetCode = async () => {
-    if (!signInLoaded) return;
+    if (!signInLoaded || !signIn) {
+      setErrorMsg('Authentication is still initializing. Please try again in a moment.');
+      return;
+    }
     setResendLoading(true);
     setErrorMsg('');
     setSuccessMsg('');
     try {
       await signIn.create({
         strategy: 'reset_password_email_code',
-        identifier: email,
+        identifier: email.trim(),
       });
       setSuccessMsg('A new password reset code has been sent to your email.');
     } catch (error: any) {
-      setErrorMsg(error.message || 'Failed to send reset code.');
+      setErrorMsg(extractClerkError(error, 'Failed to send reset code.'));
     } finally {
       setResendLoading(false);
     }
   };
+
+  const authInitializing = view === 'SIGNUP' ? !signUpLoaded : !signInLoaded;
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -773,7 +839,7 @@ const AuthView: React.FC<Props> = ({
                             <button
                               type="button"
                               onClick={handleGoogleSignIn}
-                              disabled={loading}
+                              disabled={loading || authInitializing}
                               className="w-full bg-white hover:bg-gray-100 disabled:opacity-50 text-gray-900 py-3 rounded-xl font-bold transition-all flex items-center justify-center shadow-lg border border-gray-200 cursor-pointer"
                             >
                               <svg className="w-5 h-5 mr-2" viewBox="0 0 24 24">
@@ -976,13 +1042,24 @@ const AuthView: React.FC<Props> = ({
                           </div>
                         )}
 
+                        {view === 'SIGNUP' && (
+                          <div
+                            id="clerk-captcha"
+                            data-cl-theme="dark"
+                            data-cl-size="flexible"
+                            className="min-h-[1px]"
+                          />
+                        )}
+
                         <button
                           type="submit"
-                          disabled={loading}
+                          disabled={loading || authInitializing}
                           className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 disabled:opacity-50 text-white py-3.5 rounded-xl font-bold transition-all flex items-center justify-center shadow-lg hover:shadow-blue-500/25 cursor-pointer"
                         >
                           {loading ? (
                             <Zap className="animate-spin w-5 h-5" />
+                          ) : authInitializing ? (
+                            'Connecting...'
                           ) : view === 'LOGIN' ? (
                             'Sign In'
                           ) : view === 'SIGNUP' ? (
@@ -992,7 +1069,7 @@ const AuthView: React.FC<Props> = ({
                           ) : (
                             'Reset Password'
                           )}
-                          {!loading && <ArrowRight className="ml-2 w-5 h-5" />}
+                          {!loading && !authInitializing && <ArrowRight className="ml-2 w-5 h-5" />}
                         </button>
 
                         <div className="text-center space-y-2 pt-2">
