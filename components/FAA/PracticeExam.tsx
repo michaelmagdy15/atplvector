@@ -2,6 +2,8 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { ArrowLeft, ArrowRight, CheckCircle2, XCircle, Clock, AlertTriangle, Flag } from 'lucide-react';
 import { FAAQuestion as Question } from '../../types';
 import { QuestionOptions } from './QuestionOptions';
+import { FigureModal } from './FigureModal';
+import { getFAAFigureUrl } from '../../src/assets/figures/index';
 import { recordQuestionAnswer, recordExam } from '../../lib/faaProgressTracker';
 import { sfx } from '../../utils/sfx';
 
@@ -30,6 +32,8 @@ export const PracticeExam: React.FC<PracticeExamProps> = ({ questions, mode, exa
   const [showResults, setShowResults] = useState(false);
   const [timeRemaining, setTimeRemaining] = useState(config.timeLimit * 60);
   const [examStarted] = useState(Date.now());
+  const [figureModalOpen, setFigureModalOpen] = useState(false);
+  const [selectedFigure, setSelectedFigure] = useState<{ url: string; number: number } | null>(null);
 
 
   // Timer
@@ -241,9 +245,31 @@ export const PracticeExam: React.FC<PracticeExamProps> = ({ questions, mode, exa
         <div className="glass-card" style={{ flex: 1, overflowY: 'auto', padding: '1rem' }}>
           <div style={{ marginBottom: '0.5rem', display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
             <span className="chip" style={{ fontSize: '0.75rem' }}>Q{currentIndex + 1}</span>
-            {question.figureRef && <span className="chip" style={{ fontSize: '0.75rem', background: 'rgba(16, 185, 129, 0.12)', color: 'var(--success-color)', borderColor: 'rgba(16, 185, 129, 0.25)' }}>Figure {question.figureRef}</span>}
+            {question.figureRef && getFAAFigureUrl(mode, question.figureRef) && <span className="chip" style={{ fontSize: '0.75rem', background: 'rgba(16, 185, 129, 0.12)', color: 'var(--success-color)', borderColor: 'rgba(16, 185, 129, 0.25)' }}>Figure {question.figureRef}</span>}
             {flagged.has(question.id) && <span className="chip" style={{ fontSize: '0.75rem', background: 'rgba(245, 158, 11, 0.12)', color: '#f59e0b', borderColor: 'rgba(245, 158, 11, 0.25)' }}>Flagged</span>}
           </div>
+          {(() => {
+            const figRef = question.figureRef;
+            const figUrl = getFAAFigureUrl(mode, figRef);
+            if (!figRef || !figUrl) return null;
+            return (
+              <div style={{ marginBottom: '1rem', textAlign: 'center' }}>
+                <img
+                  src={figUrl}
+                  alt={`FAA Figure ${figRef}`}
+                  style={{ maxWidth: '100%', maxHeight: '300px', objectFit: 'contain', borderRadius: '8px', border: '1px solid var(--glass-border)', cursor: 'pointer' }}
+                  onClick={() => {
+                    setSelectedFigure({ url: figUrl, number: figRef });
+                    setFigureModalOpen(true);
+                    sfx.playSelect();
+                  }}
+                />
+                <div style={{ marginTop: '0.4rem', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+                  Figure {figRef} — Click to enlarge
+                </div>
+              </div>
+            );
+          })()}
           <h2 style={{ fontSize: '1.1rem', lineHeight: 1.4, marginBottom: '1rem' }}>{question.text}</h2>
           <QuestionOptions question={question} answered={answered} selectedAnswers={answers} handleSelect={handleSelect} />
         </div>
@@ -312,6 +338,18 @@ export const PracticeExam: React.FC<PracticeExamProps> = ({ questions, mode, exa
           </button>
         )}
       </div>
+
+      {selectedFigure && (
+        <FigureModal
+          isOpen={figureModalOpen}
+          onClose={() => {
+            setFigureModalOpen(false);
+            setSelectedFigure(null);
+          }}
+          figureUrl={selectedFigure.url}
+          figureNumber={selectedFigure.number}
+        />
+      )}
     </div>
   );
 };

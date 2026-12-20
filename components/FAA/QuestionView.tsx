@@ -3,7 +3,7 @@ import { FAAQuestion as Question, TestMode } from '../../types';
 import { sfx } from '../../utils/sfx';
 import ConfettiExplosion from '../ui/ConfettiExplosion';
 import { Plane, Navigation, Zap, ArrowLeft, Bookmark, BookmarkCheck, Search, X } from 'lucide-react';
-import figureImages from '../../src/assets/figures/index';
+import { getFAAFigureUrl } from '../../src/assets/figures/index';
 import { toggleBookmark, isBookmarked } from '../../lib/faaBookmarks';
 
 import { QuestionNavigator } from './QuestionNavigator';
@@ -325,7 +325,7 @@ export const QuestionView: React.FC<QuestionViewProps> = ({ chapter, questions, 
                     <div className="question-meta" style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.75rem', color: 'var(--text-secondary)', fontSize: '0.8rem', flexWrap: 'wrap', gap: '0.4rem' }}>
                         <span className="chip">{question.plt}</span>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                            {question.figureRef && (
+                            {question.figureRef && getFAAFigureUrl(mode, question.figureRef) && (
                                 <span className="chip" style={{ background: 'rgba(16, 185, 129, 0.12)', color: 'var(--success-color)', borderColor: 'rgba(16, 185, 129, 0.25)' }}>
                                     Figure {question.figureRef}
                                 </span>
@@ -353,9 +353,10 @@ export const QuestionView: React.FC<QuestionViewProps> = ({ chapter, questions, 
                             </button>
                         </div>
                     </div>
-                    {question.figureRef && figureImages[question.figureRef] && (() => {
-                        const figRef = question.figureRef!;
-                        const figUrl = figureImages[figRef];
+                    {(() => {
+                        const figRef = question.figureRef;
+                        const figUrl = getFAAFigureUrl(mode, figRef);
+                        if (!figRef || !figUrl) return null;
                         return (
                             <div style={{ marginBottom: '1rem', textAlign: 'center' }}>
                                 <img

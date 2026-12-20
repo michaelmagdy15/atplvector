@@ -13,16 +13,23 @@ export const getFAAQuestions = async (mode: FAATestMode): Promise<FAAQuestion[]>
             throw new Error(`Failed to load FAA questions for ${mode}`);
         }
         const raw: any[] = await response.json();
-        const mapped: FAAQuestion[] = raw.map((q) => ({
-            id: q.id.startsWith(mode) ? q.id : `${mode}-${q.id}`,
-            plt: q.plt || '',
-            text: q.text,
-            options: q.options,
-            correct: q.correct,
-            explanation: q.explanation,
-            category: q.category,
-            figureRef: q.figureRef,
-        }));
+        const mapped: FAAQuestion[] = raw.map((q) => {
+            let figureRef: number | undefined = typeof q.figureRef === 'number' ? q.figureRef : undefined;
+            if (!figureRef && typeof q.text === 'string') {
+                const m = q.text.match(/Refer to [Ff]igure[s]?\s+(\d{1,3})\b/);
+                if (m) figureRef = parseInt(m[1], 10);
+            }
+            return {
+                id: q.id.startsWith(mode) ? q.id : `${mode}-${q.id}`,
+                plt: q.plt || '',
+                text: q.text,
+                options: q.options,
+                correct: q.correct,
+                explanation: q.explanation,
+                category: q.category,
+                figureRef,
+            };
+        });
         questionsCache[mode] = mapped;
         return mapped;
     } catch (err) {

@@ -3,7 +3,7 @@ import { ArrowLeft, CheckCircle2, XCircle, Clock, RotateCcw } from 'lucide-react
 import { FAAQuestion as Question } from '../../types';
 import { QuestionOptions } from './QuestionOptions';
 import { FigureModal } from './FigureModal';
-import figureImages from '../../src/assets/figures/index';
+import { getFAAFigureUrl } from '../../src/assets/figures/index';
 import { recordQuestionAnswer, recordExam } from '../../lib/faaProgressTracker';
 import { sfx } from '../../utils/sfx';
 
@@ -172,15 +172,16 @@ export const QuizMode: React.FC<QuizModeProps> = ({ questions, category, mode, o
       <div className="glass-card" style={{ flex: 1, overflowY: 'auto', padding: '1rem' }}>
         <div style={{ marginBottom: '0.5rem', display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
           <span className="chip" style={{ fontSize: '0.75rem' }}>{question.plt}</span>
-          {question.figureRef && (
+          {question.figureRef && getFAAFigureUrl(mode, question.figureRef) && (
             <span className="chip" style={{ fontSize: '0.75rem', background: 'rgba(16, 185, 129, 0.12)', color: 'var(--success-color)', borderColor: 'rgba(16, 185, 129, 0.25)' }}>
               Figure {question.figureRef}
             </span>
           )}
         </div>
-        {question.figureRef && figureImages[question.figureRef] && (() => {
-          const figRef = question.figureRef!;
-          const figUrl = figureImages[figRef];
+        {(() => {
+          const figRef = question.figureRef;
+          const figUrl = getFAAFigureUrl(mode, figRef);
+          if (!figRef || !figUrl) return null;
           return (
             <div style={{ marginBottom: '1rem', textAlign: 'center' }}>
               <img

@@ -28,10 +28,10 @@ const irChapterTitles: Record<string, string> = {
   "7": "Aircraft Instruments & Avionics", "8": "Aeromedical Factors & ADM",
 };
 const cplChapterTitles: Record<string, string> = {
-  "1": "Pilot Qualifications & Regulations", "2": "Aircraft Systems",
-  "3": "Preflight & Weather Services", "9": "Flight Planning & Performance",
+  "1": "Building Professional Experience", "2": "Principles of Instrument Flight",
+  "3": "The Flight Environment", "9": "Meteorology",
   "11": "Advanced Systems", "12": "Aerodynamics & Performance Limitations",
-  "13": "Navigation & Cross-Country", "14": "Maneuvers & Emergency Procedures",
+  "13": "Commercial Flight Considerations", "14": "Commercial Maneuvers",
 };
 const airlineChapterTitles: Record<string, string> = {
   "1": "Performance", "2": "Meteorology", "3": "Aerodynamics",

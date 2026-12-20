@@ -716,6 +716,7 @@ const App: React.FC = () => {
                 console.warn("Failed to clear device ID on logout:", err);
             }
         }
+        await auth.signOut().catch(() => {});
         await clerkSignOut();
         setUser(null);
         setSessionInvalid(false);

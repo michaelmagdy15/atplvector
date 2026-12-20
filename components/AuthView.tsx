@@ -116,10 +116,13 @@ const AuthView: React.FC<Props> = ({
   const [fullName, setFullName] = useState('');
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   // Clerk Verification State
   const [verifying, setVerifying] = useState(false);
+  const [signInFactorMode, setSignInFactorMode] = useState<'none' | 'first_email_code' | 'second_email_code'>('none');
   const [verificationCode, setVerificationCode] = useState('');
+  const [resendCooldown, setResendCooldown] = useState(0);
 
   // Feedback State
   const [errorMsg, setErrorMsg] = useState('');
@@ -127,6 +130,26 @@ const AuthView: React.FC<Props> = ({
   const [passStrength, setPassStrength] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [resendLoading, setResendLoading] = useState(false);
+
+  useEffect(() => {
+    if (resendCooldown <= 0) return;
+    const t = window.setInterval(() => {
+      setResendCooldown((prev) => (prev <= 1 ? 0 : prev - 1));
+    }, 1000);
+    return () => window.clearInterval(t);
+  }, [resendCooldown]);
+
+  const switchView = (nextView: AuthViewMode) => {
+    setView(nextView);
+    setErrorMsg('');
+    setSuccessMsg('');
+    setVerifying(false);
+    setSignInFactorMode('none');
+    setVerificationCode('');
+    if (nextView === 'LOGIN' || nextView === 'FORGOT_PASS') {
+      setConfirmPassword('');
+    }
+  };
 
   useEffect(() => {
     if (!password) {
@@ -182,13 +205,117 @@ const AuthView: React.FC<Props> = ({
       });
       if (result.status === 'complete') {
         await setSignInActive({ session: result.createdSessionId });
-      } else {
-        setErrorMsg('Sign-in incomplete. Please verify your details.');
-        setLoading(false);
+        return;
       }
+      if (result.status === 'needs_second_factor') {
+        const emailFactor = result.supportedSecondFactors?.find(
+          (f: any) => f.strategy === 'email_code'
+        ) as any;
+        if (emailFactor) {
+          await signIn.prepareSecondFactor({
+            strategy: 'email_code',
+            emailAddressId: emailFactor.emailAddressId,
+          });
+          setSignInFactorMode('second_email_code');
+          setVerificationCode('');
+          setResendCooldown(60);
+          setSuccessMsg('A 6-digit security verification code was sent to your email.');
+        } else {
+          setErrorMsg('Two-factor authentication is required. Please use Google Sign-In or contact support.');
+        }
+        setLoading(false);
+        return;
+      }
+      if (result.status === 'needs_first_factor') {
+        const emailFactor = result.supportedFirstFactors?.find(
+          (f: any) => f.strategy === 'email_code'
+        ) as any;
+        if (emailFactor) {
+          await signIn.prepareFirstFactor({
+            strategy: 'email_code',
+            emailAddressId: emailFactor.emailAddressId,
+          });
+          setSignInFactorMode('first_email_code');
+          setVerificationCode('');
+          setResendCooldown(60);
+          setSuccessMsg('Password sign-in requires email verification. We sent a 6-digit code to your inbox.');
+        } else {
+          setErrorMsg('This account uses Google Sign-In. Please click "Sign in with Google" above.');
+        }
+        setLoading(false);
+        return;
+      }
+      if (result.status === 'needs_new_password') {
+        setView('FORGOT_PASS');
+        setErrorMsg('Your account requires a password reset. Enter your email to receive a reset code.');
+        setLoading(false);
+        return;
+      }
+      setErrorMsg('Sign-in incomplete. Please verify your details.');
+      setLoading(false);
     } catch (error: any) {
       setLoading(false);
       setErrorMsg(extractClerkError(error, 'Invalid email or password.'));
+    }
+  };
+
+  const handleVerifySignInCode = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!signInLoaded || !signIn) {
+      setErrorMsg('Authentication is still initializing. Please try again in a moment.');
+      return;
+    }
+    setLoading(true);
+    setErrorMsg('');
+    setSuccessMsg('');
+    try {
+      const code = verificationCode.trim();
+      const result =
+        signInFactorMode === 'second_email_code'
+          ? await signIn.attemptSecondFactor({ strategy: 'email_code', code })
+          : await signIn.attemptFirstFactor({ strategy: 'email_code', code });
+      if (result.status === 'complete' && result.createdSessionId) {
+        await setSignInActive({ session: result.createdSessionId });
+        setSuccessMsg('Verified! Launching flight deck...');
+      } else {
+        setErrorMsg('Verification incomplete. Please check your 6-digit code.');
+      }
+    } catch (error: any) {
+      setErrorMsg(extractClerkError(error, 'Invalid or expired verification code.'));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleResendSignInCode = async () => {
+    if (!signInLoaded || !signIn || resendCooldown > 0) return;
+    setResendLoading(true);
+    setErrorMsg('');
+    setSuccessMsg('');
+    try {
+      if (signInFactorMode === 'second_email_code') {
+        const emailFactor = signIn.supportedSecondFactors?.find(
+          (f: any) => f.strategy === 'email_code'
+        ) as any;
+        await signIn.prepareSecondFactor({
+          strategy: 'email_code',
+          ...(emailFactor?.emailAddressId ? { emailAddressId: emailFactor.emailAddressId } : {}),
+        });
+      } else {
+        const emailFactor = signIn.supportedFirstFactors?.find(
+          (f: any) => f.strategy === 'email_code'
+        ) as any;
+        await signIn.prepareFirstFactor({
+          strategy: 'email_code',
+          emailAddressId: emailFactor?.emailAddressId,
+        });
+      }
+      setResendCooldown(60);
+      setSuccessMsg('A new verification code has been sent to your email.');
+    } catch (error: any) {
+      setErrorMsg(extractClerkError(error, 'Failed to resend verification code.'));
+    } finally {
+      setResendLoading(false);
     }
   };
 
@@ -277,6 +404,7 @@ const AuthView: React.FC<Props> = ({
 
       await signUp.prepareEmailAddressVerification({ strategy: 'email_code' });
       setVerifying(true);
+      setResendCooldown(60);
       setSuccessMsg('Verification code sent to your email. Check your inbox and spam folder.');
     } catch (error: any) {
       setErrorMsg(extractClerkError(error, 'Signup failed. Please try again.'));
@@ -339,8 +467,9 @@ const AuthView: React.FC<Props> = ({
         strategy: 'reset_password_email_code',
         identifier: cleanEmail,
       });
-      setSuccessMsg('Password reset code sent to your email.');
+      setSuccessMsg('A 6-digit password reset code has been sent to your email.');
       setView('RESET_PASSWORD');
+      setResendCooldown(60);
       setVerificationCode('');
       setPassword('');
       setConfirmPassword('');
@@ -376,6 +505,22 @@ const AuthView: React.FC<Props> = ({
       if (result.status === 'complete') {
         await setSignInActive({ session: result.createdSessionId });
         setSuccessMsg('Password reset successfully! Logging you in...');
+      } else if (result.status === 'needs_second_factor') {
+        const emailFactor = result.supportedSecondFactors?.find(
+          (f: any) => f.strategy === 'email_code'
+        ) as any;
+        if (emailFactor) {
+          await signIn.prepareSecondFactor({
+            strategy: 'email_code',
+            emailAddressId: emailFactor.emailAddressId,
+          });
+          setSignInFactorMode('second_email_code');
+          setVerificationCode('');
+          setResendCooldown(60);
+          setSuccessMsg('Password updated! Enter the 6-digit security code sent to your email.');
+        } else {
+          setErrorMsg('Password updated, but 2FA is required to sign in. Please return to login.');
+        }
       } else {
         setErrorMsg('Password reset incomplete. Please verify the code and details.');
       }
@@ -391,11 +536,13 @@ const AuthView: React.FC<Props> = ({
       setErrorMsg('Authentication is still initializing. Please try again in a moment.');
       return;
     }
+    if (resendCooldown > 0) return;
     setResendLoading(true);
     setErrorMsg('');
     setSuccessMsg('');
     try {
       await signUp.prepareEmailAddressVerification({ strategy: 'email_code' });
+      setResendCooldown(60);
       setSuccessMsg('A new verification code has been sent to your email.');
     } catch (error: any) {
       setErrorMsg(extractClerkError(error, 'Failed to resend verification code.'));
@@ -409,6 +556,7 @@ const AuthView: React.FC<Props> = ({
       setErrorMsg('Authentication is still initializing. Please try again in a moment.');
       return;
     }
+    if (resendCooldown > 0) return;
     setResendLoading(true);
     setErrorMsg('');
     setSuccessMsg('');
@@ -417,6 +565,7 @@ const AuthView: React.FC<Props> = ({
         strategy: 'reset_password_email_code',
         identifier: email.trim(),
       });
+      setResendCooldown(60);
       setSuccessMsg('A new password reset code has been sent to your email.');
     } catch (error: any) {
       setErrorMsg(extractClerkError(error, 'Failed to send reset code.'));
@@ -728,7 +877,7 @@ const AuthView: React.FC<Props> = ({
                   <div className="relative z-10">
                     <div className="mb-6">
                       <div className="hud-label text-blue-400 mb-1.5">
-                        {verifying
+                        {verifying || signInFactorMode !== 'none'
                           ? 'STEP 02 // EMAIL VERIFICATION'
                           : view === 'LOGIN'
                           ? 'FLIGHT DECK ACCESS // SIGN IN'
@@ -737,7 +886,7 @@ const AuthView: React.FC<Props> = ({
                           : 'CREDENTIAL RECOVERY'}
                       </div>
                       <h2 className="text-2xl md:text-3xl font-bold text-white mb-1.5">
-                        {verifying
+                        {verifying || signInFactorMode !== 'none'
                           ? 'Verify Your Email'
                           : view === 'LOGIN'
                           ? 'Aviator Sign In'
@@ -746,13 +895,13 @@ const AuthView: React.FC<Props> = ({
                           : 'Reset Password'}
                       </h2>
                       <p className="text-slate-400 text-xs sm:text-sm">
-                        {verifying
-                          ? `We've sent a verification code to ${email}.`
+                        {verifying || signInFactorMode !== 'none'
+                          ? `We've sent a 6-digit verification code to ${email}.`
                           : view === 'LOGIN'
                           ? 'Sign in to manage your training track or launch flight deck.'
                           : view === 'SIGNUP'
                           ? 'Register on web to unlock your iPad & mobile app access.'
-                          : "We'll email you a secure reset link."}
+                          : "We'll email you a 6-digit verification code to reset your password."}
                       </p>
                     </div>
 
@@ -770,8 +919,11 @@ const AuthView: React.FC<Props> = ({
                       </div>
                     )}
 
-                    {verifying ? (
-                      <form onSubmit={handleVerifyEmail} className="space-y-5">
+                    {verifying || signInFactorMode !== 'none' ? (
+                      <form
+                        onSubmit={verifying ? handleVerifyEmail : handleVerifySignInCode}
+                        className="space-y-5"
+                      >
                         <div>
                           <label className="block text-xs font-bold text-slate-400 uppercase mb-2 ml-1">
                             Verification Code
@@ -781,8 +933,10 @@ const AuthView: React.FC<Props> = ({
                             <input
                               required
                               type="text"
+                              inputMode="numeric"
+                              autoComplete="one-time-code"
                               value={verificationCode}
-                              onChange={(e) => setVerificationCode(e.target.value)}
+                              onChange={(e) => setVerificationCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
                               className="w-full bg-slate-950/70 border border-slate-700 rounded-xl py-3 pl-12 pr-4 text-white focus:border-blue-500 outline-none transition-all placeholder-slate-600 text-center font-mono text-lg tracking-[0.3em]"
                               placeholder="000000"
                               maxLength={6}
@@ -795,29 +949,35 @@ const AuthView: React.FC<Props> = ({
                           disabled={loading}
                           className="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 disabled:opacity-50 text-white py-3.5 rounded-xl font-bold transition-all flex items-center justify-center shadow-lg cursor-pointer"
                         >
-                          {loading ? <Zap className="animate-spin w-5 h-5" /> : 'Verify & Activate'}
+                          {loading ? (
+                            <Zap className="animate-spin w-5 h-5" />
+                          ) : verifying ? (
+                            'Verify & Activate'
+                          ) : (
+                            'Verify & Sign In'
+                          )}
                           {!loading && <ArrowRight className="ml-2 w-5 h-5" />}
                         </button>
 
                         <div className="text-center mt-4 space-y-2">
                           <button
                             type="button"
-                            disabled={resendLoading}
-                            onClick={handleResendCode}
+                            disabled={resendLoading || resendCooldown > 0}
+                            onClick={verifying ? handleResendCode : handleResendSignInCode}
                             className="text-xs text-blue-400 hover:text-blue-300 block w-full transition-colors font-semibold disabled:opacity-50"
                           >
-                            {resendLoading ? 'Resending...' : "Didn't get the code? Resend Code"}
+                            {resendLoading
+                              ? 'Resending...'
+                              : resendCooldown > 0
+                              ? `Resend code in ${resendCooldown}s`
+                              : "Didn't get the code? Resend Code"}
                           </button>
                           <button
                             type="button"
-                            onClick={() => {
-                              setVerifying(false);
-                              setErrorMsg('');
-                              setSuccessMsg('');
-                            }}
+                            onClick={() => switchView(verifying ? 'SIGNUP' : 'LOGIN')}
                             className="text-xs text-slate-400 hover:text-white block w-full transition-colors"
                           >
-                            Back to Sign Up
+                            {verifying ? 'Back to Sign Up' : 'Back to Sign In'}
                           </button>
                         </div>
                       </form>
@@ -924,8 +1084,11 @@ const AuthView: React.FC<Props> = ({
                               <input
                                 required
                                 type="text"
+                                inputMode="numeric"
+                                autoComplete="one-time-code"
+                                maxLength={6}
                                 value={verificationCode}
-                                onChange={(e) => setVerificationCode(e.target.value.trim())}
+                                onChange={(e) => setVerificationCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
                                 className="w-full bg-slate-950/60 border border-slate-700 rounded-xl py-2.5 pl-11 pr-4 text-sm text-white focus:border-blue-500 outline-none transition-all placeholder-slate-600 font-mono text-center tracking-[0.2em]"
                                 placeholder="000000"
                               />
@@ -989,12 +1152,19 @@ const AuthView: React.FC<Props> = ({
                               <Lock className="absolute left-4 top-3.5 text-slate-500 w-4 h-4" />
                               <input
                                 required
-                                type="password"
+                                type={showConfirmPassword ? 'text' : 'password'}
                                 value={confirmPassword}
                                 onChange={(e) => setConfirmPassword(e.target.value)}
-                                className="w-full bg-slate-950/60 border border-slate-700 rounded-xl py-2.5 pl-11 pr-4 text-sm text-white focus:border-blue-500 outline-none transition-all placeholder-slate-600"
+                                className="w-full bg-slate-950/60 border border-slate-700 rounded-xl py-2.5 pl-11 pr-10 text-sm text-white focus:border-blue-500 outline-none transition-all placeholder-slate-600"
                                 placeholder="••••••••"
                               />
+                              <button
+                                type="button"
+                                onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                                className="absolute right-2.5 top-2 p-1.5 text-slate-500 hover:text-white transition-colors"
+                              >
+                                {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                              </button>
                             </div>
                           </div>
                         )}
@@ -1065,7 +1235,7 @@ const AuthView: React.FC<Props> = ({
                           ) : view === 'SIGNUP' ? (
                             'Create Account'
                           ) : view === 'FORGOT_PASS' ? (
-                            'Send Reset Link'
+                            'Send Reset Code'
                           ) : (
                             'Reset Password'
                           )}
@@ -1077,14 +1247,14 @@ const AuthView: React.FC<Props> = ({
                             <>
                               <button
                                 type="button"
-                                onClick={() => setView('FORGOT_PASS')}
+                                onClick={() => switchView('FORGOT_PASS')}
                                 className="text-xs text-slate-400 hover:text-white block w-full transition-colors cursor-pointer"
                               >
                                 Forgot Password?
                               </button>
                               <button
                                 type="button"
-                                onClick={() => setView('SIGNUP')}
+                                onClick={() => switchView('SIGNUP')}
                                 className="text-xs text-slate-400 hover:text-white block w-full transition-colors cursor-pointer"
                               >
                                 Don't have an account?{' '}
@@ -1095,7 +1265,7 @@ const AuthView: React.FC<Props> = ({
                           {view === 'SIGNUP' && (
                             <button
                               type="button"
-                              onClick={() => setView('LOGIN')}
+                              onClick={() => switchView('LOGIN')}
                               className="text-xs text-slate-400 hover:text-white transition-colors cursor-pointer"
                             >
                               Already have an account?{' '}
@@ -1105,17 +1275,21 @@ const AuthView: React.FC<Props> = ({
                           {view === 'RESET_PASSWORD' && (
                             <button
                               type="button"
-                              disabled={resendLoading}
+                              disabled={resendLoading || resendCooldown > 0}
                               onClick={handleResendResetCode}
                               className="text-xs text-blue-400 hover:text-blue-300 block w-full transition-colors font-semibold disabled:opacity-50"
                             >
-                              {resendLoading ? 'Resending...' : "Didn't get the code? Resend Code"}
+                              {resendLoading
+                                ? 'Resending...'
+                                : resendCooldown > 0
+                                ? `Resend code in ${resendCooldown}s`
+                                : "Didn't get the code? Resend Code"}
                             </button>
                           )}
                           {(view === 'FORGOT_PASS' || view === 'RESET_PASSWORD') && (
                             <button
                               type="button"
-                              onClick={() => setView('LOGIN')}
+                              onClick={() => switchView('LOGIN')}
                               className="text-xs text-slate-400 hover:text-white block w-full transition-colors"
                             >
                               Back to Login
