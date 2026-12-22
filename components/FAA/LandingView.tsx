@@ -28,6 +28,7 @@ interface LandingViewProps {
     onResetChapter?: (chapterId: string) => void;
     onNavigateToQuestion?: (questionId: string) => void;
     onStartQuiz?: () => void;
+    onStartDrill?: () => void;
     onStartExam?: (type: 'ppl' | 'ir' | 'cpl' | 'airline') => void;
     onStudyGuide?: () => void;
 }
@@ -49,7 +50,7 @@ const EXAM_CONFIG = {
 
 export const LandingView: React.FC<LandingViewProps> = ({
     mode, onModeSwitch, chapters, onSelect, onReview, totalQuestions, reviewCount, chapterProgress,
-    onResetChapter, onResetAll, onNavigateToQuestion, onStartQuiz, onStartExam, onStudyGuide
+    onResetChapter, onResetAll, onNavigateToQuestion, onStartQuiz, onStartDrill, onStartExam, onStudyGuide
 }) => {
     const cfg = MODE_CONFIG[mode];
     const answered = getAnsweredCount(mode);
@@ -131,6 +132,18 @@ export const LandingView: React.FC<LandingViewProps> = ({
 
                 {/* Quick Actions */}
                 <div className="quick-actions" style={{ display: 'flex', justifyContent: 'center', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '0.75rem' }}>
+                    {onStartDrill && (
+                        <button className="glass-card" onClick={() => { sfx.playSelect(); onStartDrill(); }} onMouseEnter={() => sfx.playHover()}
+                            style={{ padding: '0.75rem 1.25rem', display: 'flex', alignItems: 'center', gap: '0.6rem', cursor: 'pointer', border: '1px solid rgba(16, 185, 129, 0.38)', background: 'rgba(16, 185, 129, 0.08)' }}>
+                            <div style={{ width: '32px', height: '32px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(16, 185, 129, 0.2)', color: '#10b981', flexShrink: 0 }}>
+                                <Zap size={16} />
+                            </div>
+                            <div style={{ textAlign: 'left' }}>
+                                <div style={{ fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-primary)' }}>Rapid Drill / Memorize</div>
+                                <div style={{ fontSize: '0.7rem', color: '#34d399' }}>Active recall · Auto re-queue misses</div>
+                            </div>
+                        </button>
+                    )}
                     {onStartQuiz && (
                         <button className="glass-card" onClick={() => { sfx.playSelect(); onStartQuiz(); }} onMouseEnter={() => sfx.playHover()}
                             style={{ padding: '0.75rem 1.25rem', display: 'flex', alignItems: 'center', gap: '0.6rem', cursor: 'pointer', border: '1px solid rgba(56, 189, 248, 0.2)' }}>

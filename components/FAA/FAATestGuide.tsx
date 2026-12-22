@@ -13,6 +13,7 @@ const C172Hub = lazy(() => import('../c172/C172Hub').then(m => ({ default: m.C17
 const QuizMode = lazy(() => import('./QuizMode').then(m => ({ default: m.QuizMode })));
 const QuizSetup = lazy(() => import('./QuizSetup').then(m => ({ default: m.QuizSetup })));
 const PracticeExam = lazy(() => import('./PracticeExam').then(m => ({ default: m.PracticeExam })));
+const DrillMode = lazy(() => import('./DrillMode').then(m => ({ default: m.DrillMode })));
 const PPLStudyGuide = lazy(() => import('../ppl-guide/PPLStudyGuide').then(m => ({ default: m.PPLStudyGuide })));
 
 const pplChapterTitles: Record<string, string> = {
@@ -22,16 +23,27 @@ const pplChapterTitles: Record<string, string> = {
   "9": "Navigation", "10": "Human Factors", "11": "Flying Cross-Country", "12": "Regulations & Airspace"
 };
 const irChapterTitles: Record<string, string> = {
-  "1": "IFR Regulations & Pilot Requirements", "2": "IFR Flight Planning & Weather Services",
-  "3": "Meteorology & Weather Products", "4": "IFR En Route Operations",
-  "5": "IFR Approach Procedures & Minima", "6": "Navigation Systems & GPS",
-  "7": "Aircraft Instruments & Avionics", "8": "Aeromedical Factors & ADM",
+  "1": "Building Professional Experience",
+  "2": "Principles of Instrument Flight",
+  "3": "The Flight Environment",
+  "4": "Departure",
+  "5": "Enroute",
+  "6": "Arrival",
+  "7": "Approach",
+  "8": "Instrument Approaches",
+  "9": "Meteorology",
+  "10": "IFR Flight Considerations",
+  "11": "Federal Aviation Regulations",
 };
 const cplChapterTitles: Record<string, string> = {
-  "1": "Building Professional Experience", "2": "Principles of Instrument Flight",
-  "3": "The Flight Environment", "9": "Meteorology",
-  "11": "Advanced Systems", "12": "Aerodynamics & Performance Limitations",
-  "13": "Commercial Flight Considerations", "14": "Commercial Maneuvers",
+  "1": "Building Professional Experience",
+  "2": "Principles of Instrument Flight",
+  "3": "The Flight Environment",
+  "9": "Meteorology",
+  "11": "Advanced Systems",
+  "12": "Aerodynamics and Performance Limitations",
+  "13": "Commercial Flight Considerations",
+  "14": "Commercial Maneuvers",
 };
 const airlineChapterTitles: Record<string, string> = {
   "1": "Performance", "2": "Meteorology", "3": "Aerodynamics",
@@ -61,7 +73,7 @@ const prefixMap: Record<TestMode, string> = {
   airline: 'faa_airline_progress',
 };
 
-type ViewMode = 'landing' | 'chapter' | 'quiz-setup' | 'quiz' | 'exam' | 'ppl-study';
+type ViewMode = 'landing' | 'chapter' | 'quiz-setup' | 'quiz' | 'exam' | 'drill' | 'ppl-study';
 
 interface FAATestGuideProps {
   onChangeView?: (view: View) => void;
@@ -181,6 +193,12 @@ export const FAATestGuide: React.FC<FAATestGuideProps> = ({ onChangeView, initia
             <PracticeExam questions={questionsData} mode={mode} examType={examType} onBack={handleBack} />
           </Suspense>
         );
+      case 'drill':
+        return (
+          <Suspense fallback={<div className="p-8 text-center text-slate-400">Loading Rapid Drill...</div>}>
+            <DrillMode questions={questionsData} mode={mode} onBack={handleBack} />
+          </Suspense>
+        );
       case 'ppl-study':
         return (
           <Suspense fallback={<div className="p-8 text-center text-slate-400">Loading PPL Study Guide...</div>}>
@@ -221,6 +239,7 @@ export const FAATestGuide: React.FC<FAATestGuideProps> = ({ onChangeView, initia
             onNavigateToQuestion={handleNavigateToQuestion}
             onStartQuiz={() => setViewMode('quiz-setup')}
             onStartExam={handleStartExam}
+            onStartDrill={() => setViewMode('drill')}
             onStudyGuide={handleOpenStudyGuide}
           />
         );

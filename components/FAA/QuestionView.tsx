@@ -16,6 +16,7 @@ import { ConceptExplorer } from './ConceptExplorer';
 import { StudyTimer } from './StudyTimer';
 import { ExplainItPrompt } from './ExplainItPrompt';
 import { FigureModal } from './FigureModal';
+import { ChapterSummaryCard } from './ChapterSummaryCard';
 import { recordChapterComplete, recordQuestionAnswer } from '../../lib/faaProgressTracker';
 
 interface QuestionViewProps {
@@ -320,6 +321,11 @@ export const QuestionView: React.FC<QuestionViewProps> = ({ chapter, questions, 
                 {/* Study Banner (streak, daily goal, accuracy) */}
                 {mode === 'ppl' && <StudyBanner />}
 
+                {/* Collapsible Chapter Quick Summary (IR / CPL) */}
+                {(mode === 'ir' || mode === 'cpl') && chapter !== 'REVIEW' && (
+                    <ChapterSummaryCard mode={mode} chapter={chapter} defaultExpanded={false} />
+                )}
+
                 {/* Question Card */}
                 <div className="glass-card question-content animate-in delay-1" style={{ flex: 1, padding: '1rem' }}>
                     <div className="question-meta" style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.75rem', color: 'var(--text-secondary)', fontSize: '0.8rem', flexWrap: 'wrap', gap: '0.4rem' }}>
@@ -363,6 +369,10 @@ export const QuestionView: React.FC<QuestionViewProps> = ({ chapter, questions, 
                                     src={figUrl}
                                     alt={`FAA Figure ${figRef}`}
                                     style={{ maxWidth: '100%', maxHeight: '300px', objectFit: 'contain', borderRadius: '8px', border: '1px solid var(--glass-border)', cursor: 'pointer' }}
+                                    onError={(e) => {
+                                        const parent = e.currentTarget.parentElement;
+                                        if (parent) parent.style.display = 'none';
+                                    }}
                                     onClick={() => {
                                         setSelectedFigure({ url: figUrl, number: figRef });
                                         setFigureModalOpen(true);

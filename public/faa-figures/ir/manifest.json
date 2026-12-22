@@ -1,8 +1,38 @@
 {
   "source": "FAA-CT-8080-3F Airman Knowledge Testing Supplement for Instrument Rating (2017)",
-  "count": 181,
-  "total_mb": 18.75,
+  "legends_source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide — Appendix 2: Legend Information (L-1 to L-28, PDF pp. 401-428)",
+  "figure_count": 226,
+  "original_supplement_count": 181,
+  "added_inline_figure_count": 45,
+  "legend_count": 28,
+  "count": 254,
+  "total_mb": 28.56,
+  "unresolved_inline_citations": [
+    {
+      "figure": 100,
+      "printed_page": "2-79"
+    },
+    {
+      "figure": 104,
+      "printed_page": "2-82"
+    },
+    {
+      "figure": 105,
+      "printed_page": "2-84"
+    },
+    {
+      "figure": 143,
+      "printed_page": "2-92"
+    }
+  ],
   "figures": {
+    "1": {
+      "title": "Jeppesen IR Test Guide Figure 1 (p. 3-31)",
+      "page": 134,
+      "printed_page": "3-31",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_1.jpg"
+    },
     "2": {
       "title": "Wind and Temperatures Aloft Forecast",
       "page": 63,
@@ -27,6 +57,27 @@
       "title": "High-Level Significant Weather Prognostic Chart",
       "page": 67,
       "file": "/faa-figures/ir/figure_7.jpg"
+    },
+    "8": {
+      "title": "Jeppesen IR Test Guide Figure 8 (p. 9-47)",
+      "page": 299,
+      "printed_page": "9-47",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_8.jpg"
+    },
+    "9": {
+      "title": "Jeppesen IR Test Guide Figure 9 (p. 9-38)",
+      "page": 290,
+      "printed_page": "9-38",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_9.jpg"
+    },
+    "12": {
+      "title": "Jeppesen IR Test Guide Figure 12 (p. 9-53)",
+      "page": 305,
+      "printed_page": "9-53",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_12.jpg"
     },
     "13": {
       "title": "Microburst Section Chart",
@@ -53,20 +104,97 @@
       "page": 72,
       "file": "/faa-figures/ir/figure_24.jpg"
     },
+    "27": {
+      "title": "Jeppesen IR Test Guide Figure 27 (p. 10-23)",
+      "page": 331,
+      "printed_page": "10-23",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_27.jpg"
+    },
+    "29": {
+      "title": "Jeppesen IR Test Guide Figure 29 (p. 10-25)",
+      "page": 333,
+      "printed_page": "10-25",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_29.jpg"
+    },
+    "30": {
+      "title": "Jeppesen IR Test Guide Figure 30 (p. 10-26)",
+      "page": 334,
+      "printed_page": "10-26",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_30.jpg"
+    },
     "31": {
       "title": "En Route Low-Altitude Chart Segment",
       "page": 73,
       "file": "/faa-figures/ir/figure_31.jpg"
+    },
+    "32": {
+      "title": "Jeppesen IR Test Guide Figure 32 (p. 2-8)",
+      "page": 30,
+      "printed_page": "2-8",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_32.jpg"
     },
     "34": {
       "title": "En Route Low-Altitude Chart Segment",
       "page": 74,
       "file": "/faa-figures/ir/figure_34.jpg"
     },
+    "35": {
+      "title": "Jeppesen IR Test Guide Figure 35 (p. 6-2)",
+      "page": 180,
+      "printed_page": "6-2",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_35.jpg"
+    },
+    "36": {
+      "title": "Jeppesen IR Test Guide Figure 36 (p. 8-26)",
+      "page": 248,
+      "printed_page": "8-26",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_36.jpg"
+    },
+    "38": {
+      "title": "Jeppesen IR Test Guide Figure 38 (p. 10-34)",
+      "page": 342,
+      "printed_page": "10-34",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_38.jpg"
+    },
     "40": {
       "title": "En Route Low-Altitude Chart Segment",
       "page": 75,
       "file": "/faa-figures/ir/figure_40.jpg"
+    },
+    "41": {
+      "title": "Jeppesen IR Test Guide Figure 41 (p. 10-37)",
+      "page": 345,
+      "printed_page": "10-37",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_41.jpg"
+    },
+    "42": {
+      "title": "Jeppesen IR Test Guide Figure 42 (p. 6-4)",
+      "page": 182,
+      "printed_page": "6-4",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_42.jpg"
+    },
+    "44": {
+      "title": "Jeppesen IR Test Guide Figure 44 (p. 10-39)",
+      "page": 347,
+      "printed_page": "10-39",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_44.jpg"
+    },
+    "46": {
+      "title": "Jeppesen IR Test Guide Figure 46 (p. 10-41)",
+      "page": 349,
+      "printed_page": "10-41",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_46.jpg"
     },
     "47": {
       "title": "En Route Low-Altitude Chart Segment",
@@ -74,19 +202,61 @@
       "file": "/faa-figures/ir/figure_47.jpg"
     },
     "48": {
-      "title": "CDI\u2014NAV 1",
+      "title": "CDI—NAV 1",
       "page": 77,
       "file": "/faa-figures/ir/figure_48.jpg"
+    },
+    "49": {
+      "title": "Jeppesen IR Test Guide Figure 49 (p. 8-7)",
+      "page": 229,
+      "printed_page": "8-7",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_49.jpg"
+    },
+    "50": {
+      "title": "Jeppesen IR Test Guide Figure 50 (p. 10-44)",
+      "page": 352,
+      "printed_page": "10-44",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_50.jpg"
+    },
+    "52": {
+      "title": "Jeppesen IR Test Guide Figure 52 (p. 10-45)",
+      "page": 353,
+      "printed_page": "10-45",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_52.jpg"
     },
     "53": {
       "title": "En Route Low-Altitude Chart Segment",
       "page": 78,
       "file": "/faa-figures/ir/figure_53.jpg"
     },
+    "55": {
+      "title": "Jeppesen IR Test Guide Figure 55 (p. 6-7)",
+      "page": 185,
+      "printed_page": "6-7",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_55.jpg"
+    },
+    "58": {
+      "title": "Jeppesen IR Test Guide Figure 58 (p. 2-59)",
+      "page": 76,
+      "printed_page": "2-59",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_58.jpg"
+    },
     "59": {
       "title": "En Route Low-Altitude Chart Segment",
       "page": 79,
       "file": "/faa-figures/ir/figure_59.jpg"
+    },
+    "60": {
+      "title": "Jeppesen IR Test Guide Figure 60 (p. 2-60)",
+      "page": 77,
+      "printed_page": "2-60",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_60.jpg"
     },
     "61": {
       "title": "CDI Indicator",
@@ -113,20 +283,62 @@
       "page": 84,
       "file": "/faa-figures/ir/figure_67.jpg"
     },
+    "69": {
+      "title": "Jeppesen IR Test Guide Figure 69 (p. 2-12)",
+      "page": 34,
+      "printed_page": "2-12",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_69.jpg"
+    },
     "71": {
       "title": "En Route Low-Altitude Chart Segment",
       "page": 85,
       "file": "/faa-figures/ir/figure_71.jpg"
+    },
+    "72": {
+      "title": "Jeppesen IR Test Guide Figure 72 (p. 10-51)",
+      "page": 359,
+      "printed_page": "10-51",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_72.jpg"
+    },
+    "73": {
+      "title": "Jeppesen IR Test Guide Figure 73 (p. 7-9)",
+      "page": 195,
+      "printed_page": "7-9",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_73.jpg"
+    },
+    "74": {
+      "title": "Jeppesen IR Test Guide Figure 74 (p. 10-53)",
+      "page": 361,
+      "printed_page": "10-53",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_74.jpg"
     },
     "76": {
       "title": "VOR Indications and Excerpts from Chart Supplement (HLN)",
       "page": 87,
       "file": "/faa-figures/ir/figure_76.jpg"
     },
+    "77": {
+      "title": "Jeppesen IR Test Guide Figure 77 (p. 10-56)",
+      "page": 364,
+      "printed_page": "10-56",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_77.jpg"
+    },
     "78": {
       "title": "En Route Low-Altitude Chart Segment",
       "page": 88,
       "file": "/faa-figures/ir/figure_78.jpg"
+    },
+    "80": {
+      "title": "Jeppesen IR Test Guide Figure 80 (p. 7-11)",
+      "page": 197,
+      "printed_page": "7-11",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_80.jpg"
     },
     "81": {
       "title": "Dual VOR System, VOT Check",
@@ -137,6 +349,13 @@
       "title": "Dual VOR System, Accuracy Check",
       "page": 90,
       "file": "/faa-figures/ir/figure_82.jpg"
+    },
+    "85": {
+      "title": "Jeppesen IR Test Guide Figure 85 (p. 4-8)",
+      "page": 149,
+      "printed_page": "4-8",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_85.jpg"
     },
     "86": {
       "title": "CDI and OBS Indicators",
@@ -167,6 +386,20 @@
       "title": "En Route Low-Altitude Chart Segment",
       "page": 96,
       "file": "/faa-figures/ir/figure_91.jpg"
+    },
+    "92": {
+      "title": "Jeppesen IR Test Guide Figure 92 (p. 3-11)",
+      "page": 118,
+      "printed_page": "3-11",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_92.jpg"
+    },
+    "93": {
+      "title": "Jeppesen IR Test Guide Figure 93 (p. 3-14)",
+      "page": 121,
+      "printed_page": "3-14",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_93.jpg"
     },
     "94": {
       "title": "Application Examples for Holding Positions",
@@ -243,10 +476,115 @@
       "page": 111,
       "file": "/faa-figures/ir/figure_116.jpg"
     },
+    "117": {
+      "title": "Jeppesen IR Test Guide Figure 117 (p. 5-27)",
+      "page": 175,
+      "printed_page": "5-27",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_117.jpg"
+    },
+    "118": {
+      "title": "Jeppesen IR Test Guide Figure 118 (p. 8-12)",
+      "page": 234,
+      "printed_page": "8-12",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_118.jpg"
+    },
+    "119": {
+      "title": "Jeppesen IR Test Guide Figure 119 (p. 7-12)",
+      "page": 198,
+      "printed_page": "7-12",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_119.jpg"
+    },
+    "120": {
+      "title": "Jeppesen IR Test Guide Figure 120 (p. 7-13)",
+      "page": 199,
+      "printed_page": "7-13",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_120.jpg"
+    },
+    "121": {
+      "title": "Jeppesen IR Test Guide Figure 121 (p. 7-14)",
+      "page": 200,
+      "printed_page": "7-14",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_121.jpg"
+    },
+    "122": {
+      "title": "Jeppesen IR Test Guide Figure 122 (p. 7-16)",
+      "page": 202,
+      "printed_page": "7-16",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_122.jpg"
+    },
+    "123": {
+      "title": "Jeppesen IR Test Guide Figure 123 (p. 7-17)",
+      "page": 203,
+      "printed_page": "7-17",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_123.jpg"
+    },
+    "124": {
+      "title": "Jeppesen IR Test Guide Figure 124 (p. 7-30)",
+      "page": 216,
+      "printed_page": "7-30",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_124.jpg"
+    },
+    "125": {
+      "title": "Jeppesen IR Test Guide Figure 125 (p. 7-31)",
+      "page": 217,
+      "printed_page": "7-31",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_125.jpg"
+    },
+    "126": {
+      "title": "Jeppesen IR Test Guide Figure 126 (p. 7-19)",
+      "page": 205,
+      "printed_page": "7-19",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_126.jpg"
+    },
+    "127": {
+      "title": "Jeppesen IR Test Guide Figure 127 (p. 8-2)",
+      "page": 224,
+      "printed_page": "8-2",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_127.jpg"
+    },
+    "128": {
+      "title": "Jeppesen IR Test Guide Figure 128 (p. 8-3)",
+      "page": 225,
+      "printed_page": "8-3",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_128.jpg"
+    },
+    "129": {
+      "title": "Jeppesen IR Test Guide Figure 129 (p. 8-29)",
+      "page": 251,
+      "printed_page": "8-29",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_129.jpg"
+    },
+    "130": {
+      "title": "Jeppesen IR Test Guide Figure 130 (p. 7-20)",
+      "page": 206,
+      "printed_page": "7-20",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_130.jpg"
+    },
     "131": {
       "title": "VOR/DME RWY 33L",
       "page": 112,
       "file": "/faa-figures/ir/figure_131.jpg"
+    },
+    "133": {
+      "title": "Jeppesen IR Test Guide Figure 133 (p. 8-14)",
+      "page": 236,
+      "printed_page": "8-14",
+      "source": "Jeppesen Instrument Rating FAA Airmen Knowledge Test Guide (inline chapter figure)",
+      "file": "/faa-figures/ir/figure_133.jpg"
     },
     "134": {
       "title": "2-BAR VASI",
@@ -907,6 +1245,176 @@
       "title": "Graphical Forecast for Aviation",
       "page": 249,
       "file": "/faa-figures/ir/figure_271.jpg"
+    }
+  },
+  "legends": {
+    "1": {
+      "label": "L-1",
+      "title": "Legend Information — Abbreviations",
+      "page": 401,
+      "file": "/faa-figures/ir/legend_1.jpg"
+    },
+    "2": {
+      "label": "L-2",
+      "title": "Directory Legend — Sample",
+      "page": 402,
+      "file": "/faa-figures/ir/legend_2.jpg"
+    },
+    "3": {
+      "label": "L-3",
+      "title": "Directory Legend",
+      "page": 403,
+      "file": "/faa-figures/ir/legend_3.jpg"
+    },
+    "4": {
+      "label": "L-4",
+      "title": "Directory Legend — Facilities & Services",
+      "page": 404,
+      "file": "/faa-figures/ir/legend_4.jpg"
+    },
+    "5": {
+      "label": "L-5",
+      "title": "Directory Legend — Fuel Codes & Services",
+      "page": 405,
+      "file": "/faa-figures/ir/legend_5.jpg"
+    },
+    "6": {
+      "label": "L-6",
+      "title": "Directory Legend — FAA Inspection & Lighting",
+      "page": 406,
+      "file": "/faa-figures/ir/legend_6.jpg"
+    },
+    "7": {
+      "label": "L-7",
+      "title": "Directory Legend — Runway Declared Distance Information",
+      "page": 407,
+      "file": "/faa-figures/ir/legend_7.jpg"
+    },
+    "8": {
+      "label": "L-8",
+      "title": "Directory Legend — Terminal Services",
+      "page": 408,
+      "file": "/faa-figures/ir/legend_8.jpg"
+    },
+    "9": {
+      "label": "L-9",
+      "title": "Directory Legend — Weather & Inflight Advisories",
+      "page": 409,
+      "file": "/faa-figures/ir/legend_9.jpg"
+    },
+    "10": {
+      "label": "L-10",
+      "title": "Terms / Landing Minima Data",
+      "page": 410,
+      "file": "/faa-figures/ir/legend_10.jpg"
+    },
+    "11": {
+      "label": "L-11",
+      "title": "Terms / Landing Minima Data — Copter Minima",
+      "page": 411,
+      "file": "/faa-figures/ir/legend_11.jpg"
+    },
+    "12": {
+      "label": "L-12",
+      "title": "General Info",
+      "page": 412,
+      "file": "/faa-figures/ir/legend_12.jpg"
+    },
+    "13": {
+      "label": "L-13",
+      "title": "General Info — Abbreviations",
+      "page": 413,
+      "file": "/faa-figures/ir/legend_13.jpg"
+    },
+    "14": {
+      "label": "L-14",
+      "title": "Instrument Approach Procedures (Charts) Legend",
+      "page": 414,
+      "file": "/faa-figures/ir/legend_14.jpg"
+    },
+    "15": {
+      "label": "L-15",
+      "title": "Instrument Approach Procedures (Charts) Legend (cont.)",
+      "page": 415,
+      "file": "/faa-figures/ir/legend_15.jpg"
+    },
+    "16": {
+      "label": "L-16",
+      "title": "Instrument Takeoff Procedure Charts & Rate-of-Climb Table",
+      "page": 416,
+      "file": "/faa-figures/ir/legend_16.jpg"
+    },
+    "17": {
+      "label": "L-17",
+      "title": "Instrument Approach Procedures Legend — Planview / Profile",
+      "page": 417,
+      "file": "/faa-figures/ir/legend_17.jpg"
+    },
+    "18": {
+      "label": "L-18",
+      "title": "Airport Diagram / Airport Sketch Legend",
+      "page": 418,
+      "file": "/faa-figures/ir/legend_18.jpg"
+    },
+    "19": {
+      "label": "L-19",
+      "title": "Approach Lighting Systems — United States",
+      "page": 419,
+      "file": "/faa-figures/ir/legend_19.jpg"
+    },
+    "20": {
+      "label": "L-20",
+      "title": "Approach Lighting Systems — United States (cont.)",
+      "page": 420,
+      "file": "/faa-figures/ir/legend_20.jpg"
+    },
+    "21": {
+      "label": "L-21",
+      "title": "Rate of Descent Table",
+      "page": 421,
+      "file": "/faa-figures/ir/legend_21.jpg"
+    },
+    "22": {
+      "label": "L-22",
+      "title": "Inoperative Components or Visual Aids Table",
+      "page": 422,
+      "file": "/faa-figures/ir/legend_22.jpg"
+    },
+    "23": {
+      "label": "L-23",
+      "title": "PAPI / Visual Glideslope Indicators & Panels",
+      "page": 423,
+      "file": "/faa-figures/ir/legend_23.jpg"
+    },
+    "24": {
+      "label": "L-24",
+      "title": "Air Traffic Services and Airspace Information",
+      "page": 424,
+      "file": "/faa-figures/ir/legend_24.jpg"
+    },
+    "25": {
+      "label": "L-25",
+      "title": "Military Training Routes (MTR) & Cruising Altitudes (U.S.)",
+      "page": 425,
+      "file": "/faa-figures/ir/legend_25.jpg"
+    },
+    "26": {
+      "label": "L-26",
+      "title": "Air Navigation Radio Aids",
+      "page": 426,
+      "file": "/faa-figures/ir/legend_26.jpg"
+    },
+    "27": {
+      "label": "L-27",
+      "title": "Enroute Low-Altitude Chart Legend",
+      "page": 427,
+      "file": "/faa-figures/ir/legend_27.jpg"
+    },
+    "28": {
+      "label": "L-28",
+      "title": "Temperature Conversion Chart",
+      "page": 428,
+      "file": "/faa-figures/ir/legend_28.jpg"
     }
   }
 }

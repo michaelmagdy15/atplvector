@@ -188,6 +188,10 @@ export const QuizMode: React.FC<QuizModeProps> = ({ questions, category, mode, o
                 src={figUrl}
                 alt={`FAA Figure ${figRef}`}
                 style={{ maxWidth: '100%', maxHeight: '300px', objectFit: 'contain', borderRadius: '8px', border: '1px solid var(--glass-border)', cursor: 'pointer' }}
+                onError={(e) => {
+                  const parent = e.currentTarget.parentElement;
+                  if (parent) parent.style.display = 'none';
+                }}
                 onClick={() => {
                   setSelectedFigure({ url: figUrl, number: figRef });
                   setFigureModalOpen(true);
