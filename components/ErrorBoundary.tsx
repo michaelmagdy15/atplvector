@@ -19,6 +19,8 @@ function isDynamicImportError(error: Error | null | undefined): boolean {
         /Failed to fetch dynamically imported module/i.test(msg) ||
         /Importing a module script failed/i.test(msg) ||
         /error loading dynamically imported module/i.test(msg) ||
+        /not a valid JavaScript MIME type/i.test(msg) ||
+        /Expected a JavaScript(-or-Wasm)? module script/i.test(msg) ||
         /Unable to preload CSS/i.test(msg) ||
         /Load failed/i.test(msg)
     );
