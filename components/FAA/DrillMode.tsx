@@ -97,40 +97,85 @@ function getOneLineExplanation(explanation: string | undefined): { short: string
 }
 
 export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, onBack }) => {
-  const [masteryTarget, setMasteryTarget] = useState<MasteryTarget>(2);
+  const metaStorageKey = `faa_${mode}_drill_meta`;
+  const loadDrillMeta = (): { target?: MasteryTarget; streak?: number; bestStreak?: number; retryIds?: string[]; lastQuestionId?: string } => {
+    try {
+      const raw = localStorage.getItem(metaStorageKey);
+      return raw ? JSON.parse(raw) : {};
+    } catch {
+      return {};
+    }
+  };
+  const initialMeta = useMemo(() => loadDrillMeta(), [metaStorageKey]);
+
+  const [masteryTarget, setMasteryTarget] = useState<MasteryTarget>(() => initialMeta.target === 2 ? 2 : 1);
   const [masteryMap, setMasteryMap] = useState<Record<string, number>>(() => loadMasteryMap(mode));
-  const [queue, setQueue] = useState<Question[]>(() => [...questions]);
-  const [retryIds, setRetryIds] = useState<Set<string>>(() => new Set());
+  const [queue, setQueue] = useState<Question[]>(() => {
+    const savedMap = loadMasteryMap(mode);
+    const tgt: MasteryTarget = initialMeta.target === 2 ? 2 : 1;
+    const unmastered = questions.filter((q) => (savedMap[q.id] || 0) < tgt);
+    return unmastered.length > 0 ? unmastered : [...questions];
+  });
+  const [retryIds, setRetryIds] = useState<Set<string>>(() => new Set(initialMeta.retryIds || []));
   const [phase, setPhase] = useState<CardPhase>('answering');
   const [wrongKey, setWrongKey] = useState<string | null>(null);
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
-  const [streak, setStreak] = useState(0);
-  const [bestStreak, setBestStreak] = useState(0);
+  const [streak, setStreak] = useState<number>(() => initialMeta.streak || 0);
+  const [bestStreak, setBestStreak] = useState<number>(() => initialMeta.bestStreak || 0);
   const [cardsReviewed, setCardsReviewed] = useState(0);
   const [peekMode, setPeekMode] = useState(false);
   const [showSummary, setShowSummary] = useState(false);
   const [showFullExp, setShowFullExp] = useState(false);
-  const [filterMode, setFilterMode] = useState<'all' | 'unmastered'>('all');
+  const [filterMode, setFilterMode] = useState<'all' | 'unmastered'>('unmastered');
   const [figureModalOpen, setFigureModalOpen] = useState(false);
   const [selectedFigure, setSelectedFigure] = useState<{ url: string; number: number } | null>(null);
+
+  // Persist drill meta (streak, target, retryIds) immediately to localStorage
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        metaStorageKey,
+        JSON.stringify({
+          target: masteryTarget,
+          streak,
+          bestStreak,
+          retryIds: Array.from(retryIds),
+          lastQuestionId: queue[0]?.id,
+        })
+      );
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [metaStorageKey, masteryTarget, streak, bestStreak, retryIds, queue]);
 
   const prevModeRef = useRef(mode);
   useEffect(() => {
     if (prevModeRef.current !== mode) {
       prevModeRef.current = mode;
-      setMasteryMap(loadMasteryMap(mode));
+      const loadedMap = loadMasteryMap(mode);
+      setMasteryMap(loadedMap);
+      try {
+        const raw = localStorage.getItem(`faa_${mode}_drill_meta`);
+        const m = raw ? JSON.parse(raw) : {};
+        setMasteryTarget(m.target === 2 ? 2 : 1);
+        setStreak(m.streak || 0);
+        setBestStreak(m.bestStreak || 0);
+        setRetryIds(new Set(m.retryIds || []));
+      } catch {
+        setRetryIds(new Set());
+      }
     }
   }, [mode]);
 
-  // Reset queue if questions prop changes identity/length
+  // Reset queue only when questions identity/length genuinely changes (keep unmastered progress!)
   useEffect(() => {
-    setQueue([...questions]);
-    setRetryIds(new Set());
+    const loadedMap = loadMasteryMap(mode);
+    const unmastered = questions.filter((q) => (loadedMap[q.id] || 0) < masteryTarget);
+    setQueue(unmastered.length > 0 ? unmastered : [...questions]);
     setPhase('answering');
     setWrongKey(null);
     setSelectedKey(null);
     setShowFullExp(false);
-    setFilterMode('all');
   }, [questions]);
 
   const currentQuestion = queue[0] ?? null;

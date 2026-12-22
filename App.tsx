@@ -239,9 +239,14 @@ const App: React.FC = () => {
                         await signInWithCustomToken(auth, token);
                         console.log("Firebase Auth synced with Clerk successfully.");
                     }
-                } catch (err) {
-                    console.warn("Could not sync Firebase Auth with Clerk:", err);
-                }
+                    } catch (err: any) {
+                        const msg = err?.message || String(err);
+                        if (msg.includes('firebase is disabled') || msg.includes('integration_firebase')) {
+                            console.info("Firebase cloud sync skipped (Clerk Firebase integration disabled — using localStorage).");
+                        } else {
+                            console.warn("Could not sync Firebase Auth with Clerk:", err);
+                        }
+                    }
             };
 
             syncFirebase().finally(() => {
@@ -630,14 +635,16 @@ const App: React.FC = () => {
                             return { ...u, dailyStudyData: newDailyData };
                         });
 
-                        updateDoc(doc(db, 'profiles', user.id), { 
-                            study_seconds: newValue,
-                            last_active_at: new Date().toISOString(),
-                            is_online: true,
-                            [`daily_study_data.${todayDateStr}`]: increment(30)
-                        }).catch(error => {
-                            console.error("Failed to auto-save study time:", error);
-                        });
+                        if (auth.currentUser) {
+                            updateDoc(doc(db, 'profiles', user.id), { 
+                                study_seconds: newValue,
+                                last_active_at: new Date().toISOString(),
+                                is_online: true,
+                                [`daily_study_data.${todayDateStr}`]: increment(30)
+                            }).catch(error => {
+                                console.warn("Failed to auto-save study time:", error);
+                            });
+                        }
                     }
                     return newValue;
                 });
@@ -656,7 +663,9 @@ const App: React.FC = () => {
                 startTimer();
             } else {
                 stopTimer();
-                updateDoc(doc(db, 'profiles', user.id), { study_seconds: studyTimeRef.current }).catch(err => console.warn('Failed to save study time on tab hide:', err));
+                if (auth.currentUser) {
+                    updateDoc(doc(db, 'profiles', user.id), { study_seconds: studyTimeRef.current }).catch(err => console.warn('Failed to save study time on tab hide:', err));
+                }
             }
         };
 
@@ -669,7 +678,9 @@ const App: React.FC = () => {
         return () => {
             stopTimer();
             document.removeEventListener('visibilitychange', handleVisibility);
-            updateDoc(doc(db, 'profiles', user.id), { study_seconds: studyTimeRef.current }).catch(err => console.warn('Failed to save study time on cleanup:', err));
+            if (auth.currentUser) {
+                updateDoc(doc(db, 'profiles', user.id), { study_seconds: studyTimeRef.current }).catch(err => console.warn('Failed to save study time on cleanup:', err));
+            }
         };
     }, [user?.id]);
 
