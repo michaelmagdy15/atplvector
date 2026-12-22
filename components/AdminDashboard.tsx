@@ -107,7 +107,7 @@ const PLAN_OPTIONS: {
 ];
 
 const SPECIAL_SUITES = [
-  { id: 'EGYPTAIR', name: 'EgyptAir ABC 4th Ed & COMPASS Suite' },
+  { id: 'EGYPTAIR', name: 'ABC 4th Ed & COMPASS Suite' },
   { id: 'COMPASS', name: 'COMPASS™ & AON Psychometric 9-Test Battery' },
   { id: 'FAA', name: 'FAA Knowledge Test & C172 Flight Deck' },
 ];

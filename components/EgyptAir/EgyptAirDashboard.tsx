@@ -244,7 +244,7 @@ export const EgyptAirDashboard: React.FC<Props> = ({ onChangeView }) => {
           <div className="inline-flex items-center gap-3">
             <span className="h-2 w-2 rounded-full bg-cyan-400 animate-ping"></span>
             <span className="text-xs font-black uppercase tracking-[0.2em] bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-3 py-1.5 rounded-full">
-              EgyptAir Cadet Prep Suite
+              ABC 4th Edition Prep Suite
             </span>
           </div>
         </div>
@@ -257,9 +257,9 @@ export const EgyptAirDashboard: React.FC<Props> = ({ onChangeView }) => {
           
           <div className="max-w-3xl space-y-6">
             <h1 className="text-4xl md:text-6xl font-black tracking-tight text-white leading-tight">
-              EgyptAir Cadet <br/>
+              ABC 4th Edition <br/>
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">
-                ABC 4th Edition Ground School
+                Ground School Course
               </span>
             </h1>
             <p className="text-slate-300 text-lg leading-relaxed opacity-95">

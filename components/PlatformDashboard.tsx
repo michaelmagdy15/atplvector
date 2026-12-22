@@ -515,14 +515,14 @@ const PlatformDashboard: React.FC<Props> = ({ onChangeView, studyTime, user }) =
           </div>
         </div>
 
-        {/* EgyptAir Cadet Portal */}
+        {/* ABC 4th Edition Course Portal */}
         <div
           onClick={() => onChangeView(View.EGYPTAIR_DASHBOARD)}
           className="bg-bg p-6 md:p-8 flex flex-col justify-between hover:bg-bg-raised transition-colors cursor-pointer group"
         >
           <div>
             <div className="flex items-center justify-between mb-5">
-              <span className="hud-label text-cyan-400">AIRLINE PORTAL // EGYPTAIR</span>
+              <span className="hud-label text-cyan-400">COURSE PORTAL // ABC 4TH ED</span>
               <Plane size={18} className="text-cyan-400" />
             </div>
             <h3 className="font-display text-2xl font-medium text-ink mb-2 group-hover:text-cyan-400 transition-colors">
@@ -533,7 +533,7 @@ const PlatformDashboard: React.FC<Props> = ({ onChangeView, studyTime, user }) =
             </p>
           </div>
           <div className="flex items-center justify-between pt-4 mt-6 border-t border-line font-mono text-[11px] uppercase tracking-[0.12em] text-cyan-400">
-            <span>Enter Cadet Portal</span>
+            <span>Enter ABC Course</span>
             <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </div>
         </div>

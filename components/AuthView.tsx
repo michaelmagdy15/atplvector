@@ -715,7 +715,7 @@ const AuthView: React.FC<Props> = ({
                   onClick={() => scrollToSection('capabilities')}
                   className="text-left px-6 py-3.5 text-slate-200 font-medium hover:bg-white/10 rounded-xl transition-all"
                 >
-                  02 / Features &amp; EgyptAir Portal
+                  02 / Features &amp; ABC Course
                 </button>
                 <button
                   type="button"
@@ -1409,7 +1409,7 @@ const AuthView: React.FC<Props> = ({
             eyebrow={{
               index: '02',
               label: 'COMPLETE PILOT SUITE // VISUAL STUDY STACK',
-              right: 'EASA ATPL · PPL · EGYPTAIR CADET PORTAL',
+              right: 'EASA ATPL · PPL · ABC 4TH ED',
             }}
           >
             <div className="text-center mb-16">
@@ -1590,13 +1590,13 @@ const AuthView: React.FC<Props> = ({
                   <div className="p-6 rounded-2xl bg-cyan-950/30 border border-cyan-500/20 backdrop-blur-md flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
                     <div className="space-y-1">
                       <div className="text-xs text-cyan-400 font-bold uppercase tracking-widest">
-                        Special EgyptAir Cadets Update
+                        ABC Course Update
                       </div>
                       <h4 className="text-white font-bold text-lg">
                         ABC 4th Edition Ground School Preparation
                       </h4>
                       <p className="text-slate-400 text-sm">
-                        Access exclusive simulators, regulations quizzes, fuel planners, and CRM scenario builders tuned to EgyptAir cadet requirements.
+                        Access exclusive simulators, regulations quizzes, fuel planners, and CRM scenario builders built around the ABC 4th Edition syllabus.
                       </p>
                     </div>
                     <button
@@ -1609,13 +1609,10 @@ const AuthView: React.FC<Props> = ({
                 </div>
 
                 <div className="md:w-1/3 w-full flex items-center justify-center relative">
-                  <div className="w-56 h-56 rounded-full bg-slate-900/80 border border-cyan-500/30 flex items-center justify-center relative shadow-inner overflow-hidden p-8">
+                  <div className="w-56 h-56 rounded-full bg-slate-900/80 border border-cyan-500/30 flex flex-col items-center justify-center relative shadow-inner overflow-hidden p-8 text-center">
                     <div className="absolute -inset-4 bg-cyan-500/10 rounded-full blur-xl animate-pulse" />
-                    <img
-                      src="/assets/egyptair_logo.png"
-                      alt="EgyptAir Logo"
-                      className="w-full h-full object-contain filter brightness-0 invert drop-shadow-[0_0_12px_rgba(6,182,212,0.3)]"
-                    />
+                    <span className="relative text-4xl font-black tracking-tight text-cyan-400">ABC</span>
+                    <span className="relative text-xs font-mono uppercase tracking-[0.22em] text-slate-300 mt-1">4th Edition</span>
                   </div>
                 </div>
               </div>
