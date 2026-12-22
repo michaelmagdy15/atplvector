@@ -42,8 +42,9 @@ import {
   ThemeToggleButton,
 } from './artcraft/SectionShell';
 import { AvionicsSpiralCanvas } from './artcraft/AvionicsSpiralCanvas';
-import { FlightDeckSplitViewport } from './artcraft/FlightDeckSplitViewport';
 import { FlightLevelRuler } from './artcraft/FlightLevelRuler';
+
+const A320ShowcaseStage = React.lazy(() => import('./three/A320ShowcaseStage'));
 
 type AuthViewMode = 'LOGIN' | 'SIGNUP' | 'FORGOT_PASS' | 'RESET_PASSWORD';
 
@@ -1653,14 +1654,14 @@ const AuthView: React.FC<Props> = ({
           </SectionShell>
 
           {/* =====================================================================
-              03 / INTERACTIVE 3D WIREFRAME VS. GLASS COCKPIT SPLIT VIEWPORT + 3D STACK
+              03 / INTERACTIVE 3D AIRBUS A320 SHOWCASE
           ====================================================================== */}
           <SectionShell
             id="viewport-3d"
             eyebrow={{
               index: '03',
-              label: 'THE VECTOR EXPERIENCE // 3D WIREFRAME VS. LIVE GLASS COCKPIT',
-              right: 'SCRUB POINTER ACROSS VIEWPORT',
+              label: 'THE VECTOR EXPERIENCE // INTERACTIVE 3D AIRBUS A320',
+              right: 'ORBIT · ZOOM · PHASE PREVIEW',
             }}
           >
             <div className="text-center mb-14">
@@ -1674,12 +1675,20 @@ const AuthView: React.FC<Props> = ({
                 </span>
               </h2>
               <p className="text-slate-400 max-w-2xl mx-auto text-base md:text-lg">
-                Move your cursor across the live split viewport below to compare our 3D aerodynamic vector solver on the left with the glass-cockpit EASA simulator on the right.
+                Orbit the same animated Airbus A320 airframe used across our performance and flight-mechanics labs. Switch flight phases below to inspect gear, flaps, wing flex, fan spin, and strobe cadence in real time.
               </p>
             </div>
 
-            {/* ArtCraft Pointer-Scrubbable 3D Split Viewport */}
-            <FlightDeckSplitViewport onLaunchDemo={onDemoLogin} />
+            {/* Lazy-loaded Interactive 3D Airbus A320 Showcase */}
+            <React.Suspense
+              fallback={
+                <div className="h-[480px] rounded-2xl border border-white/10 bg-[#070b14] flex items-center justify-center font-mono text-[11px] uppercase tracking-[0.22em] text-slate-400">
+                  Loading 3D Airbus A320…
+                </div>
+              }
+            >
+              <A320ShowcaseStage onLaunchDemo={onDemoLogin} />
+            </React.Suspense>
 
             {/* Feature Tickers */}
             <div className="mt-10 py-6 bg-slate-900/50 border border-line">
