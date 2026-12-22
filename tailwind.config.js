@@ -14,10 +14,10 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Fira Sans', 'Inter', 'sans-serif'],
-                display: ['Archivo', 'Fira Sans', 'system-ui', 'sans-serif'],
-                serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-                mono: ['"JetBrains Mono"', 'Fira Code', 'monospace'],
+                sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                display: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                serif: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
             },
             colors: {
                 background: '#030712',
