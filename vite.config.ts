@@ -74,20 +74,28 @@ export default defineConfig(({ mode }) => {
           navigateFallbackDenylist: [/^\/__\/auth/, /^\/sso-callback/, /^\/api\//, /\/[^/?]+\.[a-z0-9]+$/i],
           runtimeCaching: [
             {
-              // Route chunks + the vendor graph they pull in. Stale-while-revalidate
-              // means a user who already visited a subject gets it instantly offline.
+              // Never cache text/html responses as script/style (prevents SPA fallback poisoning on deploys).
               urlPattern: ({ request }) =>
                 request.destination === 'script' || request.destination === 'style',
-              handler: 'StaleWhileRevalidate',
+              handler: 'NetworkFirst',
               options: {
-                cacheName: 'atpl-chunks',
+                cacheName: 'atpl-chunks-v2',
                 expiration: {
                   maxEntries: 250,
-                  maxAgeSeconds: 30 * 24 * 60 * 60
+                  maxAgeSeconds: 7 * 24 * 60 * 60
                 },
                 cacheableResponse: {
                   statuses: [0, 200]
-                }
+                },
+                plugins: [
+                  {
+                    cacheWillUpdate: async ({ response }: { response: Response }) => {
+                      const ct = response.headers.get('content-type') || '';
+                      if (ct.includes('text/html')) return null;
+                      return response;
+                    }
+                  }
+                ]
               }
             },
             {

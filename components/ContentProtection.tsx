@@ -87,6 +87,7 @@ const ContentProtection: React.FC<Props> = ({
       {/* Dynamic Traceable Watermark Overlay Grid */}
       <div 
         className="fixed inset-0 pointer-events-none z-50 flex flex-wrap opacity-[0.035] overflow-hidden select-none"
+        style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 50, opacity: 0.035, overflow: 'hidden' }}
         aria-hidden="true"
       >
         {Array.from({ length: 24 }).map((_, i) => (
