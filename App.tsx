@@ -615,7 +615,6 @@ const App: React.FC = () => {
 
                     if (hoursSinceDemoStart < 3) {
                         isDemoActive = true;
-                        allowedSubjects = ['ALL']; // Full access for 3 hours
                         isTrialActive = false; // Demo takes precedence
                         isTrialExpired = false;
                     } else {
@@ -890,10 +889,9 @@ const App: React.FC = () => {
 
     const FREE_ACCESS_CODES = ['COMPASS', 'APTITUDE', 'PILOT_APTITUDE'];
     const isSubjectAllowed = (code: string) => {
-        if (!user) return false;
+        if (!user || user.id === 'demo-user') return false;
         if (FREE_ACCESS_CODES.includes(code.toUpperCase())) return true;
         if (user.isAdmin) return true;
-        if (user.status === AuthStatus.DEMO_PREVIEW) return true;
         if (user.allowedSubjects?.includes('ALL')) return true;
         return user.allowedSubjects?.includes(code);
     };
@@ -922,19 +920,6 @@ const App: React.FC = () => {
                     <AuthView
                         onAuthChange={setUser}
                         initialView={authInitialView}
-                        onDemoLogin={() => {
-                            setUser({
-                                id: 'demo-user',
-                                email: 'demo@atplvector.com',
-                                fullName: 'Captain Demo',
-                                status: AuthStatus.ACTIVE,
-                                studySeconds: 3600,
-                                subscriptionTier: 'PRO_MONTHLY',
-                                allowedSubjects: ['ALL'],
-                                isAdmin: false,
-                                isApproved: true
-                            });
-                        }}
                     />
                 </React.Suspense>
             </ErrorBoundary>

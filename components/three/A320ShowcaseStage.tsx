@@ -2,7 +2,7 @@ import React, { Suspense, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls, Grid } from '@react-three/drei';
 import * as THREE from 'three';
-import { Play, Rotate3d } from 'lucide-react';
+import { Rotate3d } from 'lucide-react';
 import { AirbusA320Model } from './AirbusA320Model';
 
 export type A320FlightPhase = 'takeoff' | 'cruise' | 'approach';
@@ -165,7 +165,7 @@ export interface A320ShowcaseStageProps {
   onLaunchDemo?: () => void;
 }
 
-export const A320ShowcaseStage: React.FC<A320ShowcaseStageProps> = ({ onLaunchDemo }) => {
+export const A320ShowcaseStage: React.FC<A320ShowcaseStageProps> = () => {
   const [phase, setPhase] = useState<A320FlightPhase>('cruise');
   const [webglLost, setWebglLost] = useState(false);
 
@@ -197,16 +197,6 @@ export const A320ShowcaseStage: React.FC<A320ShowcaseStageProps> = ({ onLaunchDe
             <Rotate3d size={12} className="text-sky-400" />
             Drag to orbit · Scroll to zoom
           </span>
-          {onLaunchDemo && (
-            <button
-              type="button"
-              onClick={onLaunchDemo}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[10px] font-mono uppercase tracking-[0.18em] text-slate-200 transition-colors cursor-pointer"
-            >
-              <Play size={10} className="fill-current" />
-              Launch Demo
-            </button>
-          )}
         </div>
       </div>
 

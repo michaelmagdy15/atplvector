@@ -1331,15 +1331,14 @@ const AuthView: React.FC<Props> = ({
                           )}
                         </div>
 
-                        {view === 'LOGIN' && onDemoLogin && (
+                        {view === 'LOGIN' && (
                           <div className="pt-3 border-t border-white/10">
                             <button
                               type="button"
-                              onClick={onDemoLogin}
-                              className="w-full bg-white/5 hover:bg-white/10 text-slate-300 py-2.5 rounded-xl font-bold transition-all flex items-center justify-center border border-white/10 hover:border-emerald-500/50 hover:text-emerald-400 group cursor-pointer text-sm"
+                              onClick={() => switchView('SIGNUP')}
+                              className="w-full bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 py-2.5 rounded-xl font-bold transition-all flex items-center justify-center border border-emerald-500/35 hover:border-emerald-400/60 group cursor-pointer text-sm"
                             >
-                              <PlayCircle className="mr-2 w-4 h-4 text-emerald-400 group-hover:scale-110 transition-transform" />{' '}
-                              Demo Access
+                              Free — Sign Up to Unlock All Aptitude Tests
                             </button>
                           </div>
                         )}
@@ -1687,7 +1686,7 @@ const AuthView: React.FC<Props> = ({
                 </div>
               }
             >
-              <A320ShowcaseStage onLaunchDemo={onDemoLogin} />
+              <A320ShowcaseStage />
             </React.Suspense>
 
             {/* Feature Tickers */}
