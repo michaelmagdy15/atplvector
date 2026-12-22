@@ -160,7 +160,7 @@ const ArchitectureSection = () => {
                     </p>
                     <div className="mt-auto w-full bg-slate-800 p-3 rounded text-xs text-left border-l-2 border-sky-400">
                         <strong className="block text-slate-200 mb-1">Atomic Clocks (Onboard SV)</strong>
-                        Each satellite carries <strong className="text-amber-400">4 Atomic Clocks</strong> (Cesium & Rubidium standards) with nanosecond precision ($10^{-9}\text{ s}$).
+                        Each satellite carries <strong className="text-amber-400">4 Atomic Clocks</strong> (Cesium & Rubidium standards) with nanosecond precision (10⁻⁹ s).
                     </div>
                 </div>
 

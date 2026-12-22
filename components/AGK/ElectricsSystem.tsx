@@ -198,7 +198,7 @@ const ACGeneration = () => {
                             </div>
                             <div className="p-3 bg-slate-950 rounded-xl border border-slate-800">
                                 <strong className="text-white block mb-1">Phase-to-Phase: 200V AC</strong>
-                                Root-3 multiplier ($115\text{V} \times \sqrt{`{3}`} \approx 199.2\text{V} \approx 200\text{V}$). Powers heavy 3-phase fuel pumps, flap motors, and hydraulic pumps.
+                                Root-3 multiplier (115V × √3 ≈ 199.2V ≈ 200V). Powers heavy 3-phase fuel pumps, flap motors, and hydraulic pumps.
                             </div>
                         </div>
                         <p className="text-xs text-slate-400">
@@ -357,7 +357,7 @@ const DCGeneration = () => {
                                 <span className="text-[10px] font-mono text-cyan-400">Transport Standard</span>
                             </div>
                             <div className="space-y-2 text-xs text-slate-300 leading-relaxed">
-                                <div>• <strong>Electrolyte:</strong> Potassium Hydroxide ($KOH$).</div>
+                                <div>• <strong>Electrolyte:</strong> Potassium Hydroxide (KOH).</div>
                                 <div>• <strong>Advantage:</strong> Very low internal resistance; delivers enormous starting currents for APU and engine start without voltage sagging.</div>
                                 <div>• <strong>State of Charge:</strong> Cannot be measured by hydrometer (electrolyte density does not change with charge!). Must be bench tested.</div>
                             </div>
@@ -379,7 +379,7 @@ const DCGeneration = () => {
                                 <span className="text-[10px] font-mono text-slate-400">General Aviation</span>
                             </div>
                             <div className="space-y-2 text-xs text-slate-300 leading-relaxed">
-                                <div>• <strong>Electrolyte:</strong> Dilute Sulphuric Acid ($H_2SO_4$).</div>
+                                <div>• <strong>Electrolyte:</strong> Dilute Sulphuric Acid (H₂SO₄).</div>
                                 <div>• <strong>State of Charge Check:</strong> Measured directly by checking electrolyte Specific Gravity (SG) using a <strong>hydrometer</strong>.</div>
                                 <div>• <strong>Full Charge SG:</strong> 1.270 to 1.280 at 15°C.</div>
                                 <div>• <strong>Discharged SG:</strong> ~1.100.</div>

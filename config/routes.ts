@@ -83,6 +83,7 @@ export const routes: Record<string, React.LazyExoticComponent<any>> = {
     [View.AGK_SYSTEMS_OXYGEN]: React.lazy(() => import('../components/021-agk-systems/OxygenSystems')),
 
     // Instrumentation (022)
+    [View.AGK_INSTRUMENTS_HOME]: React.lazy(() => import('../components/GenericSubjectDashboard')),
     [View.INST_HOME]: React.lazy(() => import('../components/GenericSubjectDashboard')),
     [View.INST_PITOT_STATIC]: React.lazy(() => import('../components/Instrumentation/PitotStaticSystem')),
     [View.INST_ALTIMETER]: React.lazy(() => import('../components/Instrumentation/AltimeterLab')),

@@ -169,7 +169,7 @@ export const UniversalTopicEnhancer: React.FC<UniversalTopicEnhancerProps> = ({
                 HIGH-RETENTION EXAM PACK · SUBJ {subjectConfig.id}
               </div>
               <p className="text-xs text-muted">
-                Test yourself with this subject&apos;s **Don&apos;t Mix Up** traps, **Hold Short** active check, and **ACARS Debrief**.
+                Test yourself with this subject&apos;s <strong className="text-white">Don&apos;t Mix Up</strong> traps, <strong className="text-white">Hold Short</strong> active check, and <strong className="text-white">ACARS Debrief</strong>.
               </p>
             </div>
           </div>

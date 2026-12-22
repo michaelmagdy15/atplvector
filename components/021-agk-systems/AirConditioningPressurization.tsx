@@ -350,9 +350,9 @@ export default function AirConditioningPressurization() {
                                         </div>
 
                                         <div className="bg-slate-950 p-4 rounded-xl border border-slate-800">
-                                            <span className="text-[10px] font-mono uppercase text-slate-400 font-bold">2. Differential ($\Delta P$)</span>
+                                            <span className="text-[10px] font-mono uppercase text-slate-400 font-bold">2. Differential (ΔP)</span>
                                             <div className="text-xl font-black text-cyan-300 mt-1 mb-1">8.2 – 8.8 PSI</div>
-                                            <p className="text-[11px] text-slate-400">Pressure difference: $P_`{`\text{cabin}`}` - P_`{`\text{ambient}`}`$. Max relief valve at ~9.0 psi.</p>
+                                            <p className="text-[11px] text-slate-400">Pressure difference: P<sub>cabin</sub> − P<sub>ambient</sub>. Max relief valve at ~9.0 psi.</p>
                                         </div>
 
                                         <div className="bg-slate-950 p-4 rounded-xl border border-slate-800">

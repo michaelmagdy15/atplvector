@@ -183,7 +183,7 @@ export default function OxygenSystems() {
                             <ul className="space-y-3 text-xs text-slate-300 leading-relaxed">
                                 <li className="flex items-start gap-2">
                                     <CheckCircle2 className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                                    <span><strong>Chemical Reaction:</strong> Sodium Chlorate ($\text{NaClO}_3$) core mixed with iron powder ($Fe$). Burning iron provides heat to decompose chlorate into salt ($\text{NaCl}$) and pure oxygen ($O_2$).</span>
+                                    <span><strong>Chemical Reaction:</strong> Sodium Chlorate (NaClO₃) core mixed with iron powder (Fe). Burning iron provides heat to decompose chlorate into salt (NaCl) and pure oxygen (O₂).</span>
                                 </li>
                                 <li className="flex items-start gap-2">
                                     <Flame className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
@@ -275,7 +275,7 @@ export default function OxygenSystems() {
                             </p>
                             <ul className="space-y-2 text-xs text-slate-300">
                                 <li>• <strong>Certified Duration:</strong> Provides a minimum of <strong>15 minutes</strong> of breathable oxygen.</li>
-                                <li>• <strong>Closed-Loop System:</strong> Uses potassium superoxide ($\text{KO}_2$) canister which absorbs exhaled $CO_2$ and moisture while releasing fresh $O_2$.</li>
+                                <li>• <strong>Closed-Loop System:</strong> Uses potassium superoxide (KO₂) canister which absorbs exhaled CO₂ and moisture while releasing fresh O₂.</li>
                                 <li>• <strong>Full Protection:</strong> Shields eyes, face, and respiratory system from toxic hydrogen cyanide and dense carbon smoke.</li>
                             </ul>
                         </div>
