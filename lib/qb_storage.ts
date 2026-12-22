@@ -19,13 +19,18 @@ const DEFAULT_STATS: QBStats = {
     totalAnswered: 0,
     correctCount: 0,
     averageScore: 0,
+    averagePacing: 0,
     testsCompleted: 0,
+    totalTestsCompleted: 0,
+    seenQuestionIds: [],
+    incorrectQuestionIds: [],
+    flaggedQuestionIds: [],
     attributionCounts: {
         realExam: 0,
         other: 0,
     },
     scoreHistory: [],
-};
+} as QBStats;
 
 export const QBStorage = {
     getStats: (): QBStats => {
@@ -36,6 +41,12 @@ export const QBStorage = {
             return {
                 ...DEFAULT_STATS,
                 ...parsed,
+                averageScore: Number.isFinite(parsed?.averageScore) ? parsed.averageScore : 0,
+                averagePacing: Number.isFinite(parsed?.averagePacing) ? parsed.averagePacing : 0,
+                totalTestsCompleted: parsed?.totalTestsCompleted ?? parsed?.testsCompleted ?? 0,
+                seenQuestionIds: Array.isArray(parsed?.seenQuestionIds) ? parsed.seenQuestionIds : [],
+                incorrectQuestionIds: Array.isArray(parsed?.incorrectQuestionIds) ? parsed.incorrectQuestionIds : [],
+                flaggedQuestionIds: Array.isArray(parsed?.flaggedQuestionIds) ? parsed.flaggedQuestionIds : [],
                 attributionCounts: {
                     realExam: parsed?.attributionCounts?.realExam || 0,
                     other: parsed?.attributionCounts?.other || 0,

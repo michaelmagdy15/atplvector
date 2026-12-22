@@ -28,7 +28,8 @@ export const QB_Dashboard: React.FC<DashboardProps> = ({ onStartNew, onResume, o
         { subject: 'Comms', score: 95 },
     ]; // Placeholder - will link to real stats soon
 
-    const bankCoverage = stats ? Math.min(100, Math.round((stats.seenQuestionIds?.length / 1000) * 100)) : 0; // Assuming 1000 questions total for now
+    const seenCount = stats?.seenQuestionIds?.length ?? 0;
+    const bankCoverage = Math.min(100, Math.round((seenCount / 1000) * 100)); // Assuming 1000 questions total for now
 
     const handleDelete = (id: string, e: React.MouseEvent) => {
         e.stopPropagation();
@@ -156,7 +157,7 @@ export const QB_Dashboard: React.FC<DashboardProps> = ({ onStartNew, onResume, o
                         <div className="glass-panel p-6 rounded-3xl h-[350px] flex flex-col">
                             <h4 className="text-sm font-bold text-slate-400 mb-6 uppercase tracking-wider">Score History</h4>
                             <div className="flex-1 flex items-end justify-between gap-2">
-                                {stats && stats.scoreHistory.length > 0 ? (
+                        {stats && Array.isArray(stats.scoreHistory) && stats.scoreHistory.length > 0 ? (
                                     stats.scoreHistory.slice(-10).map((entry, i) => (
                                         <div key={i} className="flex-1 flex flex-col items-center gap-2 group">
                                             <div
@@ -188,7 +189,7 @@ export const QB_Dashboard: React.FC<DashboardProps> = ({ onStartNew, onResume, o
                             <Target size={16} />
                             Failure Patterns
                         </h3>
-                        {stats && Object.values(stats.attributionCounts).some(v => v > 0) ? (
+                        {stats && stats.attributionCounts && Object.values(stats.attributionCounts).some(v => v > 0) ? (
                             <div className="space-y-3">
                                 {Object.entries(stats.attributionCounts)
                                     .filter(([_, count]) => count > 0)
@@ -219,7 +220,7 @@ export const QB_Dashboard: React.FC<DashboardProps> = ({ onStartNew, onResume, o
                             <Zap size={16} />
                             Weak Areas (Hot Topics)
                         </h3>
-                        {stats && stats.incorrectQuestionIds.length > 0 ? (
+                        {stats && Array.isArray(stats.incorrectQuestionIds) && stats.incorrectQuestionIds.length > 0 ? (
                             <div className="space-y-3">
                                 <p className="text-xs text-slate-400">You have {stats.incorrectQuestionIds.length} questions to retest. Focus on these topics:</p>
                                 <button
@@ -271,10 +272,10 @@ export const QB_Dashboard: React.FC<DashboardProps> = ({ onStartNew, onResume, o
                                     <h4 className="font-bold text-white text-sm mb-1 truncate pr-4">{test.name}</h4>
 
                                     <div className="flex items-center justify-between text-xs text-slate-400">
-                                        <span>{test.questionIds.length} Questions</span>
+                                        <span>{test.questionIds?.length || 0} Questions</span>
                                         <div className="flex items-center gap-1">
                                             <span className={test.score >= 75 ? "text-emerald-400" : "text-amber-400"}>
-                                                {Math.round((test.score / test.questionIds.length) * 100)}%
+                                                {test.questionIds?.length ? Math.round((test.score / test.questionIds.length) * 100) : 0}%
                                             </span>
                                             <span>Complete</span>
                                         </div>
@@ -284,7 +285,7 @@ export const QB_Dashboard: React.FC<DashboardProps> = ({ onStartNew, onResume, o
                                     <div className="w-full h-1 bg-slate-800 rounded-full mt-2 overflow-hidden">
                                         <div
                                             className="h-full bg-blue-500"
-                                            style={{ width: `${(test.currentIndex / test.questionIds.length) * 100}%` }}
+                                            style={{ width: `${test.questionIds?.length ? (test.currentIndex / test.questionIds.length) * 100 : 0}%` }}
                                         ></div>
                                     </div>
                                 </div>
