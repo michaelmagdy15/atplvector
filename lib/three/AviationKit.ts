@@ -403,7 +403,7 @@ export interface A320Rig {
   };
 }
 
-interface NormalizedA320Template {
+export interface NormalizedA320Template {
   geometry: THREE.BufferGeometry;
   map: THREE.Texture | null;
 }
@@ -415,7 +415,7 @@ let cachedA320Promise: Promise<NormalizedA320Template> | null = null;
  * BufferGeometry matching AviationKit coordinates:
  * nose at -X (-9.6), tail at +X (+9.6), wingspan along Z (-9.04..+9.04), belly at y=+0.89.
  */
-function loadNormalizedA320Template(): Promise<NormalizedA320Template> {
+export function loadNormalizedA320Template(): Promise<NormalizedA320Template> {
   if (!cachedA320Promise) {
     cachedA320Promise = new Promise((resolve, reject) => {
       const loader = new GLTFLoader();
@@ -474,7 +474,7 @@ function loadNormalizedA320Template(): Promise<NormalizedA320Template> {
   return cachedA320Promise;
 }
 
-function attachWingFlexShader(
+export function attachWingFlexShader(
   mat: THREE.MeshStandardMaterial,
   bendUniform: { value: number }
 ): THREE.MeshStandardMaterial {

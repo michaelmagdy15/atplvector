@@ -836,6 +836,33 @@ const AuthView: React.FC<Props> = ({
                     </div>
                   </div>
 
+                  {/* Free Pilot Aptitude Suite Prompt */}
+                  <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-950/60 via-teal-950/40 to-slate-900/80 border border-emerald-500/35 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="space-y-1">
+                      <div className="text-[10px] text-emerald-400 font-bold uppercase tracking-widest flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                        Free With Account · No Paid Plan Needed
+                      </div>
+                      <div className="text-white font-bold text-sm">
+                        Free — Sign Up to Unlock All Aptitude Tests
+                      </div>
+                      <div className="text-[11px] text-slate-300">
+                        Get instant free access to the full Pilot Aptitude Suite right after creating your account.
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        switchView('SIGNUP');
+                        scrollToSection('hero');
+                      }}
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition-all shadow-lg shadow-emerald-500/20 active:scale-95 whitespace-nowrap cursor-pointer"
+                    >
+                      <span>Create Free Account</span>
+                      <ArrowRight size={14} />
+                    </button>
+                  </div>
+
                   {/* Native iPad Download Banner */}
                   <div className="p-4 rounded-2xl bg-gradient-to-r from-blue-950/60 via-indigo-950/40 to-slate-900/80 border border-blue-500/30 backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
@@ -900,9 +927,15 @@ const AuthView: React.FC<Props> = ({
                           : view === 'LOGIN'
                           ? 'Sign in to manage your training track or launch flight deck.'
                           : view === 'SIGNUP'
-                          ? 'Register on web to unlock your iPad & mobile app access.'
+                          ? 'Free — Sign Up to Unlock All Aptitude Tests & manage your flight deck access.'
                           : "We'll email you a 6-digit verification code to reset your password."}
                       </p>
+                      {(view === 'LOGIN' || view === 'SIGNUP') && !verifying && signInFactorMode === 'none' && (
+                        <div className="mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">
+                          <CheckCircle2 size={12} className="shrink-0" />
+                          <span>Free — Sign Up to Unlock All Aptitude Tests</span>
+                        </div>
+                      )}
                     </div>
 
                     {errorMsg && (
@@ -1716,6 +1749,33 @@ const AuthView: React.FC<Props> = ({
               <p className="text-slate-400 mt-4 max-w-2xl mx-auto">
                 Affordable plans designed for pilots. Get full access to all 14 subjects, 3D simulations, and AI feedback.
               </p>
+            </div>
+
+            {/* Free Aptitude Tests Callout (No Paywall) */}
+            <div className="max-w-5xl mx-auto mb-10 p-5 sm:p-6 rounded-2xl bg-emerald-950/35 border border-emerald-500/35 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-2 text-[10px] font-mono font-bold uppercase tracking-widest text-emerald-400">
+                  <CheckCircle2 size={13} />
+                  <span>100% Free Tier · No Subscription Required</span>
+                </div>
+                <h3 className="text-lg sm:text-xl font-bold text-white">
+                  Free — Sign Up to Unlock All Aptitude Tests
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-300">
+                  Every signed-in account gets instant, full access to the complete Pilot Aptitude Suite — no credit card or paid plan needed.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  switchView('SIGNUP');
+                  scrollToSection('hero');
+                }}
+                className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold uppercase tracking-wider transition-all shadow-lg shadow-emerald-500/20 active:scale-95 cursor-pointer"
+              >
+                <span>Sign Up Free</span>
+                <ArrowRight size={14} />
+              </button>
             </div>
 
             <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">

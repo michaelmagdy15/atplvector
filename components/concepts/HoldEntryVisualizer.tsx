@@ -1,8 +1,9 @@
 import React, { useState, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Text, Html, Line } from '@react-three/drei';
+import { Canvas } from '@react-three/fiber';
+import { OrbitControls, Html } from '@react-three/drei';
 import { ArrowLeft, RotateCw, RotateCcw, Info } from 'lucide-react';
 import * as THREE from 'three';
+import { AirbusA320Model } from '../three/AirbusA320Model';
 
 // --- 3D Scene Components ---
 
@@ -86,16 +87,21 @@ const Aircraft = ({ heading }: { heading: number }) => {
     const r = 3.5;
     const x = r * Math.sin(THREE.MathUtils.degToRad(heading + 180));
     const z = r * Math.cos(THREE.MathUtils.degToRad(heading + 180));
+    // Nose of AirbusA320Model faces -X; rotate -PI/2 to face North (-Z), then clockwise by heading
+    const yawRad = -Math.PI / 2 - THREE.MathUtils.degToRad(heading);
 
     return (
-        <group position={[x, 0.5, z]} rotation={[0, THREE.MathUtils.degToRad(-heading), 0]}>
-            {/* Plane shape */}
-            <mesh>
-                <coneGeometry args={[0.3, 1, 8]} />
-                <meshStandardMaterial color="white" />
-            </mesh>
-            <Html position={[0, -0.8, 0]} center>
-                <div className="bg-black/50 px-2 py-0.5 rounded text-[10px] text-white whitespace-nowrap">
+        <group position={[x, 0.55, z]}>
+            <AirbusA320Model
+                scale={0.11}
+                rotation={[0, yawRad, 0]}
+                fanSpeed={16}
+                bobAmplitude={0.5}
+                turbulenceDeg={1.2}
+                castShadow={false}
+            />
+            <Html position={[0, -0.75, 0]} center>
+                <div className="bg-black/65 px-2 py-0.5 rounded text-[10px] text-white whitespace-nowrap border border-white/10">
                     HDG {heading}°
                 </div>
             </Html>

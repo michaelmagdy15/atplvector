@@ -20,7 +20,13 @@ import {
   Brain,
   ShieldAlert,
   Layers,
+  Navigation,
+  Zap,
+  Gauge,
 } from 'lucide-react';
+import { SlalomTrackingTest } from '../Aptitude/SlalomTrackingTest';
+import { MentalMathSprintTest } from '../Aptitude/MentalMathSprintTest';
+import { InstrumentCrossCheckTest } from '../Aptitude/InstrumentCrossCheckTest';
 
 interface Props {
   onChangeView: (view: View) => void;
@@ -41,7 +47,10 @@ export type PsychModuleId =
   | 'SITUATIONAL_JUDGEMENT'
   | 'ENGLISH_PROFICIENCY'
   | 'VERBAL_REASONING'
-  | 'PERSONALITY_TEST';
+  | 'PERSONALITY_TEST'
+  | 'SLALOM_TRACKING'
+  | 'MENTAL_MATH_SPRINT'
+  | 'INSTRUMENT_SCAN';
 
 interface ModuleScoreRecord {
   completed: boolean;
@@ -376,6 +385,39 @@ export const MODULE_CHAPTER_METADATA: Record<Exclude<PsychModuleId, 'HUB'>, Modu
     briefingPoints: [
       { heading: 'Balanced Airline Pilot Profile', formula: 'High Discipline + High Assertiveness + High Empathy', detail: 'Airlines screen out both authoritarian ("Macho") and overly passive ("Deferential") extremes.' },
       { heading: 'Consistency Detection', formula: 'Positive & Reverse-Keyed Pairs', detail: 'Answer honestly and consistently across positively and negatively phrased items measuring the same trait.' },
+    ],
+  },
+  SLALOM_TRACKING: {
+    chapters: [
+      { id: 1, title: 'Cadet Corridor (45s)', subtitle: 'Wide winding gates for smooth anticipation' },
+      { id: 2, title: 'First Officer (60s)', subtitle: 'Tighter curves and faster scroll speed' },
+      { id: 3, title: 'Captain (75s)', subtitle: 'Narrow high-speed slalom channel' },
+    ],
+    briefingTitle: 'Slalom Corridor Tracking Technique',
+    briefingPoints: [
+      { heading: 'Look Ahead', formula: 'Scan 1/3 Downrange', detail: 'Track upcoming bends instead of reacting at the aircraft nose to prevent boundary excursions.' },
+    ],
+  },
+  MENTAL_MATH_SPRINT: {
+    chapters: [
+      { id: 1, title: 'Cadet Sprint (15 Qs · 10s)', subtitle: 'Reciprocals, SDT, % and 2-digit math' },
+      { id: 2, title: 'First Officer (20 Qs · 7s)', subtitle: 'Adds 3-to-1 TOD and tighter pace' },
+      { id: 3, title: 'Captain (25 Qs · 5s)', subtitle: 'High-pressure cockpit arithmetic' },
+    ],
+    briefingTitle: 'Mental Math Sprint Shortcuts',
+    briefingPoints: [
+      { heading: 'Reciprocal Heading Rule', formula: '± 200° ∓ 20°', detail: 'For HDG ≤ 180° add 200 subtract 20; for HDG > 180° subtract 200 add 20.' },
+    ],
+  },
+  INSTRUMENT_SCAN: {
+    chapters: [
+      { id: 1, title: 'Cadet Scan (45s)', subtitle: '6 gauges with gentle anomaly rate' },
+      { id: 2, title: 'First Officer (60s)', subtitle: 'Faster excursions and tighter timeout' },
+      { id: 3, title: 'Captain (75s)', subtitle: 'Rapid multi-gauge monitoring overload' },
+    ],
+    briefingTitle: 'Instrument Cross-Check Rhythm',
+    briefingPoints: [
+      { heading: 'Radial Scan Loop', formula: '1→2→3→6→5→4', detail: 'Keep eyes moving in a repeatable pattern and press keys 1–6 or click to clear exceedances.' },
     ],
   },
 };
@@ -2108,7 +2150,7 @@ export const CompassPsychometricSuite: React.FC<Props> = ({ onChangeView }) => {
   const [cppDone, setCppDone] = useState(false);
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // RENDER: COMPASS / AON 14-MODULE LAUNCHPAD HUB
+  // RENDER: COMPASS / AON 17-MODULE LAUNCHPAD HUB
   // ═══════════════════════════════════════════════════════════════════════════
   if (activeModule === 'HUB') {
     const compassTiles: {
@@ -2194,10 +2236,39 @@ export const CompassPsychometricSuite: React.FC<Props> = ({ onChangeView }) => {
         title: 'CONTROL TASK',
         subtitle: '60fps PFD Flight Director & Rudder Tracking (Mouse/Keys/Joystick)',
         tag: 'COMPASS',
-        defaultBadge: 'INACTIVE',
         visualBg: 'radial-gradient(circle at 18% 50%, rgba(6, 182, 212, 0.42), rgba(15, 23, 42, 0.95) 55%)',
         icon: Crosshair,
         accent: 'text-cyan-400',
+      },
+      {
+        id: 'SLALOM_TRACKING',
+        title: 'SLALOM TRACKING',
+        subtitle: 'Continuous Scrolling Corridor Path-Following (Keys / Mouse / USB Stick)',
+        tag: 'COMPASS',
+        defaultBadge: 'NEW',
+        visualBg: 'radial-gradient(circle at 18% 50%, rgba(34, 211, 238, 0.42), rgba(15, 23, 42, 0.95) 55%)',
+        icon: Navigation,
+        accent: 'text-cyan-300',
+      },
+      {
+        id: 'MENTAL_MATH_SPRINT',
+        title: 'MENTAL MATH SPRINT',
+        subtitle: 'Rapid-Fire Timed Arithmetic: SDT, Headings, %, 3-to-1 TOD & Streaks',
+        tag: 'MATH_PHYSICS',
+        defaultBadge: 'NEW',
+        visualBg: 'radial-gradient(circle at 18% 50%, rgba(245, 158, 11, 0.42), rgba(15, 23, 42, 0.95) 55%)',
+        icon: Zap,
+        accent: 'text-amber-400',
+      },
+      {
+        id: 'INSTRUMENT_SCAN',
+        title: 'INSTRUMENT CROSS-CHECK',
+        subtitle: 'Live 6-Dial Rapid Monitoring & Out-of-Range Anomaly Detection (Keys 1–6)',
+        tag: 'COMPASS',
+        defaultBadge: 'NEW',
+        visualBg: 'radial-gradient(circle at 18% 50%, rgba(20, 184, 166, 0.42), rgba(15, 23, 42, 0.95) 55%)',
+        icon: Gauge,
+        accent: 'text-teal-300',
       },
       {
         id: 'SPATIAL_ROTATION',
@@ -2252,7 +2323,6 @@ export const CompassPsychometricSuite: React.FC<Props> = ({ onChangeView }) => {
         title: 'PERSONALITY TEST',
         subtitle: 'COMPASS Personality Profile (CPP) — CRM, Resilience & SOP Fit',
         tag: 'COMPASS',
-        defaultBadge: 'INACTIVE',
         visualBg: 'radial-gradient(circle at 18% 50%, rgba(234, 179, 8, 0.38), rgba(15, 23, 42, 0.95) 55%)',
         icon: UserCheck,
         accent: 'text-amber-400',
@@ -2315,10 +2385,10 @@ export const CompassPsychometricSuite: React.FC<Props> = ({ onChangeView }) => {
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <button
-                onClick={() => onChangeView(View.EGYPTAIR_DASHBOARD)}
+                onClick={() => onChangeView(View.PLATFORM_DASHBOARD)}
                 className="inline-flex items-center px-4 py-2 bg-slate-900 hover:bg-slate-800 text-slate-200 rounded-xl border border-white/10 text-xs font-bold uppercase tracking-wider transition-all"
               >
-                <ArrowLeft className="w-4 h-4 mr-2" /> EgyptAir Cadet Suite
+                <ArrowLeft className="w-4 h-4 mr-2" /> Free Aptitude Suite
               </button>
               <button
                 onClick={() => onChangeView(View.PLATFORM_DASHBOARD)}
@@ -2330,7 +2400,7 @@ export const CompassPsychometricSuite: React.FC<Props> = ({ onChangeView }) => {
 
             <div className="flex items-center gap-3">
               <div className="px-3.5 py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-mono font-bold">
-                COMPLETED: {completedCount}/14 MODULES
+                COMPLETED: {completedCount}/17 MODULES
               </div>
               <div className="px-3.5 py-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-bold">
                 COMPOSITE STANINE: {avgStanine} / 9.0
@@ -2342,13 +2412,13 @@ export const CompassPsychometricSuite: React.FC<Props> = ({ onChangeView }) => {
           <div className="rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900/95 to-blue-950/60 border border-white/10 p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
               <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-cyan-400">
-                <Sparkles className="w-3.5 h-3.5" /> EPST COMPASS™ &amp; AON (cut-e) Complete 14-Module Battery
+                <Sparkles className="w-3.5 h-3.5" /> Free Aptitude Suite · 17-Module COMPASS-Style &amp; AON Battery
               </div>
               <h1 className="text-3xl md:text-4xl font-black tracking-tight text-white">
                 Pilot Psychometrics, Aviation Math &amp; Physics Assessment Center
               </h1>
               <p className="text-slate-400 text-sm leading-relaxed">
-                Complete 14-module simulator covering COMPASS™, AON (cut-e), Aviation Mathematics, and Aerodynamic/Mechanical Physics for EgyptAir, Emirates, Lufthansa, Qatar Airways, and Ryanair cadet/First Officer selections.
+                Complete 17-module free aptitude simulator covering slalom corridor tracking, rapid mental arithmetic sprints, 6-dial instrument cross-check, multitasking, spatial orientation, physics, and CRM/SJT for airline cadet and First Officer selections.
               </p>
             </div>
 
@@ -2369,9 +2439,9 @@ export const CompassPsychometricSuite: React.FC<Props> = ({ onChangeView }) => {
           {/* Category Filter Tabs */}
           <div className="flex flex-wrap items-center gap-2">
             {[
-              { id: 'ALL', label: 'All 14 Assessment Modules', count: 14 },
-              { id: 'MATH_PHYSICS', label: 'Math, Physics & Numeracy (COMPASS + AON)', count: 4 },
-              { id: 'COMPASS', label: 'Core COMPASS™ Battery', count: 7 },
+              { id: 'ALL', label: 'All 17 Assessment Modules', count: 17 },
+              { id: 'MATH_PHYSICS', label: 'Math, Physics & Numeracy (COMPASS + AON)', count: 5 },
+              { id: 'COMPASS', label: 'Core COMPASS™ Battery', count: 9 },
               { id: 'AON', label: 'AON (cut-e) Spatial, Logic & SJT', count: 3 },
             ].map((tab) => (
               <button
@@ -2470,7 +2540,7 @@ export const CompassPsychometricSuite: React.FC<Props> = ({ onChangeView }) => {
                 <div className="font-mono text-cyan-400 font-bold">STAGE 01 // PSYCHOMETRICS</div>
                 <div className="font-bold text-white text-sm">COMPASS &amp; AON Screening</div>
                 <p className="text-slate-400 leading-relaxed">
-                  Target a balanced Stanine ≥ 6 across all 14 modules. Airlines reject erratic profiles (e.g., 9 in Math but 3 in Task Manager).
+                  Target a balanced Stanine ≥ 6 across all 17 modules. Airlines reject erratic profiles (e.g., 9 in Math but 3 in Task Manager).
                 </p>
               </div>
               <div className="p-4 rounded-xl bg-slate-950/80 border border-white/5 space-y-1.5">
@@ -3536,6 +3606,36 @@ export const CompassPsychometricSuite: React.FC<Props> = ({ onChangeView }) => {
           )}
         </div>
       </div>
+    );
+  }
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // RENDER NEW ORIGINAL MODULES: SLALOM, MENTAL MATH SPRINT, INSTRUMENT SCAN
+  // ═══════════════════════════════════════════════════════════════════════════
+  if (activeModule === 'SLALOM_TRACKING') {
+    return (
+      <SlalomTrackingTest
+        onBack={() => setActiveModule('HUB')}
+        onComplete={(pct) => saveModuleScore('SLALOM_TRACKING', pct)}
+      />
+    );
+  }
+
+  if (activeModule === 'MENTAL_MATH_SPRINT') {
+    return (
+      <MentalMathSprintTest
+        onBack={() => setActiveModule('HUB')}
+        onComplete={(pct) => saveModuleScore('MENTAL_MATH_SPRINT', pct)}
+      />
+    );
+  }
+
+  if (activeModule === 'INSTRUMENT_SCAN') {
+    return (
+      <InstrumentCrossCheckTest
+        onBack={() => setActiveModule('HUB')}
+        onComplete={(pct) => saveModuleScore('INSTRUMENT_SCAN', pct)}
+      />
     );
   }
 

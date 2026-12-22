@@ -1,13 +1,15 @@
 import React, { useState, Suspense } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { OrbitControls, PerspectiveCamera, Grid, Text, Box, Cylinder, Plane, Float } from '@react-three/drei';
+import { OrbitControls, PerspectiveCamera, Grid, Text } from '@react-three/drei';
 import { GitMerge, ArrowDown, Info, ShieldCheck, AlertTriangle, Layers, Maximize, Play } from 'lucide-react';
+import { AirbusA320Model } from './three/AirbusA320Model';
 
 const RunwayWorld = ({ mode }: { mode: 'independent' | 'dependent' }) => {
     return (
         <>
-            <ambientLight intensity={0.5} />
-            <pointLight position={[10, 10, 10]} intensity={1} />
+            <ambientLight intensity={0.75} />
+            <hemisphereLight args={['#ffffff', '#1e293b', 0.9]} />
+            <directionalLight position={[10, 18, 12]} intensity={1.6} castShadow />
 
             {/* Runways */}
             <mesh position={[-5, 0, 0]} rotation={[-Math.PI / 2, 0, 0]}>
@@ -32,26 +34,41 @@ const RunwayWorld = ({ mode }: { mode: 'independent' | 'dependent' }) => {
             )}
 
             {/* Aircraft A */}
-            <Float speed={2} rotationIntensity={0.5} floatIntensity={0.5}>
-                <group position={[-5, 2, 8]}>
-                    <mesh rotation={[Math.PI / 2, 0, 0]}>
-                        <cylinderGeometry args={[0, 0.3, 1, 3]} />
-                        <meshStandardMaterial color="#ef4444" />
-                    </mesh>
-                    <Text position={[0, 0.5, 0]} fontSize={0.3} color="white">SPEEDY 1</Text>
-                </group>
-            </Float>
+            <group position={[-5, 2.1, 8]}>
+                <AirbusA320Model
+                    scale={0.18}
+                    rotation={[0, -Math.PI / 2, 0]}
+                    pitchDeg={-2.5}
+                    gear={1}
+                    flapDeg={25}
+                    fanSpeed={16}
+                    bobAmplitude={0.55}
+                    turbulenceDeg={1.4}
+                    tint="#fecaca"
+                />
+                <Text position={[0, 1.35, 0]} fontSize={0.42} color="#fca5a5" outlineWidth={0.04} outlineColor="#020617">
+                    SPEEDY 1
+                </Text>
+            </group>
 
             {/* Aircraft B */}
-            <Float speed={1.5} rotationIntensity={1} floatIntensity={0.8}>
-                <group position={[5, 2.5, mode === 'independent' ? 8 : 12]}>
-                    <mesh rotation={[Math.PI / 2, 0, 0]}>
-                        <cylinderGeometry args={[0, 0.3, 1, 3]} />
-                        <meshStandardMaterial color="#3b82f6" />
-                    </mesh>
-                    <Text position={[0, 0.5, 0]} fontSize={0.3} color="white">WINDY 2</Text>
-                </group>
-            </Float>
+            <group position={[5, 2.6, mode === 'independent' ? 8 : 12]}>
+                <AirbusA320Model
+                    scale={0.18}
+                    rotation={[0, -Math.PI / 2, 0]}
+                    pitchDeg={-2.5}
+                    gear={1}
+                    flapDeg={25}
+                    fanSpeed={16}
+                    bobAmplitude={0.65}
+                    bobSpeed={1.35}
+                    turbulenceDeg={1.8}
+                    tint="#bfdbfe"
+                />
+                <Text position={[0, 1.35, 0]} fontSize={0.42} color="#93c5fd" outlineWidth={0.04} outlineColor="#020617">
+                    WINDY 2
+                </Text>
+            </group>
 
             <Grid infiniteGrid cellSize={1} sectionSize={5} fadeDistance={30} position={[0, -0.01, 0]} />
         </>

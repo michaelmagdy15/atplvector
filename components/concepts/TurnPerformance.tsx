@@ -1,25 +1,22 @@
 import React, { useState } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { OrbitControls, Text, Html } from '@react-three/drei';
+import { OrbitControls, Html } from '@react-three/drei';
 import { ArrowLeft } from 'lucide-react';
 import * as THREE from 'three';
+import { AirbusA320Model } from '../three/AirbusA320Model';
 
-const AircraftBank = ({ bankAngle }: { bankAngle: number }) => {
+const AircraftBank = ({ bankAngle, loadFactor }: { bankAngle: number; loadFactor: number }) => {
     return (
         <group rotation={[0, 0, THREE.MathUtils.degToRad(-bankAngle)]}>
-            {/* Simple Plane Model */}
-            <mesh>
-                <boxGeometry args={[1, 0.5, 4]} />
-                <meshStandardMaterial color="#cbd5e1" />
-            </mesh>
-            <mesh>
-                <boxGeometry args={[8, 0.1, 1]} />
-                <meshStandardMaterial color="#94a3b8" />
-            </mesh>
-            <mesh position={[0, 0.5, 1.8]}>
-                <boxGeometry args={[2, 0.1, 0.8]} />
-                <meshStandardMaterial color="#94a3b8" />
-            </mesh>
+            <AirbusA320Model
+                scale={0.34}
+                position={[0, -0.55, 0]}
+                rotation={[0, Math.PI / 2, 0]}
+                wingFlex={Math.min(2.6, Math.max(0.35, loadFactor * 0.6))}
+                fanSpeed={18}
+                turbulenceDeg={loadFactor > 2.2 ? 1.1 : 0.4}
+                lights
+            />
         </group>
     );
 };
@@ -167,11 +164,12 @@ const TurnPerformance: React.FC<Props> = ({ onBack }) => {
             <div className="flex-grow relative bg-[#0f172a]">
                 <Canvas shadows camera={{ position: [0, 0, 10], fov: 50 }}>
                     <color attach="background" args={['#0f172a']} />
-                    <ambientLight intensity={0.6} />
-                    <directionalLight position={[5, 10, 5]} intensity={1} />
+                    <ambientLight intensity={0.75} />
+                    <hemisphereLight args={['#ffffff', '#1e293b', 0.9]} />
+                    <directionalLight position={[6, 10, 8]} intensity={1.65} />
 
                     {/* Center Plane */}
-                    <AircraftBank bankAngle={bankAngle} />
+                    <AircraftBank bankAngle={bankAngle} loadFactor={loadFactor} />
 
                     {/* Vector Visualization */}
                     {/* Vertical Lift Component (Always opposes Weight, must increase to maintain level) */}

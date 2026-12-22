@@ -42,7 +42,7 @@ import Scratchpad from './components/study/Scratchpad';
 const PilotCheatsheetModal = React.lazy(() => import('./components/study/PilotCheatsheetModal'));
 import {
     Plane as PlaneIcon, Menu, X, BookOpen, Settings, Weight,
-    Users, Cloud, Compass, Wifi, TrendingUp, Map, FolderCog, Wind, Search, Activity, Calendar, Clock, Radio, ChevronLeft, Shield, Gauge, Layers
+    Users, Cloud, Compass, Wifi, TrendingUp, Map, FolderCog, Wind, Search, Activity, Calendar, Clock, Radio, Shield, Gauge, Layers
 } from 'lucide-react';
 
 const App: React.FC = () => {
@@ -84,9 +84,34 @@ const App: React.FC = () => {
 
     const [authInitialView, setAuthInitialView] = useState<'LOGIN' | 'SIGNUP' | 'FORGOT_PASS'>('LOGIN');
 
-    // Navigation History State
-    const [viewHistory, setViewHistory] = useState<View[]>([View.PLATFORM_DASHBOARD]);
-    const [historyIndex, setHistoryIndex] = useState(0);
+    // Navigation History State (atomic stack + index mirrored in a ref to prevent stale closures)
+    const MAX_HISTORY_SIZE = 50;
+    const [navHistory, setNavHistory] = useState<{ stack: View[]; index: number }>({
+        stack: [View.PLATFORM_DASHBOARD],
+        index: 0,
+    });
+    const navHistoryRef = React.useRef(navHistory);
+    navHistoryRef.current = navHistory;
+    const ignoreNextPopRef = React.useRef(false);
+
+    const viewHistory = navHistory.stack;
+    const historyIndex = navHistory.index;
+    const canGoBack = historyIndex > 0;
+    const canGoForward = historyIndex < viewHistory.length - 1;
+
+    const resetNavigationHistory = React.useCallback((initialView: View = View.PLATFORM_DASHBOARD) => {
+        const next = { stack: [initialView], index: 0 };
+        navHistoryRef.current = next;
+        setNavHistory(next);
+        setCurrentView(initialView);
+        if (typeof window !== 'undefined') {
+            try {
+                window.history.replaceState({ atplVector: true, view: initialView, index: 0 }, '');
+            } catch {
+                // Ignore history API restrictions in embedded webviews
+            }
+        }
+    }, []);
 
     // Scroll to top and notify native shell on view change
     useEffect(() => {
@@ -94,6 +119,162 @@ const App: React.FC = () => {
         if (sidebarOpen) setSidebarOpen(false);
         notifyNativeViewChange(currentView);
     }, [currentView]);
+
+    // Navigate to a new view (adds to app + browser history)
+    const navigateTo = React.useCallback((view: View) => {
+        const prev = navHistoryRef.current;
+        // Don't add duplicate consecutive entries
+        if (prev.stack[prev.index] === view) return;
+
+        // Clear forward history and add new view
+        const newStack = prev.stack.slice(0, prev.index + 1);
+        newStack.push(view);
+
+        // Limit history size to prevent memory issues
+        if (newStack.length > MAX_HISTORY_SIZE) newStack.shift();
+
+        const newIndex = newStack.length - 1;
+        const next = { stack: newStack, index: newIndex };
+        navHistoryRef.current = next;
+
+        if (typeof window !== 'undefined') {
+            try {
+                window.history.pushState({ atplVector: true, view, index: newIndex }, '');
+            } catch {
+                // Ignore history API restrictions in embedded webviews
+            }
+        }
+
+        React.startTransition(() => {
+            setNavHistory(next);
+            setCurrentView(view);
+        });
+    }, []);
+
+    // Go back in history
+    const goBack = React.useCallback(() => {
+        const prev = navHistoryRef.current;
+        if (prev.index <= 0) return;
+
+        const newIndex = prev.index - 1;
+        const targetView = prev.stack[newIndex];
+        const next = { stack: prev.stack, index: newIndex };
+        navHistoryRef.current = next;
+
+        React.startTransition(() => {
+            setNavHistory(next);
+            setCurrentView(targetView);
+        });
+
+        if (typeof window !== 'undefined' && window.history.state?.atplVector && window.history.state.index > 0) {
+            try {
+                ignoreNextPopRef.current = true;
+                window.history.back();
+            } catch {
+                ignoreNextPopRef.current = false;
+            }
+        }
+    }, []);
+
+    // Go forward in history
+    const goForward = React.useCallback(() => {
+        const prev = navHistoryRef.current;
+        if (prev.index >= prev.stack.length - 1) return;
+
+        const newIndex = prev.index + 1;
+        const targetView = prev.stack[newIndex];
+        const next = { stack: prev.stack, index: newIndex };
+        navHistoryRef.current = next;
+
+        React.startTransition(() => {
+            setNavHistory(next);
+            setCurrentView(targetView);
+        });
+
+        if (typeof window !== 'undefined' && window.history.state?.atplVector) {
+            try {
+                ignoreNextPopRef.current = true;
+                window.history.forward();
+            } catch {
+                ignoreNextPopRef.current = false;
+            }
+        }
+    }, []);
+
+    // Sync with browser Back/Forward (popstate) and Alt+Left/Right shortcuts
+    useEffect(() => {
+        if (typeof window === 'undefined') return;
+
+        // Seed initial history entry so popstate returns cleanly to the starting view
+        if (!window.history.state?.atplVector) {
+            try {
+                window.history.replaceState(
+                    { atplVector: true, view: navHistoryRef.current.stack[navHistoryRef.current.index], index: navHistoryRef.current.index },
+                    ''
+                );
+            } catch {
+                // Ignore history API restrictions
+            }
+        }
+
+        const handlePopState = (event: PopStateEvent) => {
+            if (ignoreNextPopRef.current) {
+                ignoreNextPopRef.current = false;
+                return;
+            }
+
+            const state = event.state;
+            if (!state?.atplVector || !Object.values(View).includes(state.view as View)) {
+                return;
+            }
+
+            const targetView = state.view as View;
+            const prev = navHistoryRef.current;
+            let next: { stack: View[]; index: number };
+
+            if (typeof state.index === 'number' && state.index >= 0 && state.index < prev.stack.length && prev.stack[state.index] === targetView) {
+                next = { stack: prev.stack, index: state.index };
+            } else {
+                const foundIdx = prev.stack.indexOf(targetView);
+                if (foundIdx !== -1) {
+                    next = { stack: prev.stack, index: foundIdx };
+                } else {
+                    const newStack = prev.stack.slice(0, prev.index + 1);
+                    newStack.push(targetView);
+                    if (newStack.length > MAX_HISTORY_SIZE) newStack.shift();
+                    next = { stack: newStack, index: newStack.length - 1 };
+                }
+            }
+
+            navHistoryRef.current = next;
+            React.startTransition(() => {
+                setNavHistory(next);
+                setCurrentView(targetView);
+            });
+        };
+
+        const handleNavKeyDown = (e: KeyboardEvent) => {
+            if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+            const target = e.target as HTMLElement | null;
+            const tag = target?.tagName?.toLowerCase();
+            if (tag === 'input' || tag === 'textarea' || tag === 'select' || target?.isContentEditable) return;
+
+            if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                goBack();
+            } else if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                goForward();
+            }
+        };
+
+        window.addEventListener('popstate', handlePopState);
+        window.addEventListener('keydown', handleNavKeyDown);
+        return () => {
+            window.removeEventListener('popstate', handlePopState);
+            window.removeEventListener('keydown', handleNavKeyDown);
+        };
+    }, [goBack, goForward]);
 
     // Native iOS Tab Bar Navigation Listener
     useEffect(() => {
@@ -123,51 +304,7 @@ const App: React.FC = () => {
             unregister();
             window.removeEventListener('togglePortal', handleTogglePortal);
         };
-    }, [historyIndex, viewHistory]);
-
-    // Navigate to a new view (adds to history)
-    const navigateTo = (view: View) => {
-        // Don't add duplicate consecutive entries
-        if (viewHistory[historyIndex] === view) return;
-
-        // Clear forward history and add new view
-        const newHistory = viewHistory.slice(0, historyIndex + 1);
-        newHistory.push(view);
-
-        // Limit history size to prevent memory issues
-        if (newHistory.length > 50) newHistory.shift();
-
-        React.startTransition(() => {
-            setViewHistory(newHistory);
-            setHistoryIndex(newHistory.length - 1);
-            setCurrentView(view);
-        });
-    };
-
-    // Go back in history
-    const goBack = () => {
-        if (historyIndex > 0) {
-            const newIndex = historyIndex - 1;
-            React.startTransition(() => {
-                setHistoryIndex(newIndex);
-                setCurrentView(viewHistory[newIndex]);
-            });
-        }
-    };
-
-    // Go forward in history
-    const goForward = () => {
-        if (historyIndex < viewHistory.length - 1) {
-            const newIndex = historyIndex + 1;
-            React.startTransition(() => {
-                setHistoryIndex(newIndex);
-                setCurrentView(viewHistory[newIndex]);
-            });
-        }
-    };
-
-    const canGoBack = historyIndex > 0;
-    const canGoForward = historyIndex < viewHistory.length - 1;
+    }, [navigateTo]);
 
     const isSubjectNavView = (view: View) => {
         return getSubjectConfig(view) !== null;
@@ -198,7 +335,7 @@ const App: React.FC = () => {
                 if (isSub && !sidebarOpen) {
                     triggerHaptic('light');
                     setSidebarOpen(true);
-                } else if (historyIndex > 0) {
+                } else if (navHistoryRef.current.index > 0) {
                     triggerHaptic('light');
                     goBack();
                 }
@@ -213,7 +350,7 @@ const App: React.FC = () => {
             window.removeEventListener('touchstart', handleTouchStart);
             window.removeEventListener('touchend', handleTouchEnd);
         };
-    }, [currentView, sidebarOpen, historyIndex]);
+    }, [currentView, sidebarOpen, goBack]);
 
     const [isLoading, setIsLoading] = useState(true);
 
@@ -257,13 +394,13 @@ const App: React.FC = () => {
 
             syncFirebase().finally(() => {
                 fetchUserProfile(clerkUser.id, email).then(() => {
-                    if (isRecovery) setCurrentView(View.ACCOUNT_SETTINGS);
+                    if (isRecovery) navigateTo(View.ACCOUNT_SETTINGS);
                 });
             });
         } else {
             bindClerkToSupabase(null, null);
             setUser(null);
-            setCurrentView(View.PLATFORM_DASHBOARD);
+            resetNavigationHistory(View.PLATFORM_DASHBOARD);
             setIsLoading(false);
         }
     }, [clerkUser, clerkLoaded]);
@@ -743,7 +880,7 @@ const App: React.FC = () => {
         await clerkSignOut();
         setUser(null);
         setSessionInvalid(false);
-        setCurrentView(View.PLATFORM_DASHBOARD);
+        resetNavigationHistory(View.PLATFORM_DASHBOARD);
         setAuthInitialView('LOGIN');
     };
 
@@ -751,8 +888,10 @@ const App: React.FC = () => {
         setUser(updatedUser);
     };
 
+    const FREE_ACCESS_CODES = ['COMPASS', 'APTITUDE', 'PILOT_APTITUDE'];
     const isSubjectAllowed = (code: string) => {
         if (!user) return false;
+        if (FREE_ACCESS_CODES.includes(code.toUpperCase())) return true;
         if (user.isAdmin) return true;
         if (user.status === AuthStatus.DEMO_PREVIEW) return true;
         if (user.allowedSubjects?.includes('ALL')) return true;
@@ -826,7 +965,8 @@ const App: React.FC = () => {
         );
     }
 
-    if (user.status === AuthStatus.DEMO_EXPIRED) {
+    // Any signed-in user (including FREE tier / expired demo / expired trial) gets full instant access to View.EGYPTAIR_COMPASS_HUB
+    if (user.status === AuthStatus.DEMO_EXPIRED && currentView !== View.EGYPTAIR_COMPASS_HUB) {
         return (
             <div className="min-h-screen bg-slate-950 flex items-center justify-center p-6">
                 <div className="max-w-md w-full bg-slate-900/80 backdrop-blur-xl border border-white/10 rounded-3xl p-8 text-center shadow-2xl relative overflow-hidden">
@@ -837,8 +977,15 @@ const App: React.FC = () => {
                     <h1 className="text-2xl font-bold text-white mb-3">Demo Preview Ended</h1>
                     <p className="text-slate-400 mb-6">
                         We hope you enjoyed your 3-hour preview flight, <span className="text-white font-medium">{user.fullName}</span>.
-                        To continue your training, please upgrade to a full account.
+                        To continue your full ATPL training, please upgrade — or keep practicing the Pilot Aptitude Suite for free.
                     </p>
+                    <button
+                        onClick={() => navigateTo(View.EGYPTAIR_COMPASS_HUB)}
+                        className="w-full py-3 mb-3 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 rounded-xl font-bold transition-all border border-emerald-500/40 flex items-center justify-center gap-2"
+                    >
+                        <Compass className="w-4 h-4" />
+                        Open Free Pilot Aptitude Suite
+                    </button>
                     <div className="bg-slate-800/50 rounded-xl p-4 mb-6 border border-slate-700">
                         <p className="text-sm text-slate-500 font-medium mb-3">Ready to upgrade?</p>
                         <button
@@ -859,7 +1006,7 @@ const App: React.FC = () => {
         );
     }
 
-    if (user.status === AuthStatus.TRIAL_EXPIRED) {
+    if (user.status === AuthStatus.TRIAL_EXPIRED && currentView !== View.EGYPTAIR_COMPASS_HUB) {
         return (
             <div className="min-h-screen bg-slate-950 flex items-center justify-center p-6">
                 <div className="max-w-md w-full bg-slate-900/80 backdrop-blur-xl border border-white/10 rounded-3xl p-8 text-center shadow-2xl">
@@ -871,8 +1018,15 @@ const App: React.FC = () => {
                     <h1 className="text-2xl font-bold text-white mb-3">Free Trial Expired</h1>
                     <p className="text-slate-400 mb-6">
                         Your 7-day free trial has ended, <span className="text-white font-medium">{user.fullName || user.email}</span>!
-                        Subscribe now to continue accessing all ATPL training modules.
+                        Subscribe to continue accessing all ATPL modules — your Pilot Aptitude Tests remain free forever.
                     </p>
+                    <button
+                        onClick={() => navigateTo(View.EGYPTAIR_COMPASS_HUB)}
+                        className="w-full py-3 mb-3 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 rounded-xl font-bold transition-all border border-emerald-500/40 flex items-center justify-center gap-2"
+                    >
+                        <Compass className="w-4 h-4" />
+                        Open Free Pilot Aptitude Suite
+                    </button>
                     <div className="bg-gradient-to-r from-blue-500/10 to-indigo-500/10 rounded-xl p-4 mb-6 border border-blue-500/20">
                         <p className="text-sm text-blue-300 font-medium mb-2">🎓 What you'll get:</p>
                         <ul className="text-xs text-slate-400 space-y-1 text-left">
@@ -885,7 +1039,7 @@ const App: React.FC = () => {
                     <button
                         onClick={() => {
                             setUser({ ...user, status: AuthStatus.VERIFIED });
-                            setCurrentView(View.SUBSCRIPTION_MANAGEMENT);
+                            navigateTo(View.SUBSCRIPTION_MANAGEMENT);
                         }}
                         className="w-full py-3 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-xl font-bold transition-all shadow-lg mb-3"
                     >
@@ -946,9 +1100,9 @@ const App: React.FC = () => {
                 <div className="fixed top-0 left-0 right-0 z-50 bg-bg/92 backdrop-blur-md border-b border-line [padding-top:calc(max(env(safe-area-inset-top,0px),var(--sat,0px))+4px)] [padding-left:max(env(safe-area-inset-left,0px),var(--sal,0px))] [padding-right:max(env(safe-area-inset-right,0px),var(--sar,0px))]">
                     <WebPreviewBanner onUnlockClick={() => setUnlockModalOpen(true)} user={user} />
                     <nav className="max-w-7xl mx-auto">
-                        <div className="px-3 sm:px-6 h-13 sm:h-16 flex items-center justify-between relative">
-                            {/* Left Section: Mobile Back / Sidebar Toggle + Brand Logo */}
-                            <div className="flex items-center gap-1.5 sm:gap-3 z-10 min-w-0">
+                        <div className="px-2.5 sm:px-6 h-13 sm:h-16 flex items-center justify-between gap-1.5 relative">
+                            {/* Left Section: Sidebar Toggle + History Back/Forward + Brand Logo */}
+                            <div className="flex items-center gap-1 sm:gap-2.5 z-10 min-w-0">
                                 {/* Always-visible Mobile Sidebar Button on top-left */}
                                 <button
                                     onClick={() => {
@@ -959,29 +1113,12 @@ const App: React.FC = () => {
                                             setMainMenuOpen(true);
                                         }
                                     }}
-                                    className="lg:hidden p-2 -ml-1 text-slate-200 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl min-w-[40px] min-h-[40px] flex items-center justify-center transition-all active:scale-90"
+                                    className="lg:hidden p-1.5 text-slate-200 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl w-9 h-9 flex items-center justify-center transition-all active:scale-90 shrink-0"
                                     aria-label="Open Navigation Sidebar"
                                     title="Open Navigation Sidebar"
                                 >
-                                    <Menu size={20} className="text-cyan-400" />
+                                    <Menu size={19} className="text-cyan-400" />
                                 </button>
-
-                                {currentView !== View.PLATFORM_DASHBOARD && (
-                                    <button
-                                        onClick={() => {
-                                            triggerHaptic('selection');
-                                            if (canGoBack) {
-                                                goBack();
-                                            } else {
-                                                navigateTo(View.PLATFORM_DASHBOARD);
-                                            }
-                                        }}
-                                        className="sm:hidden p-1.5 text-slate-300 hover:text-white hover:bg-white/10 rounded-xl min-w-[36px] min-h-[36px] flex items-center justify-center transition-all active:scale-90"
-                                        aria-label="Go Back"
-                                    >
-                                        <ChevronLeft size={22} className="text-blue-400" />
-                                    </button>
-                                )}
 
                                 {subjectConfig && (
                                     <button
@@ -989,17 +1126,27 @@ const App: React.FC = () => {
                                             triggerHaptic('light');
                                             setMainMenuOpen(true);
                                         }}
-                                        className="lg:hidden p-2 text-slate-300 hover:text-white hover:bg-white/10 rounded-xl min-w-[38px] min-h-[38px] flex items-center justify-center transition-all active:scale-90"
+                                        className="lg:hidden p-1.5 text-slate-300 hover:text-white hover:bg-white/10 rounded-xl w-9 h-9 flex items-center justify-center transition-all active:scale-90 shrink-0"
                                         aria-label="Open Mission Control Menu"
                                         title="Mission Control Menu"
                                     >
-                                        <BookOpen size={18} />
+                                        <BookOpen size={17} />
                                     </button>
                                 )}
 
+                                {/* Platform-wide Back / Forward controls (always visible on mobile & desktop) */}
+                                <div className="lg:order-3">
+                                    <NavigationBar
+                                        canGoBack={canGoBack}
+                                        canGoForward={canGoForward}
+                                        onBack={goBack}
+                                        onForward={goForward}
+                                    />
+                                </div>
+
                                 {/* Responsive Brand Logo */}
                                 <div
-                                    className="flex items-center space-x-2 sm:space-x-3 cursor-pointer group shrink-0 active:scale-95 transition-transform"
+                                    className="flex items-center space-x-2 sm:space-x-3 cursor-pointer group shrink-0 active:scale-95 transition-transform lg:order-1"
                                     onClick={() => {
                                         triggerHaptic('selection');
                                         navigateTo(View.PLATFORM_DASHBOARD);
@@ -1012,25 +1159,19 @@ const App: React.FC = () => {
                                             className="w-full h-full object-contain object-center"
                                         />
                                     </div>
-                                    <span className="text-sm sm:text-xl font-black tracking-tight text-white whitespace-nowrap">
+                                    <span className="hidden min-[420px]:inline text-sm sm:text-xl font-black tracking-tight text-white whitespace-nowrap">
                                         ATPL<span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-400 to-violet-400">VECTOR</span>
                                     </span>
                                 </div>
 
-                                <div className="hidden sm:flex items-center gap-2 ml-2">
-                                    <CourseModeToggle />
+                                <div className="hidden sm:flex items-center gap-2 ml-1 lg:order-2">
+                                    <div className="hidden md:block">
+                                        <CourseModeToggle />
+                                    </div>
                                     <div className="hidden xl:block">
                                         <StudyDepthToggle />
                                     </div>
                                     <ThemeToggleButton />
-                                </div>
-                                <div className="hidden md:block">
-                                    <NavigationBar
-                                        canGoBack={canGoBack}
-                                        canGoForward={canGoForward}
-                                        onBack={goBack}
-                                        onForward={goForward}
-                                    />
                                 </div>
                             </div>
 
@@ -1255,6 +1396,7 @@ const App: React.FC = () => {
                                 <div>
                                     <h3 className="px-4 text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em] mb-3">FAA & Flight Deck</h3>
                                     <div className="space-y-1 grid grid-cols-1">
+                                        <MenuNavItem icon={Compass} label="Pilot Aptitude Suite (Free)" view={View.EGYPTAIR_COMPASS_HUB} color="text-emerald-400" bgColor="bg-emerald-500/10" />
                                         <MenuNavItem icon={Shield} label="FAA Test Guide" view={View.FAA_TEST_GUIDE} color="text-sky-400" bgColor="bg-sky-500/10" />
                                         <MenuNavItem icon={Gauge} label="C172 Flight Deck Hub" view={View.C172_HUB} color="text-emerald-400" bgColor="bg-emerald-500/10" />
                                         <MenuNavItem icon={BookOpen} label="FAA PPL Study Guide" view={View.FAA_PPL_STUDY_GUIDE} color="text-amber-400" bgColor="bg-amber-500/10" />

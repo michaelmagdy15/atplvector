@@ -492,25 +492,36 @@ const PlatformDashboard: React.FC<Props> = ({ onChangeView, studyTime, user }) =
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-line border border-line">
-        {/* COMPASS & AON Psychometric Assessment Suite */}
+        {/* COMPASS & AON Psychometric Assessment Suite — Always Free With Account */}
         <div
+          role="button"
+          tabIndex={0}
           onClick={() => onChangeView(View.EGYPTAIR_COMPASS_HUB)}
-          className="bg-bg p-6 md:p-8 flex flex-col justify-between hover:bg-bg-raised transition-colors cursor-pointer group"
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault();
+              onChangeView(View.EGYPTAIR_COMPASS_HUB);
+            }
+          }}
+          className="bg-bg p-6 md:p-8 flex flex-col justify-between hover:bg-bg-raised transition-colors cursor-pointer group focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400"
         >
           <div>
-            <div className="flex items-center justify-between mb-5">
+            <div className="flex items-center justify-between gap-2 mb-5">
               <span className="hud-label text-fuchsia-400">PSYCHOMETRICS // COMPASS &amp; AON</span>
-              <Compass size={18} className="text-fuchsia-400" />
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-emerald-500/40 bg-emerald-500/10 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-emerald-400 whitespace-nowrap">
+                FREE WITH ACCOUNT
+              </span>
             </div>
-            <h3 className="font-display text-2xl font-medium text-ink mb-2 group-hover:text-fuchsia-400 transition-colors">
-              COMPASS™ &amp; AON Aptitude Suite
+            <h3 className="font-display text-2xl font-medium text-ink mb-2 group-hover:text-fuchsia-400 transition-colors flex items-center gap-2">
+              <Compass size={18} className="text-fuchsia-400 shrink-0" />
+              <span>COMPASS™ &amp; AON Aptitude Suite</span>
             </h3>
             <p className="text-sm text-muted leading-relaxed">
-              Full 9-module airline screening battery: RBI/Horizon/Compass 5x5 Orientation Grid, FMS Memory, Math, Technical Insight, Task Manager &amp; 60fps Control Task.
+              Full pilot screening battery included free with any account: RBI/Horizon/Compass 5x5 Orientation Grid, FMS Memory, Math, Technical Insight, Task Manager &amp; 60fps Control Task.
             </p>
           </div>
-          <div className="flex items-center justify-between pt-4 mt-6 border-t border-line font-mono text-[11px] uppercase tracking-[0.12em] text-fuchsia-400">
-            <span>Launch 9-Test Battery</span>
+          <div className="flex items-center justify-between pt-4 mt-6 border-t border-line font-mono text-[11px] uppercase tracking-[0.12em] text-emerald-400">
+            <span>Launch Free Aptitude Suite</span>
             <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </div>
         </div>

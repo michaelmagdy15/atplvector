@@ -1,9 +1,10 @@
 
-import React, { useState } from 'react';
+import React, { Suspense, useState } from 'react';
 import { ArrowUpRight, RotateCw, AlignVerticalJustifyCenter, Mountain, Plane, Layout, Compass, Ruler } from 'lucide-react';
-import ApproachSegments from './PansOps/ApproachSegments';
 import HoldingCalculator from './PansOps/HoldingCalculator';
 import ObstacleProfile from './PansOps/ObstacleProfile';
+
+const ApproachSegments = React.lazy(() => import('./PansOps/ApproachSegments'));
 
 const PansOpsProcedures: React.FC = () => {
   const [tab, setTab] = useState<'dep' | 'circle' | 'parallel' | 'approach' | 'holding' | 'obstacle'>('approach');
@@ -41,7 +42,17 @@ const PansOpsProcedures: React.FC = () => {
         </div>
       </div>
 
-      {tab === 'approach' && <ApproachSegments />}
+      {tab === 'approach' && (
+        <Suspense
+          fallback={
+            <div className="h-[600px] bg-slate-950 rounded-2xl border border-slate-800 flex items-center justify-center text-sm text-slate-400">
+              Loading 3D Approach Profile…
+            </div>
+          }
+        >
+          <ApproachSegments />
+        </Suspense>
+      )}
       {tab === 'holding' && <HoldingCalculator />}
       {tab === 'obstacle' && <ObstacleProfile />}
       {tab === 'dep' && <DepartureDesign />}

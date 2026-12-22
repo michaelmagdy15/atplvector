@@ -1,9 +1,10 @@
 import React, { useState, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { OrbitControls, Text, Float, PerspectiveCamera, Stars, Html } from '@react-three/drei';
+import { OrbitControls, PerspectiveCamera, Stars, Html } from '@react-three/drei';
 import * as THREE from 'three';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Info, MapPin, Plane, ChevronRight, Activity } from 'lucide-react';
+import { AirbusA320Model } from '../three/AirbusA320Model';
 
 const SEGMENTS = [
   {
@@ -95,22 +96,36 @@ const SegmentLine = ({ segment, isSelected }: { segment: typeof SEGMENTS[0], isS
   );
 };
 
-const PlaneModel = ({ position, rotation }: { position: THREE.Vector3, rotation: THREE.Euler }) => {
-    return (
-        <group position={position} rotation={rotation}>
-            <Float speed={5} rotationIntensity={0.5} floatIntensity={0.5}>
-                {/* Simple Plane Shape */}
-                <mesh>
-                    <boxGeometry args={[0.5, 0.05, 0.1]} />
-                    <meshStandardMaterial color="white" />
-                </mesh>
-                <mesh position={[0, 0, 0]}>
-                    <boxGeometry args={[0.1, 0.02, 0.6]} />
-                    <meshStandardMaterial color="white" />
-                </mesh>
-            </Float>
-        </group>
-    );
+const SegmentAircraft = ({ segment }: { segment: typeof SEGMENTS[0] }) => {
+  const groupRef = useRef<THREE.Group>(null);
+  const startVec = new THREE.Vector3(...segment.start);
+  const endVec = new THREE.Vector3(...segment.end);
+  const dx = Math.abs(segment.end[0] - segment.start[0]) || 1;
+  const dy = segment.end[1] - segment.start[1];
+  const pitchDeg = THREE.MathUtils.clamp(THREE.MathUtils.radToDeg(Math.atan2(dy, dx)), -18, 22);
+  const gearDown = segment.id === 'final' ? 1 : segment.id === 'intermediate' ? 0.85 : 0;
+  const flapDeg = segment.id === 'final' ? 30 : segment.id === 'intermediate' ? 15 : segment.id === 'missed' ? 10 : 0;
+
+  useFrame((state) => {
+    if (!groupRef.current) return;
+    const progress = (state.clock.elapsedTime * 0.28) % 1;
+    groupRef.current.position.lerpVectors(startVec, endVec, progress);
+  });
+
+  return (
+    <group ref={groupRef} position={[segment.start[0], segment.start[1], segment.start[2]]}>
+      <AirbusA320Model
+        scale={0.14}
+        pitchDeg={pitchDeg}
+        gear={gearDown}
+        flapDeg={flapDeg}
+        fanSpeed={segment.id === 'missed' ? 24 : 14}
+        wingFlex={segment.id === 'missed' ? 0.8 : 0.35}
+        turbulenceDeg={0.8}
+        castShadow={false}
+      />
+    </group>
+  );
 };
 
 const ApproachSegments: React.FC = () => {
@@ -125,13 +140,16 @@ const ApproachSegments: React.FC = () => {
           <PerspectiveCamera makeDefault position={[10, 10, 20]} fov={40} />
           <OrbitControls enablePan={true} minPolarAngle={0} maxPolarAngle={Math.PI / 1.5} />
           <Stars radius={100} depth={50} count={5000} factor={4} saturation={0} fade speed={1} />
-          <ambientLight intensity={0.5} />
-          <pointLight position={[10, 10, 10]} intensity={1} />
+          <ambientLight intensity={0.7} />
+          <hemisphereLight args={['#ffffff', '#1e293b', 0.8]} />
+          <pointLight position={[10, 14, 12]} intensity={1.5} />
           <gridHelper args={[50, 50, 0x334155, 0x1e293b]} position={[0, -2, 0]} />
 
           {SEGMENTS.map(s => (
             <SegmentLine key={s.id} segment={s} isSelected={selectedId === s.id} />
           ))}
+
+          <SegmentAircraft segment={selectedSegment} />
 
           {/* Runway Visualizer */}
           <mesh position={[-4.5, -0.05, 0]} rotation={[-Math.PI / 2, 0, 0]}>
