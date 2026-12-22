@@ -19,8 +19,11 @@ import { getFAAFigureUrl } from '../../src/assets/figures/index';
 import { FigureModal } from './FigureModal';
 import { ChapterSummaryCard } from './ChapterSummaryCard';
 import { sfx } from '../../utils/sfx';
-import { auth, db, doc } from '../../lib/firebase';
-import { getDoc, setDoc } from 'firebase/firestore';
+import {
+  isSupabaseSyncAvailable,
+  loadDrillProgressFromSupabase,
+  saveDrillProgressToSupabase,
+} from '../../lib/supabase';
 
 export interface DrillModeProps {
   questions: Question[];
@@ -140,10 +143,9 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
   }, [mode, masteryMap, masteryTarget, streak, bestStreak, retryIds]);
 
   const flushCloudSave = useCallback((overrideMastery?: Record<string, number>, overrideReset?: boolean) => {
-    const uid = auth.currentUser?.uid;
-    if (!uid) return;
+    if (!isSupabaseSyncAvailable()) return;
     const snap = latestSyncRef.current;
-    const payload = {
+    saveDrillProgressToSupabase(snap.mode, {
       masteryMap: overrideReset ? {} : (overrideMastery ?? snap.masteryMap),
       meta: {
         target: snap.masteryTarget,
@@ -152,14 +154,7 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
         retryIds: overrideReset ? [] : Array.from(snap.retryIds),
         updatedAt: Date.now(),
       },
-    };
-    setDoc(
-      doc(db, 'profiles', uid),
-      { faa_drill: { [snap.mode]: payload } },
-      { merge: true }
-    ).catch((err) => {
-      console.warn('Drill cloud sync skipped:', err?.message || err);
-    });
+    }).catch(() => {});
   }, []);
 
   useEffect(() => {
@@ -179,7 +174,7 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
       // ignore storage quota errors
     }
 
-    if (auth.currentUser?.uid) {
+    if (isSupabaseSyncAvailable()) {
       if (cloudSaveTimerRef.current) clearTimeout(cloudSaveTimerRef.current);
       cloudSaveTimerRef.current = setTimeout(() => {
         flushCloudSave();
@@ -207,16 +202,13 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
     };
   }, [flushCloudSave]);
 
-  // Pull & merge remote drill progress from Firestore when authenticated
+  // Pull & merge remote drill progress from Supabase Postgres when authenticated
   useEffect(() => {
-    const uid = auth.currentUser?.uid;
-    if (!uid) return;
+    if (!isSupabaseSyncAvailable()) return;
     let cancelled = false;
-    getDoc(doc(db, 'profiles', uid))
-      .then((snap) => {
-        if (cancelled || !snap.exists()) return;
-        const remote = snap.data()?.faa_drill?.[mode];
-        if (!remote) return;
+    loadDrillProgressFromSupabase(mode)
+      .then((remote) => {
+        if (cancelled || !remote) return;
 
         const remoteMastery: Record<string, number> = remote.masteryMap || {};
         setMasteryMap((prev) => {
@@ -247,9 +239,7 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
           }
         }
       })
-      .catch((err) => {
-        console.warn('Drill cloud load skipped:', err?.message || err);
-      });
+      .catch(() => {});
     return () => {
       cancelled = true;
     };

@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { AuthStatus, View, User } from './types';
 import { GamificationProvider } from './context/GamificationContext';
 import { auth, db, doc, collection } from './lib/firebase';
+import { bindClerkToSupabase, ensureSupabaseProfile, syncStudyTimeToSupabase } from './lib/supabase';
 import { signInWithCustomToken } from 'firebase/auth';
 import { useUser, useAuth, AuthenticateWithRedirectCallback } from '@clerk/clerk-react';
 import { getDoc, setDoc, updateDoc, getDocs, increment, onSnapshot, query, where } from 'firebase/firestore';
@@ -229,7 +230,12 @@ const App: React.FC = () => {
 
         if (clerkUser) {
             const email = clerkUser.primaryEmailAddress?.emailAddress || '';
+            const fullName = clerkUser.fullName || [clerkUser.firstName, clerkUser.lastName].filter(Boolean).join(' ') || undefined;
             console.log("Clerk Auth State Changed:", email);
+
+            // Bind Clerk session token to Supabase Postgres for native RLS cross-device sync
+            bindClerkToSupabase(clerkUser.id, () => getToken());
+            ensureSupabaseProfile(clerkUser.id, email, fullName).catch(() => {});
             
             // Sync Clerk session with Firebase Auth in the background
             const syncFirebase = async () => {
@@ -255,6 +261,7 @@ const App: React.FC = () => {
                 });
             });
         } else {
+            bindClerkToSupabase(null, null);
             setUser(null);
             setCurrentView(View.PLATFORM_DASHBOARD);
             setIsLoading(false);
@@ -635,6 +642,9 @@ const App: React.FC = () => {
                             return { ...u, dailyStudyData: newDailyData };
                         });
 
+                        // Sync study time to Supabase Postgres (primary cross-device DB)
+                        syncStudyTimeToSupabase(user.id, newValue).catch(() => {});
+
                         if (auth.currentUser) {
                             updateDoc(doc(db, 'profiles', user.id), { 
                                 study_seconds: newValue,
@@ -663,6 +673,7 @@ const App: React.FC = () => {
                 startTimer();
             } else {
                 stopTimer();
+                syncStudyTimeToSupabase(user.id, studyTimeRef.current).catch(() => {});
                 if (auth.currentUser) {
                     updateDoc(doc(db, 'profiles', user.id), { study_seconds: studyTimeRef.current }).catch(err => console.warn('Failed to save study time on tab hide:', err));
                 }
@@ -678,6 +689,7 @@ const App: React.FC = () => {
         return () => {
             stopTimer();
             document.removeEventListener('visibilitychange', handleVisibility);
+            syncStudyTimeToSupabase(user.id, studyTimeRef.current).catch(() => {});
             if (auth.currentUser) {
                 updateDoc(doc(db, 'profiles', user.id), { study_seconds: studyTimeRef.current }).catch(err => console.warn('Failed to save study time on cleanup:', err));
             }

@@ -20,6 +20,7 @@
     "@react-three/fiber": "^9.4.2",
     "@splinetool/react-spline": "^4.1.0",
     "@splinetool/runtime": "^1.12.61",
+    "@supabase/supabase-js": "^2.121.0",
     "build": "^0.1.4",
     "firebase": "^12.12.1",
     "framer-motion": "^12.38.0",
