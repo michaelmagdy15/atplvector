@@ -19,6 +19,8 @@ import { getFAAFigureUrl } from '../../src/assets/figures/index';
 import { FigureModal } from './FigureModal';
 import { ChapterSummaryCard } from './ChapterSummaryCard';
 import { sfx } from '../../utils/sfx';
+import { auth, db, doc } from '../../lib/firebase';
+import { getDoc, setDoc } from 'firebase/firestore';
 
 export interface DrillModeProps {
   questions: Question[];
@@ -130,7 +132,36 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
   const [figureModalOpen, setFigureModalOpen] = useState(false);
   const [selectedFigure, setSelectedFigure] = useState<{ url: string; number: number } | null>(null);
 
-  // Persist drill meta (streak, target, retryIds) immediately to localStorage
+  // Persist drill meta (streak, target, retryIds) immediately to localStorage + debounced Firestore sync
+  const cloudSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const latestSyncRef = useRef({ mode, masteryMap, masteryTarget, streak, bestStreak, retryIds });
+  useEffect(() => {
+    latestSyncRef.current = { mode, masteryMap, masteryTarget, streak, bestStreak, retryIds };
+  }, [mode, masteryMap, masteryTarget, streak, bestStreak, retryIds]);
+
+  const flushCloudSave = useCallback((overrideMastery?: Record<string, number>, overrideReset?: boolean) => {
+    const uid = auth.currentUser?.uid;
+    if (!uid) return;
+    const snap = latestSyncRef.current;
+    const payload = {
+      masteryMap: overrideReset ? {} : (overrideMastery ?? snap.masteryMap),
+      meta: {
+        target: snap.masteryTarget,
+        streak: overrideReset ? 0 : snap.streak,
+        bestStreak: overrideReset ? 0 : snap.bestStreak,
+        retryIds: overrideReset ? [] : Array.from(snap.retryIds),
+        updatedAt: Date.now(),
+      },
+    };
+    setDoc(
+      doc(db, 'profiles', uid),
+      { faa_drill: { [snap.mode]: payload } },
+      { merge: true }
+    ).catch((err) => {
+      console.warn('Drill cloud sync skipped:', err?.message || err);
+    });
+  }, []);
+
   useEffect(() => {
     try {
       localStorage.setItem(
@@ -141,12 +172,88 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
           bestStreak,
           retryIds: Array.from(retryIds),
           lastQuestionId: queue[0]?.id,
+          updatedAt: Date.now(),
         })
       );
     } catch {
       // ignore storage quota errors
     }
-  }, [metaStorageKey, masteryTarget, streak, bestStreak, retryIds, queue]);
+
+    if (auth.currentUser?.uid) {
+      if (cloudSaveTimerRef.current) clearTimeout(cloudSaveTimerRef.current);
+      cloudSaveTimerRef.current = setTimeout(() => {
+        flushCloudSave();
+      }, 1500);
+    }
+  }, [metaStorageKey, masteryTarget, streak, bestStreak, retryIds, queue, masteryMap, flushCloudSave]);
+
+  // Flush pending cloud save on tab hide / unmount
+  useEffect(() => {
+    const onHide = () => {
+      if (document.visibilityState === 'hidden' && cloudSaveTimerRef.current) {
+        clearTimeout(cloudSaveTimerRef.current);
+        cloudSaveTimerRef.current = null;
+        flushCloudSave();
+      }
+    };
+    document.addEventListener('visibilitychange', onHide);
+    return () => {
+      document.removeEventListener('visibilitychange', onHide);
+      if (cloudSaveTimerRef.current) {
+        clearTimeout(cloudSaveTimerRef.current);
+        cloudSaveTimerRef.current = null;
+        flushCloudSave();
+      }
+    };
+  }, [flushCloudSave]);
+
+  // Pull & merge remote drill progress from Firestore when authenticated
+  useEffect(() => {
+    const uid = auth.currentUser?.uid;
+    if (!uid) return;
+    let cancelled = false;
+    getDoc(doc(db, 'profiles', uid))
+      .then((snap) => {
+        if (cancelled || !snap.exists()) return;
+        const remote = snap.data()?.faa_drill?.[mode];
+        if (!remote) return;
+
+        const remoteMastery: Record<string, number> = remote.masteryMap || {};
+        setMasteryMap((prev) => {
+          const merged: Record<string, number> = { ...prev };
+          let changed = false;
+          for (const [qId, val] of Object.entries(remoteMastery)) {
+            if (typeof val === 'number' && val > (merged[qId] || 0)) {
+              merged[qId] = val;
+              changed = true;
+            }
+          }
+          if (changed) {
+            saveMasteryMap(mode, merged);
+          }
+          return changed ? merged : prev;
+        });
+
+        const rm = remote.meta;
+        if (rm) {
+          if (typeof rm.bestStreak === 'number') {
+            setBestStreak((prev) => Math.max(prev, rm.bestStreak));
+          }
+          const localUpdatedAt = initialMeta && 'updatedAt' in initialMeta ? Number((initialMeta as any).updatedAt) || 0 : 0;
+          if (typeof rm.updatedAt === 'number' && rm.updatedAt > localUpdatedAt) {
+            if (rm.target === 1 || rm.target === 2) setMasteryTarget(rm.target);
+            if (typeof rm.streak === 'number') setStreak(rm.streak);
+            if (Array.isArray(rm.retryIds)) setRetryIds(new Set(rm.retryIds));
+          }
+        }
+      })
+      .catch((err) => {
+        console.warn('Drill cloud load skipped:', err?.message || err);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [mode]);
 
   const prevModeRef = useRef(mode);
   useEffect(() => {
@@ -364,7 +471,10 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
     setMasteryMap({});
     saveMasteryMap(mode, {});
     setStreak(0);
+    setBestStreak(0);
     setRetryIds(new Set());
+    try { localStorage.removeItem(metaStorageKey); } catch {}
+    flushCloudSave({}, true);
     setQueue([...questions]);
     setPhase('answering');
     setWrongKey(null);
@@ -372,7 +482,7 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
     setShowFullExp(false);
     setFilterMode('all');
     sfx.playSelect();
-  }, [mode, questions]);
+  }, [mode, questions, metaStorageKey, flushCloudSave]);
 
   // Keyboard shortcuts: A/B/C/D (or 1/2/3/4) to answer, Enter/Space for Next, S to shuffle remaining
   useEffect(() => {
