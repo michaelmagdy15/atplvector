@@ -179,3 +179,63 @@ export async function saveDrillProgressToSupabase(
     }
   }
 }
+
+// Reserved mode row in faa_drill_progress that stores the complete FAA progress snapshot
+// (tracker stats, chapter answers, bookmarks, saved quiz sessions, drill mastery/meta).
+export const FAA_PROGRESS_SNAPSHOT_MODE = '__faa_progress_v1__';
+
+export interface FaaCloudSnapshot {
+  data: Record<string, string>;
+  updatedAt: number;
+}
+
+export async function loadFaaProgressFromSupabase(): Promise<FaaCloudSnapshot | null> {
+  const uid = currentClerkUserId;
+  if (!uid || !isSupabaseSyncAvailable()) return null;
+  const { data, error } = await supabase
+    .from('faa_drill_progress')
+    .select('mastery_map, meta, updated_at')
+    .eq('user_id', uid)
+    .eq('mode', FAA_PROGRESS_SNAPSHOT_MODE)
+    .maybeSingle();
+
+  if (error) {
+    if (!handleSupabaseAuthError(error)) {
+      console.warn('Supabase FAA progress load skipped:', error.message);
+    }
+    return null;
+  }
+  if (!data) return null;
+  const map = data.mastery_map && typeof data.mastery_map === 'object' ? data.mastery_map : {};
+  const snapshotData: Record<string, string> = {};
+  for (const [k, v] of Object.entries(map as Record<string, unknown>)) {
+    if (typeof v === 'string') snapshotData[k] = v;
+  }
+  const meta = (data.meta || {}) as any;
+  const updatedAt = Number(meta.updatedAt) || (data.updated_at ? Date.parse(data.updated_at) : 0) || 0;
+  return { data: snapshotData, updatedAt };
+}
+
+export async function saveFaaProgressToSupabase(
+  data: Record<string, string>,
+  updatedAt: number = Date.now()
+): Promise<boolean> {
+  const uid = currentClerkUserId;
+  if (!uid || !isSupabaseSyncAvailable()) return false;
+  const { error } = await supabase.from('faa_drill_progress').upsert(
+    {
+      user_id: uid,
+      mode: FAA_PROGRESS_SNAPSHOT_MODE,
+      mastery_map: data,
+      meta: { updatedAt, version: 1 },
+    },
+    { onConflict: 'user_id,mode' }
+  );
+  if (error) {
+    if (!handleSupabaseAuthError(error)) {
+      console.warn('Supabase FAA progress save skipped:', error.message);
+    }
+    return false;
+  }
+  return true;
+}

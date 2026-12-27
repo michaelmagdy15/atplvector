@@ -3,6 +3,7 @@ import { AuthStatus, View, User } from './types';
 import { GamificationProvider } from './context/GamificationContext';
 import { auth, db, doc, collection } from './lib/firebase';
 import { bindClerkToSupabase, ensureSupabaseProfile, syncStudyTimeToSupabase } from './lib/supabase';
+import { startFaaCloudSync } from './lib/faaCloudSync';
 import { signInWithCustomToken } from 'firebase/auth';
 import { useUser, useAuth, AuthenticateWithRedirectCallback } from '@clerk/clerk-react';
 import { getDoc, setDoc, updateDoc, getDocs, increment, onSnapshot, query, where } from 'firebase/firestore';
@@ -404,6 +405,13 @@ const App: React.FC = () => {
             setIsLoading(false);
         }
     }, [clerkUser, clerkLoaded]);
+
+    // Keep FAA progress synced across devices whenever the user is signed in.
+    useEffect(() => {
+        if (!clerkLoaded || !clerkUser) return;
+        const stopSync = startFaaCloudSync();
+        return () => stopSync();
+    }, [clerkUser?.id, clerkLoaded]);
 
     const fetchUserProfile = async (uid: string, email: string) => {
         try {

@@ -19,6 +19,7 @@ import { StudyTimer } from './StudyTimer';
 import { ExplainItPrompt } from './ExplainItPrompt';
 import { ChapterSummaryCard } from './ChapterSummaryCard';
 import { recordChapterComplete, recordQuestionAnswer } from '../../lib/faaProgressTracker';
+import { scheduleFaaCloudSync } from '../../lib/faaCloudSync';
 
 interface QuestionViewProps {
     chapter: string;
@@ -77,6 +78,7 @@ export const QuestionView: React.FC<QuestionViewProps> = ({ chapter, questions, 
     useEffect(() => {
         if (!loadedRef.current || Object.keys(selectedAnswers).length === 0) return;
         localStorage.setItem(storageKey, JSON.stringify(selectedAnswers));
+        scheduleFaaCloudSync();
     }, [selectedAnswers, chapter, storageKey]);
 
     // Save current position

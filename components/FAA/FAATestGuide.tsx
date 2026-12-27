@@ -5,6 +5,7 @@ import { useFAAProgress } from '../../hooks/useFAAProgress';
 import { setProgressUserId } from '../../lib/faaProgressTracker';
 import { FAAQuestion as Question, FAATestMode as TestMode, User, View } from '../../types';
 import { clearQuizSession, getQuizSession, FAAQuizSession } from '../../lib/faaQuizSession';
+import { pullAndMergeFaaCloudProgress } from '../../lib/faaCloudSync';
 import { getFAAQuestions } from '../../lib/faaQuestionsData';
 import { ArrowLeft, Sparkles, Plane, Loader2 } from 'lucide-react';
 import { sfx } from '../../utils/sfx';
@@ -116,6 +117,13 @@ export const FAATestGuide: React.FC<FAATestGuideProps> = ({ onChangeView, initia
   );
 
   const savedQuiz = viewMode === 'landing' ? getQuizSession(mode) : null;
+
+  useEffect(() => {
+    const onCloudSync = () => loadProgress();
+    window.addEventListener('faa-cloud-sync-applied', onCloudSync);
+    pullAndMergeFaaCloudProgress().then(changed => { if (changed) loadProgress(); }).catch(() => {});
+    return () => window.removeEventListener('faa-cloud-sync-applied', onCloudSync);
+  }, [loadProgress]);
 
   const handleModeSwitch = (newMode: TestMode) => {
     setMode(newMode);

@@ -17,6 +17,7 @@ import {
 import { FAAQuestion as Question } from '../../types';
 import { QuestionFigures } from './QuestionFigures';
 import { recordQuestionAnswer } from '../../lib/faaProgressTracker';
+import { scheduleFaaCloudSync } from '../../lib/faaCloudSync';
 import { ChapterSummaryCard } from './ChapterSummaryCard';
 import { sfx } from '../../utils/sfx';
 import {
@@ -72,6 +73,7 @@ function loadMasteryMap(mode: string): Record<string, number> {
 function saveMasteryMap(mode: string, map: Record<string, number>) {
   try {
     localStorage.setItem(getStorageKey(mode), JSON.stringify(map));
+    scheduleFaaCloudSync();
   } catch {
     // ignore storage quota errors
   }
@@ -204,6 +206,7 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
           updatedAt: Date.now(),
         })
       );
+      scheduleFaaCloudSync();
     } catch {
       // ignore storage quota errors
     }

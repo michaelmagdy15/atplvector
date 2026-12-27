@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { FAAQuestion as Question } from '../types';
 import { clearQuestionAnswers, getLatestQuestionResults, resetModeProgress } from '../lib/faaProgressTracker';
+import { scheduleFaaCloudSync } from '../lib/faaCloudSync';
 
 const getChapterFromId = (id: string): string => {
     const parts = id.split('-');
@@ -93,6 +94,7 @@ export const useFAAProgress = (
             localStorage.removeItem(key);
         }
         if (mode) resetModeProgress(mode);
+        scheduleFaaCloudSync();
         loadProgress();
     }, [progressPrefix, loadProgress, mode]);
 

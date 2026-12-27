@@ -1,3 +1,5 @@
+import { scheduleFaaCloudSync } from './faaCloudSync';
+
 export interface FAAQuizSession {
     questionIds: string[];
     answers: Record<string, string>;
@@ -29,11 +31,13 @@ export function getQuizSession(mode: string): FAAQuizSession | null {
 export function saveQuizSession(mode: string, session: FAAQuizSession): void {
     try {
         localStorage.setItem(keyFor(mode), JSON.stringify(session));
+        scheduleFaaCloudSync();
     } catch { /* ignore quota */ }
 }
 
 export function clearQuizSession(mode: string): void {
     try {
         localStorage.removeItem(keyFor(mode));
+        scheduleFaaCloudSync();
     } catch { /* ignore */ }
 }

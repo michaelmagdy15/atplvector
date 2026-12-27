@@ -3,6 +3,8 @@
  * All data persisted to localStorage with instant local updates.
  */
 
+import { scheduleFaaCloudSync } from './faaCloudSync';
+
 export interface DailyGoal {
   date: string;       // "2026-08-08" (local date)
   questionsAnswered: number;
@@ -180,6 +182,7 @@ function loadProgress(): ProgressData {
 function saveProgress(data: ProgressData): void {
   try {
     localStorage.setItem(getStorageKey(), JSON.stringify(data));
+    scheduleFaaCloudSync();
   } catch { /* ignore */ }
 }
 
