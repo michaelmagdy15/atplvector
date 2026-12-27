@@ -2007,7 +2007,7 @@
       "C": "of the general taxiing direction to a taxiway."
     },
     "correct": "C",
-    "explanation": "GFDIC 3A, AIM Destination signs indicate the general direction to a location on the airport, such as runways, aprons, terminals, military areas, civil aviation areas, cargo areas, international areas, and FBOs. They have black inscriptions on a yellow background and always have an arrow showing the direction of the taxiing route to that destination. The direction sign shown in Figure 57 indicates that Runway 10-21 is straight ahead, Runway 4 is to the left, and Runway 22 is to the right. nswer B GFDIC 3A, EAAAirpac.t Sign and Marking-Quick Reference Guide Item 1 in Figure 60 is a taxiway ending marker, which indicates that the taxiway does not continue beyond the location. If visual cues are inadequate, these signs are installed at the taxiway end or the far side of an intersection.",
+    "explanation": "GFDIC 3A, AIM Destination signs indicate the general direction to a location on the airport, such as runways, aprons, terminals, military areas, civil aviation areas, cargo areas, international areas, and FBOs. They have black inscriptions on a yellow background and always have an arrow showing the direction of the taxiing route to that destination. The direction sign shown in Figure 57 indicates that Runway 10-21 is straight ahead, Runway 4 is to the left, and Runway 22 is to the right. nswer B.",
     "figureRef": 57
   },
   {
@@ -4235,7 +4235,7 @@
       "C": "strong."
     },
     "correct": "A",
-    "explanation": "GFDIC 98, AFH If you encounter turbulent or gusty conditions during an approach to a landing, consider flying a power-on approach and landing at an airspeed slightly above the normal approach speed. This tecninque helps to stabilize the airplane, giving you more control. 9-72 AllSWer A GFDIC 98,-AA'\\' Convective turbulence, which is also referred to as thermal turbulence, is typically a daytime phenomena that occurs over land in fair weather when winds are light. Turbulence is caused by ver t. 1ca I air. currents, or thermals, that develop in air heated by contact with the warm surface below."
+    "explanation": "GFDIC 98, AFH If you encounter turbulent or gusty conditions during an approach to a landing, consider flying a power-on approach and landing at an airspeed slightly above the normal approach speed. This tecninque helps to stabilize the airplane, giving you more control. 9-72 AllSWer A."
   },
   {
     "id": "9-72",
@@ -6897,7 +6897,7 @@
       "C": "23 knots."
     },
     "correct": "C",
-    "explanation": "GFDIC 12B, PHB Take these steps to determine the crosswind component: 1. Determine the angle between the wind and the runway: 080° - 010° = 70°: 2. Locate the intersection of the angle and wind velocity. 3. Move vertically to the x-axis to read the approximate wind component perpendicular to the runway (crosswind component). Angle 70° / 18 knots: 17-knot crosswind component -83. Answer A. GFDIC 12B, PHB Take these steps to determine the cro component: 1. Determine the angle between the wind and the runway: 180° - 130° = 50°: 2. Locate the intersection of the angle and wind velocity. 3. Move vertically to the x-axis to read the approximate wind component perpendicular to the runway (crosswind component). Angle 50° / 25 knots: 19-knot crosswind component",
+    "explanation": "GFDIC 12B, PHB Take these steps to determine the crosswind component: 1. Determine the angle between the wind and the runway: 080° - 010° = 70°: 2. Locate the intersection of the angle and wind velocity. 3. Move vertically to the x-axis to read the approximate wind component perpendicular to the runway (crosswind component). Angle 70° / 18 knots: 17-knot crosswind component -83. Answer A.",
     "figureRef": 31
   },
   {

@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Plane, Navigation, Zap, AlertCircle, BookOpen, RotateCcw, CheckCircle2, Download, Upload, Shuffle, FileText, RefreshCw } from 'lucide-react';
+import { Plane, Navigation, Zap, AlertCircle, BookOpen, RotateCcw, CheckCircle2, Download, Upload, Shuffle, FileText, Play, X } from 'lucide-react';
 import { sfx } from '../../utils/sfx';
 import { TestMode } from '../../types';
 import { BookmarksPanel } from './BookmarksPanel';
@@ -31,6 +31,9 @@ interface LandingViewProps {
     onStartDrill?: () => void;
     onStartExam?: (type: 'ppl' | 'ir' | 'cpl' | 'airline') => void;
     onStudyGuide?: () => void;
+    savedQuiz?: { answered: number; total: number; category: string } | null;
+    onResumeQuiz?: () => void;
+    onDiscardQuiz?: () => void;
 }
 
 const MODE_CONFIG: Record<TestMode, { label: string; shortLabel: string; icon: React.ReactNode; accent: string; accentRgb: string }> = {
@@ -50,24 +53,13 @@ const EXAM_CONFIG = {
 
 export const LandingView: React.FC<LandingViewProps> = ({
     mode, onModeSwitch, chapters, onSelect, onReview, totalQuestions, reviewCount, chapterProgress,
-    onResetChapter, onResetAll, onNavigateToQuestion, onStartQuiz, onStartDrill, onStartExam, onStudyGuide
+    onResetChapter, onResetAll, onNavigateToQuestion, onStartQuiz, onStartDrill, onStartExam, onStudyGuide,
+    savedQuiz, onResumeQuiz, onDiscardQuiz
 }) => {
     const cfg = MODE_CONFIG[mode];
     const answered = getAnsweredCount(mode);
     const remaining = totalQuestions - answered;
     const fileInputRef = useRef<HTMLInputElement>(null);
-    const [syncing, setSyncing] = useState(false);
-    const [syncStatus, setSyncStatus] = useState<'idle' | 'ok' | 'error'>('idle');
-
-    const handleSync = async () => {
-        setSyncing(true);
-        setSyncStatus('idle');
-        await new Promise(r => setTimeout(r, 400));
-        setSyncing(false);
-        setSyncStatus('ok');
-        setTimeout(() => setSyncStatus('idle'), 2000);
-    };
-
     const handleImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
         if (!file) return;
@@ -151,9 +143,31 @@ export const LandingView: React.FC<LandingViewProps> = ({
                                 <Shuffle size={16} />
                             </div>
                             <div style={{ textAlign: 'left' }}>
-                                <div style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--text-primary)' }}>Quick Quiz</div>
-                                <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>Practice by category</div>
+                                <div style={{ fontWeight: 600, fontSize: '0.85rem', color: 'var(--text-primary)' }}>Custom Test</div>
+                                <div style={{ fontSize: '0.7rem', color: 'var(--text-secondary)' }}>Pick chapters · filters · resume</div>
                             </div>
+                        </button>
+                    )}
+                    {savedQuiz && onResumeQuiz && (
+                        <button className="glass-card" onClick={() => { sfx.playSelect(); onResumeQuiz(); }} onMouseEnter={() => sfx.playHover()}
+                            style={{ padding: '0.75rem 1.25rem', display: 'flex', alignItems: 'center', gap: '0.6rem', cursor: 'pointer', border: '1px solid rgba(245, 158, 11, 0.4)', background: 'rgba(245, 158, 11, 0.08)' }}>
+                            <div style={{ width: '32px', height: '32px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(245, 158, 11, 0.18)', color: '#fbbf24', flexShrink: 0 }}>
+                                <Play size={16} />
+                            </div>
+                            <div style={{ textAlign: 'left' }}>
+                                <div style={{ fontWeight: 700, fontSize: '0.85rem', color: 'var(--text-primary)' }}>Resume Test</div>
+                                <div style={{ fontSize: '0.7rem', color: '#fbbf24' }}>{savedQuiz.category} · {savedQuiz.answered}/{savedQuiz.total} answered</div>
+                            </div>
+                            {onDiscardQuiz && (
+                                <span
+                                    role="button"
+                                    title="Discard saved test"
+                                    onClick={(e) => { e.stopPropagation(); if (window.confirm('Discard saved test progress?')) onDiscardQuiz(); }}
+                                    style={{ marginLeft: '0.25rem', display: 'inline-flex', padding: '0.2rem', color: 'var(--text-secondary)' }}
+                                >
+                                    <X size={13} />
+                                </span>
+                            )}
                         </button>
                     )}
                     {onStartExam && (['ppl', 'ir', 'cpl'] as const).map(type => {
@@ -228,10 +242,6 @@ export const LandingView: React.FC<LandingViewProps> = ({
                         <button onClick={() => fileInputRef.current?.click()} onMouseEnter={() => sfx.playHover()}
                             className="btn-secondary" style={{ padding: '0.35rem 0.6rem', background: 'transparent', color: '#a78bfa', borderColor: 'rgba(167, 139, 250, 0.35)', fontSize: '0.7rem', display: 'flex', alignItems: 'center', gap: '0.25rem' }}>
                             <Upload size={11} /> Import
-                        </button>
-                        <button onClick={handleSync} disabled={syncing} onMouseEnter={() => sfx.playHover()}
-                            className="btn-secondary" style={{ padding: '0.35rem 0.6rem', background: 'transparent', color: syncStatus === 'ok' ? '#10b981' : syncStatus === 'error' ? '#ef4444' : '#38bdf8', borderColor: syncStatus === 'ok' ? 'rgba(16,185,129,0.35)' : syncStatus === 'error' ? 'rgba(239,68,68,0.35)' : 'rgba(56, 189, 248, 0.35)', fontSize: '0.7rem', display: 'flex', alignItems: 'center', gap: '0.25rem', opacity: syncing ? 0.6 : 1 }}>
-                            <RefreshCw size={11} className={syncing ? 'spin' : ''} /> {syncing ? 'Syncing...' : syncStatus === 'ok' ? 'Synced!' : syncStatus === 'error' ? 'Failed' : 'Sync Now'}
                         </button>
                         <input ref={fileInputRef} type="file" accept=".json" onChange={handleImport} style={{ display: 'none' }} />
                     </div>

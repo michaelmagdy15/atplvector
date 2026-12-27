@@ -639,6 +639,7 @@ export interface FAAQuestion {
   explanation: string;
   category?: string;
   figureRef?: number;
+  figureRefs?: number[];
 }
 
 // New interfaces for LOs

@@ -2172,7 +2172,7 @@
       "C": "Left of V552 and approaching GRICE intersection."
     },
     "correct": "A",
-    "explanation": "GFDICM 2C (IFH) The VOR indicator on the left is tuned to the frequency for TBD VORTAC. The bearing selector is set to 116° and the CDI is deflected to the left. This indicates you are right, or south, of V552. The VOR indicator on the right is tuned to the frequency for the ILS that establishes the intersection. The bearing selector is set to the inbound course of 236° and the CDI is also deflected to the left. This indicates that you are approaching GRICE intersec- tion. If you were beyond GRICE int. (answer B) the CDI on the VOR indicator on the right would be deflected to the right. If you were left, or north, of V552 (answer C), the CDI on the VOR indicator tuned to TBD VORTAC would be deflected to the right.",
+    "explanation": "GFDICM 2C (IFH) The VOR indicator on the left is tuned to the frequency for the VORTAC shown in figure 65. The bearing selector is set to 116° and the CDI is deflected to the left. This indicates you are right, or south, of V552. The VOR indicator on the right is tuned to the frequency for the ILS that establishes the intersection. The bearing selector is set to the inbound course of 236° and the CDI is also deflected to the left. This indicates that you are approaching GRICE intersec- tion. If you were beyond GRICE int. (answer B) the CDI on the VOR indicator on the right would be deflected to the right. If you were left, or north, of V552 (answer C), the CDI on the VOR indicator tuned to the VORTAC shown in figure 65 would be deflected to the right.",
     "figureRef": 65,
     "figureRefs": [
       65,
@@ -6797,7 +6797,7 @@
       "C": "As a ground visibility of 1/2 SM."
     },
     "correct": "C",
-    "explanation": "GFDICM 7A (FAR 91.175) Jeppesen charts provide both RVR and the equivalent prevailing visibility in miles, and NOS approach chart booklets contain a table in the front of each volume to convert RVR to miles. Using this table, you will find that 2400 RVR is equivalent to 1/2 s.m. ground visibili- ty. Answer (A) is incorrect because slant range is not reported and cannot be substituted for RVR. However, you should always keep in mind that slant range visibility is really what you need to acquire the required visual references during an approach. Answer (B) cannot be right because RVR is not available. See explanations for Questions 7-46 and 7-47. 7-48A Answer C. GFDICM 7A (IPH) Not all airports can be used as alternate airports. An airport may not qualify as an alternate if the airport navaid is unmonitored or is GPS based, or if weather reporting capabilities are not available. To use an air- port as an alternate, the forecast weather at the air- port must meet certain qualifications at the estimated time of arrival. Standard alternate minimums for a pre- cision approach are a 600-foot ceiling and 2 sm visibili- ty. For a non-precision approach, the minimums are an 800-foot ceiling and 2 sm visibility. Standard alternate minimums apply unless higher alternate minimums are listed for an airport."
+    "explanation": "GFDICM 7A (FAR 91.175) Jeppesen charts provide both RVR and the equivalent prevailing visibility in miles, and NOS approach chart booklets contain a table in the front of each volume to convert RVR to miles. Using this table, you will find that 2400 RVR is equivalent to 1/2 s.m. ground visibili- ty. Answer (A) is incorrect because slant range is not reported and cannot be substituted for RVR. However, you should always keep in mind that slant range visibility is really what you need to acquire the required visual references during an approach. Answer (B) cannot be right because RVR is not available. See explanations for Questions 7-46 and 7-47. 7-48A Answer C."
   },
   {
     "id": "7-49",
@@ -10743,7 +10743,7 @@
     "id": "10-28",
     "plt": "H948",
     "category": "IFR Flight Considerations",
-    "text": "(Refer to the FD excerpt below, and use the wind entry closest to the flight planned altitude.) Determine the time to be entered in block 10 of the flight plan. Route of flight..........::0+ Figures 27, 28, 29, 30, & 31 Flight log & MAG VAR.......sessssesneeneesnensees Figure 28 GNATS ONE DEPARTURE and Excerpt from AFD...........:s+ssssseeteseenenees Figure 30 FT 3000 6000 9000 OTH 0507 2006+03 2215-05",
+    "text": "(Refer to figures 27, 28, 29, 30, and 31.) Determine the time to be entered in block 10 of the flight plan.",
     "options": {
       "A": "1 hour 10 minutes.",
       "B": "1 hour 15 minutes.",
@@ -10778,7 +10778,7 @@
     "id": "10-30",
     "plt": "H948",
     "category": "IFR Flight Considerations",
-    "text": "(Refer to the FD excerpt below, and use the wind entry closest to the flight planned altitude.) Determine the time to be entered in block 10 of the flight plan. Route of flight...Figure 32 (page 10-29), 33 (page 10- 30), 34 (page 10-31), 35 (page 6-2), 35a (page 6-3), and 36 (page 10-32.) Flight log & MAG VAR........:csssseseseesssreene Figure 33 RNAV RWY 33 & Excerpt from AFD.........« Figure 36 FT 3000 6000 9000 12000 DAL 2027 2239+13 2240+08 2248+05",
+    "text": "(Refer to figures 32, 33, 34, 35, 35A, and 36.) Determine the time to be entered in block 10 of the flight plan.",
     "options": {
       "A": "1 hour 35 minutes.",
       "B": "1 hour 41 minutes.",
@@ -10791,6 +10791,7 @@
       32,
       33,
       34,
+      35,
       36
     ]
   },

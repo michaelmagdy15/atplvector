@@ -1,9 +1,8 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { ArrowLeft, ArrowRight, CheckCircle2, XCircle, Clock, AlertTriangle, Flag } from 'lucide-react';
 import { FAAQuestion as Question } from '../../types';
 import { QuestionOptions } from './QuestionOptions';
-import { FigureModal } from './FigureModal';
-import { getFAAFigureUrl } from '../../src/assets/figures/index';
+import { QuestionFigures } from './QuestionFigures';
 import { recordQuestionAnswer, recordExam } from '../../lib/faaProgressTracker';
 import { sfx } from '../../utils/sfx';
 
@@ -21,29 +20,56 @@ const EXAM_CONFIG = {
   airline: { title: 'ATPL Knowledge Test', questionCount: 50, timeLimit: 120, passingScore: 70 },
 };
 
+function shuffle<T>(arr: T[]): T[] {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function pickBalancedExam(pool: Question[], count: number): Question[] {
+  const target = Math.min(count, pool.length);
+  const byChapter = new Map<string, Question[]>();
+  pool.forEach((q) => {
+    const chap = q.id.split('-')[1] || '0';
+    if (!byChapter.has(chap)) byChapter.set(chap, []);
+    byChapter.get(chap)!.push(q);
+  });
+  const buckets = Array.from(byChapter.values()).map(shuffle);
+  const picked: Question[] = [];
+  // Round-robin across chapters first so low-volume chapters are represented.
+  let round = 0;
+  while (picked.length < target) {
+    let added = false;
+    for (const bucket of buckets) {
+      if (picked.length >= target) break;
+      if (bucket[round]) { picked.push(bucket[round]); added = true; }
+    }
+    if (!added) break;
+    round++;
+  }
+  return shuffle(picked);
+}
+
 export const PracticeExam: React.FC<PracticeExamProps> = ({ questions, mode, examType, onBack }) => {
   const config = EXAM_CONFIG[examType];
-  const [examQuestions] = useState(() =>
-    [...questions].sort(() => Math.random() - 0.5).slice(0, Math.min(config.questionCount, questions.length))
-  );
+  const [examQuestions, setExamQuestions] = useState<Question[]>(() => pickBalancedExam(questions, config.questionCount));
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [flagged, setFlagged] = useState<Set<string>>(new Set());
   const [showResults, setShowResults] = useState(false);
   const [timeRemaining, setTimeRemaining] = useState(config.timeLimit * 60);
-  const [examStarted] = useState(Date.now());
-  const [figureModalOpen, setFigureModalOpen] = useState(false);
-  const [selectedFigure, setSelectedFigure] = useState<{ url: string; number: number } | null>(null);
+  const [examStarted, setExamStarted] = useState(Date.now());
+  const submittedRef = useRef(false);
 
 
   // Timer
   useEffect(() => {
     if (showResults) return;
     const interval = setInterval(() => {
-      setTimeRemaining(prev => {
-        if (prev <= 1) { setShowResults(true); return 0; }
-        return prev - 1;
-      });
+      setTimeRemaining(prev => Math.max(0, prev - 1));
     }, 1000);
     return () => clearInterval(interval);
   }, [showResults]);
@@ -64,6 +90,7 @@ export const PracticeExam: React.FC<PracticeExamProps> = ({ questions, mode, exa
     recordQuestionAnswer({
       questionId: question.id, mode, isCorrect: isNowCorrect,
       timeSeconds: elapsed, timestamp: new Date().toISOString(),
+      category: question.category,
     });
   }, [question, answered, examStarted, examQuestions.length, mode]);
 
@@ -78,6 +105,8 @@ export const PracticeExam: React.FC<PracticeExamProps> = ({ questions, mode, exa
   }, [question]);
 
   const handleSubmit = useCallback(() => {
+    if (showResults || submittedRef.current) return;
+    submittedRef.current = true;
     const totalTime = Math.round((Date.now() - examStarted) / 1000);
     recordExam({
       mode: examType, type: 'exam', date: new Date().toISOString(),
@@ -86,18 +115,24 @@ export const PracticeExam: React.FC<PracticeExamProps> = ({ questions, mode, exa
     });
     setShowResults(true);
     sfx.playCorrect();
-  }, [examStarted, examType, examQuestions.length, correctCount, passed]);
+  }, [examStarted, examType, examQuestions.length, correctCount, passed, showResults]);
+
+  useEffect(() => {
+    if (timeRemaining <= 0 && !showResults) handleSubmit();
+  }, [timeRemaining, showResults, handleSubmit]);
 
   const handleRestart = useCallback(() => {
-    // Reset all exam state
+    // Reset all exam state and draw a fresh balanced paper
+    submittedRef.current = false;
+    setExamQuestions(pickBalancedExam(questions, config.questionCount));
     setCurrentIndex(0);
     setAnswers({});
     setFlagged(new Set());
     setShowResults(false);
     setTimeRemaining(config.timeLimit * 60);
-    // Shuffle questions again
+    setExamStarted(Date.now());
     sfx.playSelect();
-  }, [config.timeLimit]);
+  }, [config.questionCount, config.timeLimit, questions]);
 
   useEffect(() => {
     const handleKey = (e: KeyboardEvent) => {
@@ -183,7 +218,8 @@ export const PracticeExam: React.FC<PracticeExamProps> = ({ questions, mode, exa
                   <span style={{ color: 'var(--text-secondary)' }}>— {q.text.slice(0, 50)}...</span>
                 </div>
                 <div style={{ paddingLeft: '1.2rem', color: 'var(--text-secondary)' }}>
-                  Your: <span style={{ color: '#ef4444' }}>{answers[q.id]}</span> · Correct: <span style={{ color: '#10b981' }}>{q.correct}</span>
+                  Your: <span style={{ color: '#ef4444' }}>{answers[q.id] || 'Not answered'}</span> · Correct: <span style={{ color: '#10b981' }}>{q.correct}{q.options[q.correct] ? ` — ${q.options[q.correct]}` : ''}</span>
+                  {q.explanation && <div style={{ marginTop: '0.25rem', lineHeight: 1.4 }}>{q.explanation}</div>}
                 </div>
               </div>
             ))}
@@ -207,7 +243,7 @@ export const PracticeExam: React.FC<PracticeExamProps> = ({ questions, mode, exa
         {/* Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem', flexShrink: 0, flexWrap: 'wrap', gap: '0.4rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexWrap: 'wrap' }}>
-            <button className="btn-secondary" onClick={() => { if (window.confirm('Exit exam? Progress will be saved.')) onBack(); }} style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', padding: '0.4rem 0.8rem', fontSize: '0.85rem' }}>
+            <button className="btn-secondary" onClick={() => { if (window.confirm('Exit exam? This exam attempt will be discarded.')) onBack(); }} style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', padding: '0.4rem 0.8rem', fontSize: '0.85rem' }}>
               <ArrowLeft size={14} /> Exit
             </button>
             <span className="chip" style={{ background: 'rgba(167, 139, 250, 0.12)', color: '#a78bfa', borderColor: 'rgba(167, 139, 250, 0.25)', fontSize: '0.75rem' }}>
@@ -245,35 +281,10 @@ export const PracticeExam: React.FC<PracticeExamProps> = ({ questions, mode, exa
         <div className="glass-card" style={{ flex: 1, overflowY: 'auto', padding: '1rem' }}>
           <div style={{ marginBottom: '0.5rem', display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
             <span className="chip" style={{ fontSize: '0.75rem' }}>Q{currentIndex + 1}</span>
-            {question.figureRef && getFAAFigureUrl(mode, question.figureRef) && <span className="chip" style={{ fontSize: '0.75rem', background: 'rgba(16, 185, 129, 0.12)', color: 'var(--success-color)', borderColor: 'rgba(16, 185, 129, 0.25)' }}>Figure {question.figureRef}</span>}
+            {question.figureRef && <span className="chip" style={{ fontSize: '0.75rem', background: 'rgba(16, 185, 129, 0.12)', color: 'var(--success-color)', borderColor: 'rgba(16, 185, 129, 0.25)' }}>Figure {question.figureRef}{question.figureRefs && question.figureRefs.length > 1 ? ' +' + (question.figureRefs.length - 1) : ''}</span>}
             {flagged.has(question.id) && <span className="chip" style={{ fontSize: '0.75rem', background: 'rgba(245, 158, 11, 0.12)', color: '#f59e0b', borderColor: 'rgba(245, 158, 11, 0.25)' }}>Flagged</span>}
           </div>
-          {(() => {
-            const figRef = question.figureRef;
-            const figUrl = getFAAFigureUrl(mode, figRef);
-            if (!figRef || !figUrl) return null;
-            return (
-              <div style={{ marginBottom: '1rem', textAlign: 'center' }}>
-                <img
-                  src={figUrl}
-                  alt={`FAA Figure ${figRef}`}
-                  style={{ maxWidth: '100%', maxHeight: '300px', objectFit: 'contain', borderRadius: '8px', border: '1px solid var(--glass-border)', cursor: 'pointer' }}
-                  onError={(e) => {
-                    const parent = e.currentTarget.parentElement;
-                    if (parent) parent.style.display = 'none';
-                  }}
-                  onClick={() => {
-                    setSelectedFigure({ url: figUrl, number: figRef });
-                    setFigureModalOpen(true);
-                    sfx.playSelect();
-                  }}
-                />
-                <div style={{ marginTop: '0.4rem', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-                  Figure {figRef} — Click to enlarge
-                </div>
-              </div>
-            );
-          })()}
+          <QuestionFigures mode={mode} question={question} />
           <h2 style={{ fontSize: '1.1rem', lineHeight: 1.4, marginBottom: '1rem' }}>{question.text}</h2>
           <QuestionOptions question={question} answered={answered} selectedAnswers={answers} handleSelect={handleSelect} />
         </div>
@@ -342,18 +353,6 @@ export const PracticeExam: React.FC<PracticeExamProps> = ({ questions, mode, exa
           </button>
         )}
       </div>
-
-      {selectedFigure && (
-        <FigureModal
-          isOpen={figureModalOpen}
-          onClose={() => {
-            setFigureModalOpen(false);
-            setSelectedFigure(null);
-          }}
-          figureUrl={selectedFigure.url}
-          figureNumber={selectedFigure.number}
-        />
-      )}
     </div>
   );
 };

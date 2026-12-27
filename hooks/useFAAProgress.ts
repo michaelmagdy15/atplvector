@@ -1,18 +1,25 @@
 import { useState, useEffect, useCallback } from 'react';
 import { FAAQuestion as Question } from '../types';
+import { clearQuestionAnswers, getLatestQuestionResults, resetModeProgress } from '../lib/faaProgressTracker';
+
+const getChapterFromId = (id: string): string => {
+    const parts = id.split('-');
+    return parts.length >= 2 ? parts[1] : parts[0];
+};
 
 export const useFAAProgress = (
     progressPrefix: string,
     questionsData: Question[],
     selectedChapter: string | null,
-    reviewMode: boolean
+    reviewMode: boolean,
+    mode?: string
 ) => {
     const [chapterProgress, setChapterProgress] = useState<Record<string, number>>({});
     const [reviewQuestions, setReviewQuestions] = useState<Question[]>([]);
 
     const loadProgress = useCallback(() => {
-        const allProgress: Record<string, string> = {};
-        const newChapterProgress: Record<string, number> = {};
+        const localAnswers: Record<string, string> = {};
+        const localAnsweredByChapter: Record<string, Set<string>> = {};
 
         try {
             for (let i = 0; i < localStorage.length; i++) {
@@ -20,9 +27,9 @@ export const useFAAProgress = (
                 if (key && key.startsWith(`${progressPrefix}_`) && key !== `${progressPrefix}_REVIEW` && !key.endsWith('_pos')) {
                     try {
                         const data = JSON.parse(localStorage.getItem(key) || '{}');
-                        Object.assign(allProgress, data);
+                        Object.assign(localAnswers, data);
                         const chapId = key.replace(`${progressPrefix}_`, '');
-                        newChapterProgress[chapId] = Object.keys(data).length;
+                        localAnsweredByChapter[chapId] = new Set(Object.keys(data));
                     } catch (e) {
                         console.error('Failed to parse progress for', key, e);
                     }
@@ -30,14 +37,27 @@ export const useFAAProgress = (
             }
         } catch { /* ignore */ }
 
+        const latest = mode ? getLatestQuestionResults(mode) : {};
+        const newChapterProgress: Record<string, number> = {};
+
+        for (const q of questionsData) {
+            const chapId = getChapterFromId(q.id);
+            const answeredLocally = localAnsweredByChapter[chapId]?.has(q.id);
+            const answeredInTracker = latest[q.id] !== undefined;
+            if (answeredLocally || answeredInTracker) {
+                newChapterProgress[chapId] = (newChapterProgress[chapId] || 0) + 1;
+            }
+        }
+
         setChapterProgress(newChapterProgress);
 
         const incorrect = questionsData.filter((q: Question) => {
-            const ans = allProgress[q.id];
+            if (latest[q.id] !== undefined) return latest[q.id] === false;
+            const ans = localAnswers[q.id];
             return ans !== undefined && ans !== q.correct;
         });
         setReviewQuestions(incorrect);
-    }, [progressPrefix, questionsData]);
+    }, [progressPrefix, questionsData, mode]);
 
     useEffect(() => {
         loadProgress();
@@ -54,8 +74,12 @@ export const useFAAProgress = (
         const posKey = `${key}_pos`;
         localStorage.removeItem(key);
         localStorage.removeItem(posKey);
+        if (mode) {
+            const ids = questionsData.filter(q => getChapterFromId(q.id) === chapterId).map(q => q.id);
+            if (ids.length > 0) clearQuestionAnswers(mode, ids);
+        }
         loadProgress();
-    }, [progressPrefix, loadProgress]);
+    }, [progressPrefix, loadProgress, mode, questionsData]);
 
     const resetAllProgress = useCallback(() => {
         const keysToRemove: string[] = [];
@@ -65,13 +89,12 @@ export const useFAAProgress = (
                 keysToRemove.push(key);
             }
         }
-        
         for (const key of keysToRemove) {
             localStorage.removeItem(key);
         }
-        
+        if (mode) resetModeProgress(mode);
         loadProgress();
-    }, [progressPrefix, loadProgress]);
+    }, [progressPrefix, loadProgress, mode]);
 
     return { chapterProgress, reviewQuestions, resetChapterProgress, resetAllProgress, loadProgress };
 };

@@ -61,7 +61,7 @@
       "C": "Required to be reported upon renewal of medical certificate."
     },
     "correct": "A",
-    "explanation": "GFDPPM 1-66, FAR 61.15 According to 61.15, certificated pilots must provide a written report of each motor vehicle action to the FAA not later than 60 days after the action. 1-6 Chapter 1 - Discovering Aviation AIRPLANE SYSTEMS CHAPTER SECTION A - AIRPLANES Although airplanes are designed for a variety of purposes, the basic components of most airplanes are essentially the same. Once the practical aspects of building an airworthy craft are resolved, what ultimately becomes the final model is largely a matter of the original design objectives and aesthetics. In a sense then, airplane design is a combination of art and science. The aircraft is the composite of many parts. The airframe consists of the fuselage, wings, empennage, trim devices and landing gear. The engine and propeller provide the motion by which the airplane develops lift and flies. The pilot’s operating handbook (POH) is so vital that it is considered to be part of the airplane as well. 2-1 PLT373 Where may an aircraft's operating limitations be found? A-On the Airworthiness Certificate. B - In the current, FAA-approved flight manual, approved manual material, markings, and placards, or any combination thereof. C - In the aircraft airframe and engine logbooks.",
+    "explanation": "GFDPPM 1-66, FAR 61.15 According to 61.15, certificated pilots must provide a written report of each motor vehicle action to the FAA not later than 60 days after the action. 1-6.",
     "id": "1-5"
   },
   {
@@ -425,7 +425,7 @@
       "C": "the circulation of lubricating oil."
     },
     "correct": "C",
-    "explanation": "GFDPPM 2-32, PHB Engine oil lubricates moving parts, reduces friction, and removes some of the heat from the cylinders. 2-29 PLT324 An abnormally high engine oil temperature indication inay be caused by A the oil level being too low. B operating with a too high viscosity oil. C-- operating with an excessively rich mixture. 2A9. Answer A. GFDPRVi! 2A35 PHB If the oil level is too low, it can cause high engine oil temperatures. Section B - The Powerplant and Pelated Systems 2-9 2-30 PLT342 What action can a pilot take to aid in cooling an engine that is overheating during a climb? A-Reduce rate of climb and increase airspeed. B - Reduce climb speed and increase RPM. C-Increase climb speed and increase RPM. 2-31 PLT342 What is one procedure to aid in cooling an engine that is overheating? A-Enrich the fuel mixture. B - Increase the RPM. C - Reduce the airspeed. 2-32 PLT342 How is engine operation controlled on an engine equipped with a constant-speed propeller? A-The throttle controls power output as registered on the manifold pressure gauge and the propeller control regulates engine RPM. B - The throttle controls power output as registered on the manifold pressure gauge and the propeller control regulates a constant blade angle. C - The throttle controls engine RPM as registered on the tachometer and the mixture control regulates the power output. 2-33 PLT350 What is an advantage of a constant-speed propeller? A-Permits the pilot to select and maintain a desired cruising speed. B - Permits the pilot to select the blade angle for the most efficient performance. C - Provides a smoother operation with stable RPM and eliminates vibrations.",
+    "explanation": "GFDPPM 2-32, PHB Engine oil lubricates moving parts, reduces friction, and removes some of the heat from the cylinders.",
     "id": "2-28"
   },
   {
@@ -1466,7 +1466,7 @@
       "C": "- Air traveling faster over the curved upper surface of an airfoil causes lower pressure on the top surface."
     },
     "correct": "C",
-    "explanation": "GFDPPM 3-4 Bernoulli’s principle, from Swiss mathematician, Daniel Bernoulli, simply states that as the velocity of a fluid (including air), increases, its internal pressure decreases. Section A - Four Forces of Flight 3-5 3-14 PLT168 The angle between the chord line of an airfoil and the relative wind is known as the angle of A-lift. B - attack. C - incidence.",
+    "explanation": "GFDPPM 3-4 Bernoulli’s principle, from Swiss mathematician, Daniel Bernoulli, simply states that as the velocity of a fluid (including air), increases, its internal pressure decreases.",
     "id": "3-13"
   },
   {
@@ -1492,7 +1492,7 @@
       "C": "aerodynamic balance and controllability."
     },
     "correct": "C",
-    "explanation": "GFDPPM 3-4, PHB A wing’s center of pressure moves forward and back with changing angles of attack (forward for high angles and back for lower). This movement changes the position of the air loads on the wing, which results in changes to an airplane’s aerodynamic balance and controllability. 3-6 Chapter 3 - Aerodynamic Principles SECTION B - STABILITY Although no airplane is completely stable, all airplanes must have desirable handling characteristics. • An aircraft that is inherently stable will require less effort to control. LONGITUDINAL STABILITY Longitudinal stability in an airplane involves the pitching motion or tendency of the aircraft to move about its lateral axis. LOCATION OF THE CG • The location of the CG, with respect to the center of lift, determines the longitudinal stability of the airplane. • An airplane loaded with the CG aft of the approved CG range will be difficult to recover from a stalled condition. • Loading an aircraft to the most aft CG will cause the airplane to be less stable at all speeds. HORIZONTAL STABILIZER When power is reduced, and the controls are not adjusted, an aircraft pitches nose down because the downwash on the elevators from the propeller slipstream is reduced and elevator effectiveness is reduced. STALLS The inherent stability of an airplane is particularly important as it relates to the aircraft’s ability to avoid stalls and spins. Familiarization with the causes and effects of stalls is especially important during flight at slow airspeeds, such as during takeoff and landing, where the margin above the stall speed is small. SPINS • The aircraft must be placed in a stalled condition in order to spin. • During a spin, both wings are stalled. 3-16 PLT213 An airplane said to be inherently stable will A -be difficult to stall. B-require less effort to control. C -not spin. 3-17 PLT213 What determines the longitudinal stability of an airplane? A -The location of the CG with respect to the center of lift. The effectiveness of the horizontal stabilizer, rudder, and rudder trim tab. C -The relationship of thrust and lift to weight and drag.",
+    "explanation": "GFDPPM 3-4, PHB A wing’s center of pressure moves forward and back with changing angles of attack (forward for high angles and back for lower). This movement changes the position of the air loads on the wing, which results in changes to an airplane’s aerodynamic balance and controllability. 3-6.",
     "id": "3-15"
   },
   {
@@ -1583,7 +1583,7 @@
       "C": "Only the left wing is stalled."
     },
     "correct": "A",
-    "explanation": "GFDPPM 3-39, AFH In a spin, both wings are stalled. 3-8 Chapter 3 - Aerodynamic Principles SECTION C - AERODYNAMICS OF MANEUVERING FLIGHT The extent to which an airplane can perform a variety of maneuvers is primarily a matter of design and a measure of its overall performance. Although aircraft design and performance may differ, the aerodynamic forces acting on any maneuvering aircraft are essentially the same. Understanding the aerodynamics of maneuvering flight can help you perform precise maneuvers while keeping your airplane within its design limitations. TORQUE Torque effect is greatest at low airspeeds, high power settings and high angles of attack. P-FACTOR • P-factor is the result of the propeller blade descending on the right, and producing more thrust than the ascending blade on the left. • P-factor is most pronounced at high angles of attack. LIFT/DRAG RATIO Establishing the proper glide attitude and airspeed is critical to ensure the best possibility of reaching a suitable landing area. HORIZONTAL COMPONENT OF LIFT The horizontal component of lift is what makes an airplane turn. LOAD FACTOR Load factor is the ratio of the load supported by the airplane’s wings to the actual weight of the aircraft and its contents. IN TURNS • Turns increase the load factor on an airplane, as compared to straight-and-level flight. • The amount of excess load that can be imposed on an airplane depends on its speed. ® At 60 degrees of bank, 2 Gs are required to maintain level flight. To determine how much weight the airplane’s wing structure must support, multiply the airplane’s weight by the number of Gs. IN STALLS During an approach to a stall, an increased load factor will cause the airplane to stall at a higher airspeed. MANEUVERING SPEED VA is defined as maneuvering speed. Section C - Aerodynamics of Maneuvering Flight 3-9 3-23 PLT243 In what flight condition is torque effect the greatest in a single-engine airplane? A-Low airspeed, high power, high angle of attack. B - Low airspeed, low power, low angle of attack. C - High airspeed, high power, high angle of attack. 3-24 PLT243 The left turning tendency of an airplane caused by P-factor is the result of the A-clockwise rotation of the engine and the propeller turning the airplane counter-clockwise. B - propeller blade descending on the right, producing more thrust than the ascending blade on the left. C - gyroscopic forces applied to the rotating propeller blades acting 90° in advance of the point the force was applied. 3-25 PLT243 When does P-factor cause the airplane to yaw to the left? A-W hen at low angles of attack. B - When at high angles of attack. C-W hen at high airspeeds. 3-26 PLT309 (Refer to figure 2 on page 3-10.) If an airplane weighs 2,300 pounds, what approximate weight would the airplane structure be required to support during a 60° banked turn while maintaining altitude?",
+    "explanation": "GFDPPM 3-39, AFH In a spin, both wings are stalled. 3-8.",
     "id": "3-22"
   },
   {
@@ -1662,7 +1662,7 @@
       "C": "7,200 pounds."
     },
     "correct": "B",
-    "explanation": "GFDPPM 3-60, PHB At 45 degrees of bank the load factor is 1.414, or approximately 1.5, the wing loading would be 4,500 x 1.5, or 6,750 pounds. Section C - Aerodynamics of Maneuvering Flight 3-11 3-29 PLT311 The amount of excess load that can be imposed on the wing of an airplane depends upon the A-position of the CG. B - speed of the airplane. C - abruptness at which the load is applied.",
+    "explanation": "GFDPPM 3-60, PHB At 45 degrees of bank the load factor is 1.414, or approximately 1.5, the wing loading would be 4,500 x 1.5, or 6,750 pounds.",
     "id": "3-28"
   },
   {
@@ -2185,7 +2185,7 @@
       "C": "five times within five seconds."
     },
     "correct": "C",
-    "explanation": "GFDPPM 4-36, AIM At airports with three-step pilot-controlled runway lighting system, seven clicks turns all the lights on to the maximum intensity. Five clicks turns the lights to medium. 4-12 Chapter 4 - The Flight Environment 4-37 PLT141 An airport's rotating beacon operated during daylight hours indicates A-there are obstructions on the airport. B - that weather at the airport located in Class D airspace is below basic VFR weather minimums. C-the Airport Traffic Control tower is not in operation. 4-38 PLT141 A military air station can be identified by a rotating beacon that emits A-white and green alternating flashes. B-tw o quick, white flashes between green flashes. C-green, yellow, and white flashes. 4-39 PLT141 How can a military airport be identified at night? A-Alternate white and green light flashes. B - Dual peaked (two quick) white flashes between green flashes. C - White flashing lights with steady green at the same location.",
+    "explanation": "GFDPPM 4-36, AIM At airports with three-step pilot-controlled runway lighting system, seven clicks turns all the lights on to the maximum intensity. Five clicks turns the lights to medium. 4-12.",
     "id": "4-36"
   },
   {
@@ -2374,7 +2374,7 @@
       "C": "right-quartering tailwind."
     },
     "correct": "A",
-    "explanation": "GFDPPM 4-21, AIM Since the wind cone shows wind from the northwest, a landing to the west will provide a right-quartering headwind. 4-51 PLT039 (Refer to figure 51 on page 4-16.) Which runway and traffic pattern should be used as indicated by the wind cone in the segmented circle? A-Right-hand traffic on Runway 18. B ■ Left-hand traffic on Runway 36. C - Right-hand traffic on Runway 9.",
+    "explanation": "GFDPPM 4-21, AIM Since the wind cone shows wind from the northwest, a landing to the west will provide a right-quartering headwind.",
     "id": "4-50"
   },
   {
@@ -2537,7 +2537,7 @@
       "C": "Airport Advisory Service."
     },
     "correct": "C",
-    "explanation": "AIM Local Airport Advisory (LAA) service is one of several airport advisory/information services operated within 10 statute miles of an airport where a control tower is not operating but where a flight service station (FSS) is located on the airport. At such locations, the FSS provides a complete local airport advisory service to arriving and departing aircraft. During periods of fast-changing weather the FSS will automatically provide Final Guard (wind/altimeter monitoring service) from the time the aircraft reports “on-final” or “taking-the-active- runway” until the aircraft reports “on-the-ground” or “airborne.” Flight service stations do not provide air traffic control services, such as automatically closing flight plans and approach control. 4-63 PLT222 When should pilots state their position on the airport when calling the tower for takeoff? A-W hen visibility is less than 1 mile. B - When parallel runways are in use. C - When departing from a runway intersection.",
+    "explanation": "AIM Local Airport Advisory (LAA) service is one of several airport advisory/information services operated within 10 statute miles of an airport where a control tower is not operating but where a flight service station (FSS) is located on the airport. At such locations, the FSS provides a complete local airport advisory service to arriving and departing aircraft. During periods of fast-changing weather the FSS will automatically provide Final Guard (wind/altimeter monitoring service) from the time the aircraft reports “on-final” or “taking-the-active- runway” until the aircraft reports “on-the-ground” or “airborne.” Flight service stations do not provide air traffic control services, such as automatically closing flight plans and approach control.",
     "id": "4-62"
   },
   {
@@ -2565,19 +2565,6 @@
     "correct": "B",
     "explanation": "AIM Pilots should only receive a LAHSO clearance when there is a minimum ceiling of 1,000 feet and 3 statute miles visibility.",
     "id": "4-64"
-  },
-  {
-    "plt": "PLT141",
-    "category": "Flight Environment",
-    "text": "When approaching taxiway holding lines from the side with the continuous lines, the pilot",
-    "options": {
-      "A": "may continue taxiing.",
-      "B": "should not cross the lines without ATC clearance.",
-      "C": "should continue taxiing until all parts of the aircraft have crossed the lines."
-    },
-    "correct": "B",
-    "explanation": "When approaching a taxiway hold line from the side with the continuous (solid) line at a towered airport, pilots should not cross the hold line without ATC clearance. At a non-towered airport, stop and check for traffic before crossing any hold line.",
-    "id": "4-65"
   },
   {
     "plt": "PLT141",
@@ -2829,9 +2816,9 @@
     "category": "Flight Environment",
     "text": "(Refer to figure 21, area 1.) The NALF Fentress (NFE) Airport is in what type of airspace?",
     "options": {
-      "A": "Class.",
-      "B": "Class.",
-      "C": "Class."
+      "A": "Class B.",
+      "B": "Class E.",
+      "C": "Class C."
     },
     "correct": "B",
     "explanation": "NFE is outside the solid magenta lines delineating the Norfolk Class C airspace, but inside a dashed magenta circle Indicating Class E airspace.",
@@ -3169,7 +3156,7 @@
       "C": "5 miles."
     },
     "correct": "B",
-    "explanation": "GFDPPM 4-82, FAR 91.155 In Class G airspace at these altitudes, night VFR operations require 3 miles visibility. 4-112 PLT163 Outside controlled airspace, the minimum flight visibility requirement for VFR flight above 1,200 feet AGL and below 10,000 feet MSL during daylight hours is A - 1 mile. B -3 miles. C -5 miles. 4-113 PLT163 During operations outside controlled airspace at altitudes of more than 1,200 feet AGL, but less than 10,000 feet MSL, the minimum distance below clouds requirement for VFR flight at night is",
+    "explanation": "GFDPPM 4-82, FAR 91.155 In Class G airspace at these altitudes, night VFR operations require 3 miles visibility.",
     "id": "4-111"
   },
   {
@@ -3290,19 +3277,6 @@
     "id": "4-120"
   },
   {
-    "plt": "PLT163",
-    "category": "Flight Environment",
-    "text": "During operations outside controlled airspace at altitudes of more than 1,200 feet AGL, but less than 10,000 feet MSL, the minimum flight visibility for VFR flight at night is",
-    "options": {
-      "A": "1 mile.",
-      "B": "3 miles.",
-      "C": "5 miles."
-    },
-    "correct": "B",
-    "explanation": "FAR 91.155 In Class G airspace at these altitudes, night VFR operations require 3 miles visibility.",
-    "id": "4-121"
-  },
-  {
     "plt": "PLT161",
     "category": "Flight Environment",
     "text": "No person may operate an airplane within Class D airspace at night under special VFR unless the",
@@ -3312,7 +3286,7 @@
       "C": "flight visibility is at least 3 miles."
     },
     "correct": "B",
-    "explanation": "GFDPPM 4-72, FAR 91.157 For special VFR at night, you must have a current instrument rating, and the airplane must be equipped for IFR operations. 4-46 Chapter 4 - The Flight Environment 4-123 PLT161 An operable 4096-code transponder with an encoding altimeter is required in which airspace? A-Class A, Class B (and within 30 miles of the Class B primary airport), and Class C. B-Class D and Class E (below 10,000 feet MSL). C-Class D and Class G (below 10,000 feet MSL). 4-124 PLT161 With certain exceptions, all aircraft within 30 miles of a Class B primary airport from the surface upward to 10,000 feet MSL must be equipped with A -an operable VOR or TACAN receiver and an ADF receiver. B - instruments and equipment required for IFR operations. C - an operable transponder having either Mode S or 4096-code capability with Mode C automatic altitude reporting capability. 4-125 PLT040 (Refer to figure 26 on page 4-27.) (Area 4.) The floor of Class B airspace overlying Hicks Airport (T67) north-northwest of Fort Worth Meacham Field is A - at the surface B - 3,200 feet MSL C - 4,000 feet MSL 4-126 PLT040 (Refer to figure 26 on page 4-27.) (Area 2.) The floor of Class B airspace at Addison Airport is",
+    "explanation": "GFDPPM 4-72, FAR 91.157 For special VFR at night, you must have a current instrument rating, and the airplane must be equipped for IFR operations. 4-46.",
     "id": "4-122"
   },
   {
@@ -4155,9 +4129,9 @@
     "category": "Weather",
     "text": "(Refer to figure 28.) An aircraft departs an airport in the central standard time zone at Ov930 CST for a 2-hour flight to an airport located in the mountain standard time zone. The landing should be at what time?",
     "options": {
-      "A": "MST.",
-      "B": "MST.",
-      "C": "MST."
+      "A": "0930 MST.",
+      "B": "1030 MST.",
+      "C": "1130 MST."
     },
     "correct": "B",
     "explanation": "Add 2 hours to the 0930 departure time to find the arrival time of 1130 CST. Since Mountain time is 1 hour earlier than Central, subtract 1 hour, for a landing time of 1030 MST.",
@@ -4183,9 +4157,9 @@
     "category": "Weather",
     "text": "(Refer to figure 28.) An aircraft departs an airport in the mountain standard time zone at 1615 MST for a 2-hour 15-minute flight to an airport located in the Pacific standard time zone. The estimated time of arrival at the destination airport should be",
     "options": {
-      "A": "PST.",
-      "B": "PST.",
-      "C": "PST."
+      "A": "1630 PST.",
+      "B": "1730 PST.",
+      "C": "1830 PST."
     },
     "correct": "B",
     "explanation": "Add 2:15 to 1615 MST to find the arrival time of 1830 MST. Since Pacific time is one hour earlier than MST, the arrival time is 1730 PST.",
@@ -4211,9 +4185,9 @@
     "category": "Weather",
     "text": "(Refer to figure 28.) An aircraft departs an airport in the mountain standard time zone at 1515 MST for a 2-hour 30-minute flight to an airport located in the Pacific standard time zone. What is the estimated time of arrival at the destination airport?",
     "options": {
-      "A": "PST.",
-      "B": "PST.",
-      "C": "PST."
+      "A": "1645 PST.",
+      "B": "1745 PST.",
+      "C": "1715 PST."
     },
     "correct": "A",
     "explanation": "Add 2:30 to 1515 MST to find the arrival time of 1745 MST. Convert MST to PST by subtracting 1 hour. The answer is 1645 PST.",
@@ -4811,7 +4785,7 @@
       "C": "Chinook winds on mountain slopes."
     },
     "correct": "A",
-    "explanation": "GFDPPM 6-17, AW Temperature inversions occur in stable air. Inversions cannot form in unstable air. As Chinook winds descend, the temperature rises. This is the opposite of an inversion (cooler air under a warmer layer). In the U.S., the typical example of Chinook winds is the downslope, easterly flow from the Rocky Mountains. 6-21 PLT512 What is the approximate base of the cumulus clouds if the surface air temperature at 1,000 feet MSL is 70°F and the dewpoint is 48°F? A -4 ,000 feet MSL. B - 5,000 feet MSL. C - 6,000 feet MSL.",
+    "explanation": "GFDPPM 6-17, AW Temperature inversions occur in stable air. Inversions cannot form in unstable air. As Chinook winds descend, the temperature rises. This is the opposite of an inversion (cooler air under a warmer layer). In the U.S., the typical example of Chinook winds is the downslope, easterly flow from the Rocky Mountains.",
     "id": "6-20"
   },
   {
@@ -5019,7 +4993,7 @@
       "C": "Steam fog."
     },
     "correct": "C",
-    "explanation": "GFDPPM 6-23, AW Steam fog is formed by cold, dry air moving over warmer water. As the water particles evaporate and rise, they often freeze and fall back into the water. Icing and low-level turbulence can result. 6-12 Chapter 6 - Meteorology for Pilots SECTION C - WEATHER HAZARDS As a pilot, you can combine knowledge of the weather with respect for what it can do to avoid flying in the most hazardous conditions. This section covers such hazards as thunderstorms, turbulence, icing and restrictions to visibility, addressing cause, as well as hazardous effects. THUNDERSTORMS • Cumulonimbus clouds have the greatest turbulence. • The conditions necessary for the formation of cumulonimbus clouds are a lifting action and unstable, moist air. • Thunderstorms are formed when high humidity, lifting force and unstable conditions combine. TYPES • Thunderstorms which generally produce the most intense hazard to aircraft are squall line thunderstorms. • A non-frontal, narrow band of active thunderstorms that often develops ahead of a cold front is known as a squall line. LIFE CYCLE • The cumulus stage of a thunderstorm is associated with a continuous updraft. • The mature stage of a thunderstorm begins with precipitation beginning to fall. • Thunderstorms reach their greatest intensity during the mature stage. • The dissipating stage is characterized predominantly by downdrafts. HAZARDS » If there is thunderstorm activity in the vicinity of an airport at which you plan to land, you can expect to encounter wind-shear turbulence during the landing approach. ® Lightning is always associated with thunderstorms. TURBULENCE ® Upon encountering severe turbulence, the pilot should attempt to maintain a level flight attitude. o Towering cumulus clouds indicate convective turbulence. W AKE TURBULENCE o Wingtip vortices are created only when an aircraft is developing lift. o Lhe greatest vortex strength occurs when the generating aircraft is heavy, clean and slow. o Wingtip vortices created by a large aircraft tend to sink below the aircraft that is generating the turbulence. When taking off or landing at an airport where heavy aircraft are operating, one should be particularly alert to the hazards of wingtip vortices because this turbulence tends to sink into the flight path of the aircraft operating below the aircraft generating the turbulence. Hie wind condition that requires maximum caution when avoiding wake turbulence on landing is a light, • iuartering tailwind. ' . < , Wl WAVE TURBULENCE ,\\ii almond or lens-shaped cloud which appears stationary, bui which may contain winds of up io 00 knots or ! in re, is referred to as a lenticular cloud. ■rests of standing mountain waves may be marked try stationary, ions-shapod clouds known as standing : sicular clouds. possible mountain wave turbulence could bo anticipated when winds of 40 Imots or greater blow across a - ■ hriain ridge, when the ,-iii is stable. Section C - Weather Hazards WIND SHEAR 6-13 • Wind shear can occur at all altitudes, in all directions. • Hazardous wind shear may be expected in areas of low-level temperature inversion, frontal zones and clear air turbulence. • A pilot can expect a wind shear zone in a temperature inversion whenever the wind speed at 2000 to 4000 feet above the surface is at least 25 knots. ICING • Visible moisture is necessary for the formation of in-flight structural icing. • Areas of freezing rain create the environment in which structural icing is most likely to have the highest accumulation rate. 6-37 PLT192 An almond or lens-shaped cloud which appears stationary, but which may contain winds of 50 knots or more, is referred to as A -an inactive frontal cloud. B - a funnel cloud. C - a lenticular cloud.",
+    "explanation": "GFDPPM 6-23, AW Steam fog is formed by cold, dry air moving over warmer water. As the water particles evaporate and rise, they often freeze and fall back into the water. Icing and low-level turbulence can result. 6-12.",
     "id": "6-36"
   },
   {
@@ -5032,7 +5006,7 @@
       "C": "a lenticular cloud."
     },
     "correct": "C",
-    "explanation": "GFDPPM 6-50, AW Lenticular clouds are the lens-shaped clouds that form at the crests of mountain waves. 6-38 PLT192 Crests of standing mountain waves may be marked by stationary, lens-shaped clouds known as A-mammatocumulus clouds. B - standing lenticular clouds. C-roll clouds. 6-39 PLT192 What clouds have the greatest turbulence? A-Towering cumulus. B - Cumulonimbus. C - Nimbostratus. 6-40 PLT192 What cloud types would indicate convective turbulence? A-Cirrus clouds. B - Nimbostratus clouds. C-Towering cumulus clouds.",
+    "explanation": "GFDPPM 6-50, AW Lenticular clouds are the lens-shaped clouds that form at the crests of mountain waves.",
     "id": "6-37"
   },
   {
@@ -5071,7 +5045,7 @@
       "C": "Towering cumulus clouds."
     },
     "correct": "C",
-    "explanation": "GFDPPM 6-45, AW Towering cumulus clouds are formed by convective currents, caused by rising heated air. These rising air currents cause convective turbulence. 6-14 Chapter 6 - Meteorology for Pilots 6-41 PLT518 Possible mountain wave turbulence could be anticipated when winds of 40 knots or greater blow A-across a mountain ridge, and the air is stable. B - down a mountain valley, and the air is unstable. C-parallel to a mountain peak, and the air is stable.",
+    "explanation": "GFDPPM 6-45, AW Towering cumulus clouds are formed by convective currents, caused by rising heated air. These rising air currents cause convective turbulence. 6-14.",
     "id": "6-40"
   },
   {
@@ -5136,7 +5110,7 @@
       "C": "visible moisture."
     },
     "correct": "C",
-    "explanation": "GFDPPM 6-53, AW Structural icing requires two conditions to form: (1) visible moisture, such as rain or cloud droplets, and (2) temperature of the aircraft surface must be at or below freezing. A small temperature/dewpoint spread may be present without visible moisture. Stratiform clouds are riot the only cloud types in which icing can occur. Section C - Weather Hazards 6-15 6-46 PLT274 In which environment is aircraft structural ice most likely to have the highest accumulation rate? A-Cumulus clouds with below freezing temperatures. B - Freezing drizzle. C-Freezing rain.",
+    "explanation": "GFDPPM 6-53, AW Structural icing requires two conditions to form: (1) visible moisture, such as rain or cloud droplets, and (2) temperature of the aircraft surface must be at or below freezing. A small temperature/dewpoint spread may be present without visible moisture. Stratiform clouds are riot the only cloud types in which icing can occur.",
     "id": "6-45"
   },
   {
@@ -5537,7 +5511,7 @@
   {
     "plt": "PLT061",
     "category": "Navigation",
-    "text": "(Refer to.figure 14.) The base and tops of the overcast layer reported by a pilot are",
+    "text": "(Refer to figure 14.) The base and tops of the overcast layer reported by a pilot are",
     "options": {
       "A": "1,800 feet MSL and 5,500 feet MSL.",
       "B": "5,500 feet AGL and 7,200 feet MSL.",
@@ -5545,7 +5519,8 @@
     },
     "correct": "C",
     "explanation": "AWS In the PIAEP, which is identified by the letters, UA, sky cover is designated by the letters, SK, followed by the base and top of each cloud layer. The overcast layer is shown as OVC 072-TOP 089, which means the base Is 7,200 feet and the tops are 8,900 feet. Altitudes are MSL unless otherwise noted.",
-    "id": "7-7"
+    "id": "7-7",
+    "figureRef": 14
   },
   {
     "plt": "PLT061",
@@ -6191,19 +6166,6 @@
   {
     "plt": "PLT513",
     "category": "Navigation",
-    "text": "Transcribed Weather Broadcasts (TWEBs) may be monitored by tuning the appropriate radio receiver to certain",
-    "options": {
-      "A": "airport advisory frequencies.",
-      "B": "VOR and NDB frequencies.",
-      "C": "ATIS frequencies."
-    },
-    "correct": "B",
-    "explanation": "AWS TWEB's are broadcast over certain VOA and NOB frequencies. Airport advisory frequencies are used by an FSS at uncontrolled airports to provide general airport information to pilots. Automatic terminal information service (ATIS) frequencies are used to broadcast recorded airport information.",
-    "id": "7-55"
-  },
-  {
-    "plt": "PLT513",
-    "category": "Navigation",
     "text": "When telephoning a weather briefing facility for preflight weather information, pilots should state",
     "options": {
       "A": "the aircraft identification or the pilot's name.",
@@ -6375,8 +6337,9 @@
     "category": "Cross-Country Flying",
     "text": "After takeoff, which airspeed would the pilot use to gain the most altitude in a given period of time?",
     "options": {
-      "A": "V y",
-      "B": "Vx <■- V A"
+      "A": "Vy",
+      "B": "Vx",
+      "C": "VA"
     },
     "correct": "A",
     "explanation": "GFDPPM 8-16, AFH Use Vy, the best RATE of climb speed, to gain altitude in minimum time when nearby obstacles are not a factor. Use the slower Vx , the best ANGLE of climb speed to gain altitude in minimum horizontal distance and clear obstacles. VA , maneuvering speed, is not a climb speed.",
@@ -6444,7 +6407,7 @@
       "C": "178 KTS."
     },
     "correct": "C",
-    "explanation": "Use the left-hand portion of the table, under ISA - 36°F. Interpolate between the TAS values for 8,000 feet (157 KTS) and 10,000 feet (160 KTS).The closest answer is 158 KTS. Chapter B - Airplane Performance 8-8. Answer 8. GFDPP 8-22, PH8 The temperature of 22°c is found on the right-hand portion of the table (ISA+ 20°C) at 8,000 feet. Read across to find a fuel flow of 11.5 GPH, and TAS of 164 Knots (use knots because the distance is in nautical miles). Now, find the time enroute by dividing 1,000 NM by 164 knots (Normally you would use groundspeed, but with a calm wind, TAS equals groundspeed.) The time enroute is approximately 6.1 hours. Multiply the time by fuel flow. The total fuel consumption is 70.1 gallons. 8-9. Answer 8. GFDPP 8-22, PH8 Use the center portion of the table for a standard day. You will need to interpolate to find the fuel flow for 11,000 feet which is halfway between 12,000 and 10,000 feet. The answer is 11.2 (11.5 - 10.9 =.6 + 2 =.3 + 10.9 = 11.2).",
+    "explanation": "Use the left-hand portion of the table, under ISA - 36°F. Interpolate between the TAS values for 8,000 feet (157 KTS) and 10,000 feet (160 KTS).The closest answer is 158 KTS.",
     "figureRef": 36,
     "id": "8-7"
   },
@@ -6471,7 +6434,7 @@
       "C": "11.8 gallons per hour."
     },
     "correct": "B",
-    "explanation": "GFDPPM 8-22, PHB Use the center portion of the table for a standard day. You will need to interpolate to find the fuel flow for 11,000 feet which is halfway between 12,000 and 10,000 feet. The answer is 11.2 (11.5 - 10.9 = .6 4- 2 = .3 + 10.9 = 11.2). Section A - Predicting Performance 8-5 8-10 PLT012 (Refer to figure 36 on page 8-4.) Determine the approximate manifold pressure setting with 2,450 RPM to achieve 65 percent maximum continuous power at 6,500 feet with a temperature of 36°F higher than standard. A - 19.8 inches Hg. B-20.8 inches Hg. C-21.0 inches Hg.",
+    "explanation": "GFDPPM 8-22, PHB Use the center portion of the table for a standard day. You will need to interpolate to find the fuel flow for 11,000 feet which is halfway between 12,000 and 10,000 feet. The answer is 11.2 (11.5 - 10.9 = .6 4- 2 = .3 + 10.9 = 11.2).",
     "id": "8-9"
   },
   {
@@ -6498,7 +6461,7 @@
       "C": "26 knots."
     },
     "correct": "B",
-    "explanation": "GFDPPM 8-12, PHB First, compute the difference between the runway (180°) and the wind (220°). The result is an angle of 40 degrees. Find the intersection of the 40 degree line and the 30 knot wind velocity arc, then read across to the left side to find the headwind component of 23 knots. 111'11II111II11II11444-144-1441111111-1 PL 14II till 111 111'1 EXAMPLE: 40 knot wind at 30 angle. Figure 37. Crosswind Component Graph. 8-6 Chapter 8 - Airplane Performance 8-12 PLT013 (Refer to figure 37 on page 8-5.) Determine the maximum wind velocity for a 45° crosswind if the maximum crosswind component for the airplane is 25 knots. A -25 knots. B - 29 knots. C - 35 knots. 8-13 PLT013 (Refer to figure 37 on page 8-5.) What is the maximum wind velocity for a 30° crosswind if the maximum crosswind component for the airplane is 12 knots? A - 16 knots. B - 20 knots. C - 24 knots. 8-14 PLT013 (Refer to figure 37 on page 8-5.) With a reported wind of north at 20 knots, which runway (6, 29, or 32) is acceptable for use for an airplane with a 13-knot maximum crosswind component? A-Runway 6. B-Runway 29. C - Runway 32.",
+    "explanation": "GFDPPM 8-12, PHB First, compute the difference between the runway (180°) and the wind (220°). The result is an angle of 40 degrees. Find the intersection of the 40 degree line and the 30 knot wind velocity arc, then read across to the left side to find the headwind component of 23 knots. 111'11II111II11II11444-144-1441111111-1 PL 14II till 111 111'1 EXAMPLE: 40 knot wind at 30 angle. Figure 37. Crosswind Component Graph. 8-6.",
     "id": "8-11"
   },
   {
@@ -6526,7 +6489,7 @@
     },
     "correct": "C",
     "explanation": "Start with the crosswind component of 12 knots at the bottom of the chart, and follow the line straight up to where it intersects the 30 degree angle line. This intersection is approximately 24 knots on the wind velocity scale.",
-    "figureRef": 3,
+    "figureRef": 37,
     "id": "8-13"
   },
   {
@@ -6540,7 +6503,7 @@
     },
     "correct": "C",
     "explanation": "At first glance, Runway 32 is most closely aligned with north (360°).To verify, find the crosswind component for each runway. Runway 32 is 40 degrees from the wind, and since the windspeed is 20 knots, the crosswind component is slightly less than 13 knots, so Runway 32 is acceptable. Runway 6 is 60 degrees from the wind, and the crosswind component is about 17.5 knots. Runway 29 is 70 degrees from the wind, and the crosswind component is about 19 knots. Both Runways 6 and 29 exceed the 13 knot maximum crosswind component.",
-    "figureRef": 3,
+    "figureRef": 37,
     "id": "8-14"
   },
   {
@@ -6664,7 +6627,7 @@
       "C": "1,700 feet."
     },
     "correct": "B",
-    "explanation": "Wind should be considered in all landings, whether normal or emergency. When you fly the same indicated airspeed for landing, a headwind lowers the groundspeed at touchdown, resulting in a shorter ground roll. The reverse is true for a tailwind, which is why pilots always try to land into the wind. Additionally, higher ground speed produced by a tailwind results in the aircraft traveling faster in the roundout and flare, which might result in overshooting the desired touchdown point. 8-25. Answer 8. GFDPP 8-6, 7, PH8 Since temperature is standard, start at the intersection of the ISA and 4,000 foot pressure altitude line. Move right to the reference line and follow the guide line diagonally downward to the 2,800 pound line. Since winds are calm, move straight across to the obstacle height reference line. Follow the guide line upward to the 50 foot line, which is on the right-hand border. The takeoff distance is approximately 1,700 feet. 8-26. Answer 8. GFDPP 8-6, 7, PH8 Since temperature is standard, start at the intersection of the ISA line and sea level (S.L.). Move right to the reference line and follow the guide line diagonally downward to the 2,700 pound line. Move straight across to the obstacle height reference line, since winds are calm. Follow the guide line upward to the 50 foot line. The takeoff distance is about 1,400 feet.",
+    "explanation": "Wind should be considered in all landings, whether normal or emergency. When you fly the same indicated airspeed for landing, a headwind lowers the groundspeed at touchdown, resulting in a shorter ground roll. The reverse is true for a tailwind, which is why pilots always try to land into the wind. Additionally, higher ground speed produced by a tailwind results in the aircraft traveling faster in the roundout and flare, which might result in overshooting the desired touchdown point. 8-25. Answer 8. GFDPP 8-6, 7, PH8 Since temperature is standard, start at the intersection of the ISA and 4,000 foot pressure altitude line. Move right to the reference line and follow the guide line diagonally downward to the 2,800 pound line. Since winds are calm, move straight across to the obstacle height reference line. Follow the guide line upward to the 50 foot line, which is on the right-hand border. The takeoff distance is approximately 1,700 feet. 8-26. Answer 8.",
     "id": "8-24"
   },
   {
@@ -6677,7 +6640,7 @@
       "C": "1,700 feet."
     },
     "correct": "B",
-    "explanation": "GFDPPM 8-6, 7, PHB Since temperature is standard, start at the intersection of the ISA line and sea level (S.L.). Move right to the reference line and follow the guide line diagonally downward to the 2,700 pound line. Move straight across to the obstacle height reference line, since winds are calm. Follow the guide line upward to the 50 foot line. The takeoff distance is about 1,400 feet. Section A - Predicting Performance 8-13 8-27 PLT011 (Refer to figure 41 on page 8-12.) Determine the approximate ground roll distance required for takeoff. OAT...100°F Pressure altitude...2,000 ft Takeoff weight...2,750 lb Headwind component...Calm A - 1,150 feet. B - 1,300 feet. C - 1,800 feet.",
+    "explanation": "GFDPPM 8-6, 7, PHB Since temperature is standard, start at the intersection of the ISA line and sea level (S.L.). Move right to the reference line and follow the guide line diagonally downward to the 2,700 pound line. Move straight across to the obstacle height reference line, since winds are calm. Follow the guide line upward to the 50 foot line. The takeoff distance is about 1,400 feet.",
     "id": "8-26"
   },
   {
@@ -6730,7 +6693,7 @@
       "C": "18.4 gallons."
     },
     "correct": "C",
-    "explanation": "GFDPPM 8-33, PHB This problem requires converting the weight of fuel to gallons. Since the standard weight of gasoline is 6 pounds per gallon, divide 110 pounds by 6, to find an answer of 18.33, or 18.4 gallons. 8-32 PLT328 GIVEN:",
+    "explanation": "GFDPPM 8-33, PHB This problem requires converting the weight of fuel to gallons. Since the standard weight of gasoline is 6 pounds per gallon, divide 110 pounds by 6, to find an answer of 18.33, or 18.4 gallons.",
     "id": "8-31"
   },
   {
@@ -6757,7 +6720,7 @@
       "C": "Weight within limits, CG out of limits."
     },
     "correct": "C",
-    "explanation": "39, PHB First, construct a weight and moment table. WEIGHT ARM (in) MOMENT (lb) (lb-in/100) Empty 2,015 1,554.0 weight Front Seat 415 85 352.8 Rear Seat 110 121 133.1 Fuel 44 gal 264 75 198.0 Aux 19 gal 114 94 107.2 Baggage 32 140 44.8 Totals 2,950 2,389.9 The total weight Is at the maximum limit. Divide total moments by total weight to find the CG of 81.0 inches, which is outside the limits. CG = (2,389 lb-in x 100) + 2,950 lb= 81.0 in Chapter B - Airplane Performance",
+    "explanation": "39, PHB First, construct a weight and moment table. WEIGHT ARM (in) MOMENT (lb) (lb-in/100) Empty 2,015 1,554.0 weight Front Seat 415 85 352.8 Rear Seat 110 121 133.1 Fuel 44 gal 264 75 198.0 Aux 19 gal 114 94 107.2 Baggage 32 140 44.8 Totals 2,950 2,389.9 The total weight Is at the maximum limit. Divide total moments by total weight to find the CG of 81.0 inches, which is outside the limits. CG = (2,389 lb-in x 100) + 2,950 lb= 81.0 in.",
     "figureRef": 33,
     "id": "8-34"
   },
@@ -6785,7 +6748,7 @@
       "C": "81.2, normal category"
     },
     "correct": "B",
-    "explanation": "GFDPPM 8-40, PHB Complete the table of weights and moments, using the LOADING GRAPH WEIGHT (lbs.) MOMENT (lb-in/1000) Empty wt. 1,350 51.5 Front seat 310 11.6 Rear seat 96 7.0 Fuel 38 gal 228 11.0 Oil 8 qts 15 -0.2 Totals 1,999 80.9 The total moment is 80.9. Use the CENTER OF GRAVITY MOMENT ENVELOPE graph to find the total weight and total moment. The intersection falls within the upper right-hand corner of the utility category envelope. 8-22 Chapter 8 - Airplane Performance 8-37 PLT328 (Refer to figure 35 on page 8-20.) What is the maximum amount of fuel that may be aboard the airplane on takeoff if loaded as follows? WEIGHT (LB) MOM/1000 Empty weight 1,350 51.5 Pilot and Front passenger 340 Rear passengers 310 Baggage 45 Oil, 8 qt A -24 gallons. B -32 gallons. C -40 gallons.",
+    "explanation": "GFDPPM 8-40, PHB Complete the table of weights and moments, using the LOADING GRAPH WEIGHT (lbs.) MOMENT (lb-in/1000) Empty wt. 1,350 51.5 Front seat 310 11.6 Rear seat 96 7.0 Fuel 38 gal 228 11.0 Oil 8 qts 15 -0.2 Totals 1,999 80.9 The total moment is 80.9. Use the CENTER OF GRAVITY MOMENT ENVELOPE graph to find the total weight and total moment. The intersection falls within the upper right-hand corner of the utility category envelope. 8-22.",
     "id": "8-36"
   },
   {
@@ -7020,7 +6983,7 @@
       "C": "52 minutes."
     },
     "correct": "B",
-    "explanation": "GFDPPM 8-54, PHB This question requires you to calculate groundspeed and then complete a time-speed-distance problem. 1. Measure the distance between Mercer County Regional Airport and Minot International (59 n.m.). 2. Determine the True Course (TC) (012°). 3. Determine the groundspeed using your flight computer. a. Enter the wind direction and speed (330° True at 25 kts.) b. Enter the TC (012°) c. Enter the True Air Speed (TAS) (100 kts.) d. GS = 80 kts. 4. Determine the time enroute using your flight computer (59 n.m. at 80 n.m./hr. = 44 min. 15 sec.) 5. Add departure and climb-out time (3 min. 30 sec. + 44 min. 15 sec. = 47 min. 45 sec.) This is rounded to 48 minutes. 8-55 PLT012 (Refer to figure 23 on page 4-25.) What is the estimated time en route from Sandpoint Airport (area 1) to St. Maries Airport (area 4)? The wind is from 215° at 25 knots and the true airspeed is 125 knots. A - 38 minutes. B - 34 minutes. C - 30 minutes.",
+    "explanation": "GFDPPM 8-54, PHB This question requires you to calculate groundspeed and then complete a time-speed-distance problem. 1. Measure the distance between Mercer County Regional Airport and Minot International (59 n.m.). 2. Determine the True Course (TC) (012°). 3. Determine the groundspeed using your flight computer. a. Enter the wind direction and speed (330° True at 25 kts.) b. Enter the TC (012°) c. Enter the True Air Speed (TAS) (100 kts.) d. GS = 80 kts. 4. Determine the time enroute using your flight computer (59 n.m. at 80 n.m./hr. = 44 min. 15 sec.) 5. Add departure and climb-out time (3 min. 30 sec. + 44 min. 15 sec. = 47 min. 45 sec.) This is rounded to 48 minutes.",
     "id": "8-54"
   },
   {
@@ -7033,7 +6996,7 @@
       "C": "30 minutes."
     },
     "correct": "B",
-    "explanation": "GFDPPM 08-54, PHB This question requires you to calculate groundspeed and then complete a time-speed-distance problem. 1. Measure the distance from Sandpoint Airport Maries Airport (approximately 58 n.m.). 2. Determine the true course (TC = 181°). 3. Determine groundspeed using the flight computer. a. Enter the wind direction and speed (215° True at 25 kts.). b. Enter the TC (181°). c. Enter the True Airspeed (125 kts.). d. GS=103kts. 4. Determine the time enroute using the flight computer (58 n.m. at 103 n.m./hr. 34 min.). 8-34 Chapter 8 - Airplane Performance 8-56 PLT012 (Refer to figure 23 on page 4-25.) Determine the estimated time en route for a flight from Priest River Airport (area 1) to Shoshone County Airport (area 3). The wind is from 030 at 12 knots and the true airspeed is 95 knots. Add 2 minutes for climb-out. A -27 minutes. B -29 minutes. C-31 minutes.",
+    "explanation": "GFDPPM 08-54, PHB This question requires you to calculate groundspeed and then complete a time-speed-distance problem. 1. Measure the distance from Sandpoint Airport Maries Airport (approximately 58 n.m.). 2. Determine the true course (TC = 181°). 3. Determine groundspeed using the flight computer. a. Enter the wind direction and speed (215° True at 25 kts.). b. Enter the TC (181°). c. Enter the True Airspeed (125 kts.). d. GS=103kts. 4. Determine the time enroute using the flight computer (58 n.m. at 103 n.m./hr. 34 min.). 8-34.",
     "id": "8-55"
   },
   {
@@ -7116,7 +7079,7 @@
       "C": "19 minutes."
     },
     "correct": "A",
-    "explanation": "This question requires you to calculate groundspeed, then complete a time-speed-distance problem. 2. Determine True Course (128°). 3. Determine the groundspeed using your flight computer. a. Enter the wind direction and speed (200° at 20 knots). b. Enter the True Course (128°). c. Enter the TAS (110 knots). d. GS= 102 knots 4. Determine time enroute (23 NM + 102 NM/hr= 13 min 30 sec). The closest answer is 13 minutes. Chapter B - Airplane Performance",
+    "explanation": "This question requires you to calculate groundspeed, then complete a time-speed-distance problem. 2. Determine True Course (128°). 3. Determine the groundspeed using your flight computer. a. Enter the wind direction and speed (200° at 20 knots). b. Enter the True Course (128°). c. Enter the TAS (110 knots). d. GS= 102 knots 4. Determine time enroute (23 NM + 102 NM/hr= 13 min 30 sec). The closest answer is 13 minutes.",
     "figureRef": 26,
     "id": "8-61"
   },
@@ -7373,7 +7336,7 @@
       "C": "091°."
     },
     "correct": "A",
-    "explanation": "GFDPPM 9-11, PHB This question requires you find the magnetic course by determining true course, then correcting it for magnetic variation. 1. Use your plotter to determine True Course (082°). 2. Locate the nearest isogonic line to the course (6°30'E). (Add West, Subtract East variation) 3. Convert TC to MC by correcting for variation. (Since this is an east variation, you must subtract it from true course.) TC ± Variation = MC (082° - 6°30 = 075°30') The closest answer is 075°. 9-13 PLT012 (Refer to figure 26 on page 4-27.) Determine the magnetic heading for a flight from Fort Worth Meacham (area 4) to Denton Muni (area 1). The wind is from 330° at 25 knots, the true airspeed is 110 knots, and the magnetic variation is 7° east. A -003°. B -0 1 7 °. C -023°.",
+    "explanation": "GFDPPM 9-11, PHB This question requires you find the magnetic course by determining true course, then correcting it for magnetic variation. 1. Use your plotter to determine True Course (082°). 2. Locate the nearest isogonic line to the course (6°30'E). (Add West, Subtract East variation) 3. Convert TC to MC by correcting for variation. (Since this is an east variation, you must subtract it from true course.) TC ± Variation = MC (082° - 6°30 = 075°30') The closest answer is 075°.",
     "id": "9-12"
   },
   {
@@ -7428,7 +7391,7 @@
       "C": "The name of the airport where the aircraft is based."
     },
     "correct": "B",
-    "explanation": "GFDPPM 9-16, PHB FAR 91.153 states that the flight plan shall include the point of first intended landing. However, the AIM says to enter the destination airport. It also recommends that for a stopover of more than 1 hour, a separate flight plan should be filed. 9-8 Chapter 9 - Navigation 9-17 PLT455 (Refer to figure 52 on page 9-7.) What information should be entered in block 12 for a VFR day flight? A-The estimated time en route plus 30 minutes. B-The estimated time en route plus 45 minutes. C-The amount of usable fuel on board expressed in time. 9-18 PLT455 How should a VFR flight plan be closed at the completion of the flight at a controlled airport? A-The tower will automatically close the flight plan when the aircraft turns off the runway. B - The pilot must close the flight plan with the nearest FSS or other FAA facility upon landing. C - The tower will relay the instructions to the nearest FSS when the aircraft contacts the tower for landing.",
+    "explanation": "GFDPPM 9-16, PHB FAR 91.153 states that the flight plan shall include the point of first intended landing. However, the AIM says to enter the destination airport. It also recommends that for a stopover of more than 1 hour, a separate flight plan should be filed. 9-8.",
     "id": "9-16"
   },
   {
@@ -7533,11 +7496,12 @@
     "category": "Night Flying",
     "text": "(Refer to figure 25 on page 4-34.) On what course should the VOR receiver (OBS) be set in order to navigate direct from Majors Airport (area 1) to Quitman VORTAC (area 2)?",
     "options": {
-      "A": "101 °.",
-      "B": "108°. 0-281°."
+      "A": "103°.",
+      "B": "108°.",
+      "C": "281°."
     },
     "correct": "A",
-    "explanation": "GFDPPM 9-27, PHB A direct course from Majors Airport to Quitman VORTAC crosses the compass rose at 283°. The inbound course to be set in the OBS is the reciprocal of 283°, or 103°. Section B - VOR Navigation 9-13 9-26 PLT014 (Refer to figure 25 on page 4-34 and figure 29 on page 9-11.) The VOR is tuned to Bonham VORTAC (area 3), and the aircraft is positioned over the town of Sulphur Springs (area 5). Which VOR indication is correct? A -l B -7 C -8",
+    "explanation": "GFDPPM 9-27, PHB A direct course from Majors Airport to Quitman VORTAC crosses the compass rose at 283°. The inbound course to be set in the OBS is the reciprocal of 283°, or 103°.",
     "id": "9-25"
   },
   {
@@ -7618,7 +7582,7 @@
       "C": "210°."
     },
     "correct": "C",
-    "explanation": "GFDPPM 9-42, PHB With a movable-card indicator, the magnetic heading of the aircraft is set under the top index. The bearing pointer indicates the magnetic bearing TO the station, and the tail of the needle indicates the magnetic bearing FROM the station. In this illustration, the needle is pointing to 210°, which is the magnetic bearing TO the station. 1 2 Figure 30. ADF (Movable Card). 9-16 Chapter 9 - Navigation 9-34 PLT014 (Refer to figure 30 on page 9-15.) (Illustration 2) What magnetic bearing should the pilot use to fly TO the station? A-010°. B-I45°. C-190°.",
+    "explanation": "GFDPPM 9-42, PHB With a movable-card indicator, the magnetic heading of the aircraft is set under the top index. The bearing pointer indicates the magnetic bearing TO the station, and the tail of the needle indicates the magnetic bearing FROM the station. In this illustration, the needle is pointing to 210°, which is the magnetic bearing TO the station. 1 2 Figure 30. ADF (Movable Card). 9-16.",
     "id": "9-33"
   },
   {
@@ -7631,7 +7595,7 @@
       "C": "190°."
     },
     "correct": "C",
-    "explanation": "GFDPPM 9-42, PHB With a movable-card indicator, the magnetic heading of the aircraft is set under the top index. The bearing pointer indicates the magnetic bearing TO the station, and the tail of the needle indicates the magnetic bearing FROM the station. The pointer is on the 190° magnetic bearing TO the station. 9-35 PLT014 (Refer to figure 30 on page 9-15.) (Illustration 2) Determine the approximate heading to intercept the 180° bearing TO the station. A -040°. B-16O 0. C-22O 0.",
+    "explanation": "GFDPPM 9-42, PHB With a movable-card indicator, the magnetic heading of the aircraft is set under the top index. The bearing pointer indicates the magnetic bearing TO the station, and the tail of the needle indicates the magnetic bearing FROM the station. The pointer is on the 190° magnetic bearing TO the station.",
     "id": "9-34"
   },
   {
@@ -7657,7 +7621,7 @@
       "C": "295°."
     },
     "correct": "B",
-    "explanation": "GFDPPM 9-42, PHB With a movable-card indicator, the magnetic heading of the aircraft is set under the top index. The bearing pointer indicates the magnetic bearing TO the station, and the tail of the needle indicates the magnetic bearing FROM the station. The tail of the pointer is on the 115° magnetic bearing FROM the station. 9-37 PLT014 (Refer to figure 30 on page 9-15.) Which ADF indication represents the aircraft tracking TO the station with a right crosswind? A -l. B -2. C -4. 9-38 PLT014 (Refer to figure 30 on page 9-15.) (Illustration I) What outbound bearing is the aircraft crossing?",
+    "explanation": "GFDPPM 9-42, PHB With a movable-card indicator, the magnetic heading of the aircraft is set under the top index. The bearing pointer indicates the magnetic bearing TO the station, and the tail of the needle indicates the magnetic bearing FROM the station. The tail of the pointer is on the 115° magnetic bearing FROM the station.",
     "id": "9-36"
   },
   {
@@ -7670,7 +7634,7 @@
       "C": "315°."
     },
     "correct": "C",
-    "explanation": "GFDPPM 9-37, PHB (Note: With a fixed-card indicator, the relative bearing is read directly from the bearing pointer.) In this example, the needle is pointing to 315°. Figure 31. ADF (Fixed Card). 9-40 PLT014 (Refer to figure 31 on page 9-17.) (Illustration 4) On a magnetic heading of 320°, the magnetic bearing TO the station is A-005°. B - 185°. C-225°.",
+    "explanation": "GFDPPM 9-37, PHB (Note: With a fixed-card indicator, the relative bearing is read directly from the bearing pointer.) In this example, the needle is pointing to 315°. Figure 31. ADF (Fixed Card).",
     "id": "9-39"
   },
   {
@@ -7683,7 +7647,7 @@
       "C": "225°."
     },
     "correct": "B",
-    "explanation": "GFDPPM 9-37, PHB (Note: The relative bearing is the number of degrees between the aircraft’s magnetic heading and the magnetic bearing to the station, measured clockwise from the aircraft’s heading. The ADF formula is magnetic heading (MH) plus relative bearing (RB) equals magnetic bearing (MB).) To solve for magnetic bearing use the formula MH i- RB = MB. (If the number is hiqher than 360° subtract 360°.) In this problem Ml I 320° and RB - 225° 320° 225° 545° 360° 185° 9-18 Chapter 9 - Navigation 9-41 PLT014 (Refer to figure 31 on page 9-17.) (Illustration 5) On a magnetic heading of 035°, the magnetic bearing TO the station is A-035°. B-180°. C-215°.",
+    "explanation": "GFDPPM 9-37, PHB (Note: The relative bearing is the number of degrees between the aircraft’s magnetic heading and the magnetic bearing to the station, measured clockwise from the aircraft’s heading. The ADF formula is magnetic heading (MH) plus relative bearing (RB) equals magnetic bearing (MB).) To solve for magnetic bearing use the formula MH i- RB = MB. (If the number is hiqher than 360° subtract 360°.) In this problem Ml I 320° and RB - 225° 320° 225° 545° 360° 185° 9-18.",
     "id": "9-40"
   },
   {
@@ -7696,7 +7660,7 @@
       "C": "215°."
     },
     "correct": "A",
-    "explanation": "GFDPPM 9-37, PHB To solve for magnetic bearing use the formula MH + RB = MB. (If the number is higher than 360° subtract 360°.) In this problem MH = 035° and RB = 000° 035° + 000° = 035°. 9-42 PLT014 (Refer to figure 31 on page 9-17.) (Illustration 6) On a magnetic heading of 120°, the magnetic bearing TO the station is A-045°. B - 1650. C-270°.",
+    "explanation": "GFDPPM 9-37, PHB To solve for magnetic bearing use the formula MH + RB = MB. (If the number is higher than 360° subtract 360°.) In this problem MH = 035° and RB = 000° 035° + 000° = 035°.",
     "id": "9-41"
   },
   {
@@ -7709,7 +7673,7 @@
       "C": "270°."
     },
     "correct": "B",
-    "explanation": "GFDPPM 9-37, PHB To solve for magnetic bearing use the formula MH + RB = MB. (If the number is higher than 360° subtract 360°.) In this problem MH = 120° and RB = 045° 120° + 045° = 165°. 9-43 PLT014 (Refer to figure 31 on page 9-17.) (Illustration 6) If the magnetic bearing TO the station is 240°, the magnetic heading is A-045°. B - 105°. C-195°.",
+    "explanation": "GFDPPM 9-37, PHB To solve for magnetic bearing use the formula MH + RB = MB. (If the number is higher than 360° subtract 360°.) In this problem MH = 120° and RB = 045° 120° + 045° = 165°.",
     "id": "9-42"
   },
   {
@@ -7722,7 +7686,7 @@
       "C": "195°."
     },
     "correct": "C",
-    "explanation": "GFDPPM 9-37, PHB The relative bearing is the number of degrees between the aircraft’s magnetic heading and the magnetic bearing to the station, measured clockwise from the aircraft’s heading. The ADF formula is magnetic heading (MH) plus relative bearing (RB) equals magnetic bearing (MB). To solve for magnetic heading use the formula MB - RB = MH. (If the number is negative, add 360°.) In this problem MB = 240° and RB = 045° 240°-045° - 195°. 9-44 PLT014 (Refer to figure 31 on page 9-17.) (Illustration 7) If the magnetic bearing TO the station is 030°, the magnetic heading is A-060°. B - 120°. 07-270°. A45 PLT014 (Refer to figure 31 on page 9 17.) (Illustration 8) If the magnetic bearing TO the station is 3j °, the magnetic heading is / I !5°. r 70°. ' ‘ 70°.",
+    "explanation": "GFDPPM 9-37, PHB The relative bearing is the number of degrees between the aircraft’s magnetic heading and the magnetic bearing to the station, measured clockwise from the aircraft’s heading. The ADF formula is magnetic heading (MH) plus relative bearing (RB) equals magnetic bearing (MB). To solve for magnetic heading use the formula MB - RB = MH. (If the number is negative, add 360°.) In this problem MB = 240° and RB = 045° 240°-045° - 195°.",
     "id": "9-43"
   },
   {
@@ -7731,10 +7695,11 @@
     "text": "(Refer to figure 31 on page 9-17.) (Illustration 7) If the magnetic bearing TO the station is 030°, the magnetic heading is",
     "options": {
       "A": "060°.",
-      "B": "120°. 07-270°. A45 PLT014 (Refer to figure 31 on page 9 17.) (Illustration 8) If the magnetic bearing TO the station is 3j °, the magnetic heading is / I !5°. r 70°. ' ‘ 70°."
+      "B": "120°.",
+      "C": "270°."
     },
     "correct": "B",
-    "explanation": "GFDPPM 9-37, PHB To solve for magnetic heading use the formula MB - RB = MH. (If the number is negative, add 360°.) In this problem MB = 030° and RB = 270° 030° - 270° - -240° + 360° - 120°. R45„ Answer C„ GFDPRVi 9-37, IPIHB To solve for magnetic heading use the formula MB ■ I IB MH. (If the number is negative, add 300°.) In this problem MR ;; 133° and I IB / l 35° 135° 135°:; 000° or 360°. Section D - Advanced Navigation 9-19 SECTION D - ADVANCED NAVIGATION The pace of technological advances has made it possible for astonishingly accurate and versatile navigation radios to be available at a relatively low cost. More and more aircraft are now equipped with global positioning system (GPS) receivers, long range navigation (LORAN), and area navigation (RNAV).You may also find advanced cockpit management systems, such as radio magnetic indicators (RMIs), horizontal situation indicators (HSIs) and heads-up displays (HUDs). At the present time, the FAA has no questions associated with this section. 9-46 PLT354 How many satellites make up the Global Positioning System (GPS)? A -25. B-24. C-22. 9-47 PLT354 How many Global Positioning System (GPS) satellites are required to yield a three dimensional position (latitude, longitude, and altitude) and time solution?",
+    "explanation": "GFDPPM 9-37, PHB To solve for magnetic heading use the formula MB - RB = MH. (If the number is negative, add 360°.) In this problem MB = 030° and RB = 270°: 030° - 270° = -240° + 360° = 120°.",
     "id": "9-44"
   },
   {
@@ -8176,7 +8141,7 @@
       "C": "Mechanic."
     },
     "correct": "B",
-    "explanation": "GFDPPM 11-11, PHB The owner or operator is generally responsible to make sure that the required maintenance and inspections are performed. These tasks may be assigned to a certificated maintenance technician, but the responsibility for compliance remains with the owner or operator. Preflight inspection is the responsibility of the pilot in command (PIC). Prior to every flight, the PIC is required to accomplish a thorough and systematic preflight to ensure that the aircraft is safe for flight. The preflight inspection should be completed according to procedures recommended by the manufacturer. Normally, this means the PIC .should use a checklist for the preflight inspection. Section B - The Flight 11-3 SECTION B - THE FLIGHT Not every flight follows the carefully laid plans you’ve set during the flight planning process. However, this preparation allows you to better deal with any contingency that might arise. Although no FAA test questions specifically relate to this section, Chapter 11 of the Private Pilot Manual contains a valuable, detailed model of a typical crosscountry flight. 11-4 Chapter 11 - Flying Cross-Country CHAPTER FEDERAL AVIATION REGULATIONS SECTION A -14 CFR PART 1—DEFINITIONS AND ABBREVIATIONS As a private or recreational pilot, you should have a working understanding of Parts 1, 61, 91, and NTSB 830 of the Federal Aviation Regulations (FARs). Although some information regarding FARs is included in the Private Pilot Manual, you should include a current publication of the FARs in your test preparation, to ensure that you learn all appropriate flight regulations. A FAR/AIM book and CD-ROM, published by Jeppesen Sanderson, are available along with other private pilot training materials. These books include a recommended study list, along with exercises to assist you in preparing for the computer test. This section covers pertinent definitions and abbreviations from Part 1. NIGHT The definition of nighttime is the time between the end of evening civil twilight and the beginning of morning civil twilight. V-SPEEDS • VFErepresents the maximum flap operating speed. • VLErepresents the maximum landing gear extended speed. • VNOis defined as the maximum structural cruising speed. • Vs o is defined as the stalling speed or minimum steady flight speed in the landing configuration. PREVENTIVE MAINTENANCE Preventive maintenance includes such items as servicing landing gear wheel bearings and replenishing hydraulic fluid. 12-1 PLT383 The definition of nighttime is A-sunset to sunrise. B- 1 hour after sunset to 1 hour before sunrise. C - the time between the end of evening civil twilight and the beginning of morning civil twilight.",
+    "explanation": "GFDPPM 11-11, PHB The owner or operator is generally responsible to make sure that the required maintenance and inspections are performed. These tasks may be assigned to a certificated maintenance technician, but the responsibility for compliance remains with the owner or operator. Preflight inspection is the responsibility of the pilot in command (PIC). Prior to every flight, the PIC is required to accomplish a thorough and systematic preflight to ensure that the aircraft is safe for flight. The preflight inspection should be completed according to procedures recommended by the manufacturer. Normally, this means the PIC .should use a checklist for the preflight inspection.",
     "id": "11-4"
   },
   {
@@ -8254,7 +8219,7 @@
       "C": "Repair of portions of skin sheets by making additional seams."
     },
     "correct": "B",
-    "explanation": "FAR 1.1, FAR 43 App A Preventive maintenance involves simple or minor preservation operations. Servicing landing gear is an example of preventive maintenance listed in FAR Pari 43, Appendix A. Section A - 14 CFR Part 1—Definitions and Abbreviations 12-3 12-7 PLT446 Which operation would be described as preventive maintenance?",
+    "explanation": "FAR 1.1, FAR 43 App A Preventive maintenance involves simple or minor preservation operations. Servicing landing gear is an example of preventive maintenance listed in FAR Pari 43, Appendix A.",
     "id": "12-6"
   },
   {
@@ -8269,19 +8234,6 @@
     "correct": "C",
     "explanation": "FAR 61.3. Both an appropriate pilot certificate and an appropriate medical certificate if required, must be in your personal possession or readily accessible in the aircraft in order to act as pilot in command of an aircraft.",
     "id": "12-7"
-  },
-  {
-    "plt": "PLT399",
-    "category": "Regulations & Airspace",
-    "text": "What document(s) must be in your personal possession or readily accessible in the aircraft while operating as pilot in command of an aircraft?",
-    "options": {
-      "A": "A pilot certificate with an endorsement showing accomplishment of an annual flight review and a pilot logbook showing recency of experience.",
-      "B": "Certificates showing accomplishment of a checkout in the aircraft and a current biennial flight review.",
-      "C": "An appropriate pilot certificate and an appropriate current medical certificate if required."
-    },
-    "correct": "C",
-    "explanation": "FAR 61.3 Both an appropriate pilot certificate and an appropriate medical certificate if required, must be in your personal possession or readily accessible in the aircraft in order to act as pilot in command of an aircraft.",
-    "id": "12-8"
   },
   {
     "plt": "PLT399",
@@ -8371,7 +8323,7 @@
       "C": "October 31,5 years later."
     },
     "correct": "C",
-    "explanation": "FAR 61.23 For pilots under 40 years of age, to exercise the privileges of an ATP, a first-class medical is good until the end of the 12th calendar month after the date of examination. From the beginning of the 13th month to the end of the 60th calendar month, a first-class medical is good only for operations requiring a third-class medical. 12-8 Chapter 12 - Federal Aviation Regulations 12-16 PLT399 The pilot in command is required to hold a type rating in which aircraft? A-Aircraft involved in ferry flights, training flights, or test flights. B-Aircraft having a gross weight of more than 12,500 pounds. C - Aircraft operated under an authorization issued by the Administrator. 12-17 PLT399 What is the definition of a high-performance airplane? A -A n airplane with 180 horsepower, or retractable landing gear, flaps, and a fixed-pitch propeller. B - An airplane with a normal cruise speed in excess of 200 knots. C - An airplane with an engine of more than 200 horsepower. 12-18 PLT399 Before a person holding a private pilot certificate may act as pilot in command of a high-performance airplane, that person must have A-passed a flight test in that airplane from an FA A inspector. B - an endorsement in that person's logbook that he or she is competent to act as pilot in command. C - received ground and flight instruction from an authorized flight instructor who then endorses that person's logbook. 12-19 PLT448 In order to act as pilot in command of a high-performance airplane, a pilot must have A-received and logged ground and flight instruction in an airplane that has more than 200 horsepower. B-rnade and logged three solo takeoffs and landings in a high-performance airplane. C-passed a flight test in a high-performance airplane.",
+    "explanation": "FAR 61.23 For pilots under 40 years of age, to exercise the privileges of an ATP, a first-class medical is good until the end of the 12th calendar month after the date of examination. From the beginning of the 13th month to the end of the 60th calendar month, a first-class medical is good only for operations requiring a third-class medical. 12-8.",
     "id": "12-15"
   },
   {
@@ -8601,10 +8553,11 @@
     "text": "According to regulations pertaining to privileges and limitations, a recreational pilot may",
     "options": {
       "A": "not be paid in any manner for the operating expenses of a flight.",
-      "B": "be paid for the operating expenses of a flight. C not pay less than the pro rata share of the operating expenses of a flight with a passenger."
+      "B": "be paid for the operating expenses of a flight.",
+      "C": "not pay less than the pro rata share of the operating expenses of a flight with a passenger."
     },
     "correct": "C",
-    "explanation": "FAR 61.101 A person who holds a recreational pilot certificate may not pay less than the pro rata share of the operating expenses of a flight with a passenger, provided the expenses involve only fuel, oil, airport expenses, or aircraft rental fees. Section B - 14 CFR Part 61—Certification: Pilots, Flight Instructors, and Ground Instructors 12-13 12-37 PLT448 In regard to privileges and limitations, a recreational pilot may A -not pay less than the pro rata share of the operating expenses of a flight with a passenger. B - fly for compensation or hire within 50 nautical miles from the departure airport with a logbook endorsement. C - not be paid in any manner for the operating expenses of a flight from a passenger. 12-38 PLT448 When may a recreational pilot act as pilot in command on a cross-country flight that exceeds 50 nautical miles from the departure airport? A -After receiving ground and flight instructions on cross-country training and a logbook endorsement. B -After attaining 100 hours of pilot-in-command time and a logbook endorsement. C - 12 calendar months after receiving his or her recreational pilot certificate and a logbook endorsement. 12-39 PLT448 A recreational pilot may act as pilot in command of an aircraft that is certificated for a maximum of how many occupants? A-Two. B - Three. C - Four. 12-40 PLT448 A recreational pilot may act as pilot in command of an aircraft with a maximum engine horsepower of",
+    "explanation": "FAR 61.101 A person who holds a recreational pilot certificate may not pay less than the pro rata share of the operating expenses of a flight with a passenger, provided the expenses involve only fuel, oil, airport expenses, or aircraft rental fees.",
     "id": "12-36"
   },
   {
@@ -8747,7 +8700,7 @@
       "C": "When outside of controlled airspace."
     },
     "correct": "A",
-    "explanation": "FAR 61.101 A recreational pilot cannot fly above an altitude of 10,000 feet MSL, unless the aircraft is within 2,000 feet of the ground. 12-48 PLT448 During daytime, what is the minimum flight or surface visibility required for recreational pilots in Class G airspace below 10,000 feet MSL? A - 1 mile. B -3 miles. C -5 miles. 12-49 PLT448 During daytime, what is the minimum flight visibility required for recreational pilots in controlled airspace below 10,000 feet MSL? A - 1 mile. B - 3 miles. C -5 miles. 12-50 PLT448 Under what conditions, if any, may a recreational pilot demonstrate an aircraft in flight to a prospective buyer? A -The buyer pays all the operating expenses. A - The flight is not outside the United States. 22-- None.",
+    "explanation": "FAR 61.101 A recreational pilot cannot fly above an altitude of 10,000 feet MSL, unless the aircraft is within 2,000 feet of the ground.",
     "id": "12-47"
   },
   {
@@ -8773,7 +8726,7 @@
       "C": "5 miles."
     },
     "correct": "B",
-    "explanation": "FAR 61.101 This question and the answer choices are almost identical to the previous question (12-48). A recreational pilot may not act as pilot in command of an aircraft when the flight or surface visibility is less than three statute miles. ‘12-50. Answer (A FAR 6T101 FAR 61.101 (b)(12) specifically prohibits iocroaiionaJ pilots from demonstrating an aircraft in flight to prospective buyers. 12-16 Chapter 12 - Federal Aviation Regulations 12-51 PLT448 When, if ever, may a recreational pilot act as pilot in command in an aircraft towing a banner? A -If the pilot has logged 100 hours of flight time in powered aircraft. B - If the pilot has an endorsement in his/her pilot logbook from an authorized flight instructor. C - It is not allowed. 12-52 PLT448 When must a recreational pilot have a pilot-in-command flight check? A-Every 400 hours. B-Every 180 days. C - If the pilot has less than 400 total flight hours and has not flown as pilot in command in an aircraft within the preceding 180 days. 12-53 PLT448 When may a recreational pilot act as pilot in command of an aircraft at night? A-W hen obtaining an additional certificate or rating under the supervision of an authorized instructor, provided the surface or flight visibility is at least 1 statute mile. B - When obtaining an additional certificate or rating under the supervision of an authorized instructor, provided the surface or flight visibility is at least 3 statute miles. C - When obtaining an additional certificate or rating under the supervision of an authorized instructor, provided the surface or flight visibility is at least 5 statute miles.",
+    "explanation": "FAR 61.101 This question and the answer choices are almost identical to the previous question (12-48). A recreational pilot may not act as pilot in command of an aircraft when the flight or surface visibility is less than three statute miles. ‘12-50. Answer (A FAR 6T101 FAR 61.101 (b)(12) specifically prohibits iocroaiionaJ pilots from demonstrating an aircraft in flight to prospective buyers. 12-16.",
     "id": "12-49"
   },
   {
@@ -8877,7 +8830,7 @@
       "C": "They are voluntary."
     },
     "correct": "B",
-    "explanation": "FAR 39 ADs are published as part of the FARs. You may not operate an aircraft to which an airworthiness directive applies, except in accordance with that airworthiness directive. 12-58 PLT377 May a pilot operate an aircraft that is not in compliance with an Airworthiness Directive (AD)? A- Yes, under VFR conditions only. B~ Yes, ADs are only voluntary. C - Yes, if allowed by the AD.",
+    "explanation": "FAR 39 ADs are published as part of the FARs. You may not operate an aircraft to which an airworthiness directive applies, except in accordance with that airworthiness directive.",
     "id": "12-57"
   },
   {
@@ -9072,7 +9025,7 @@
       "C": "an alternate course of action if the flight cannot be completed as planned."
     },
     "correct": "C",
-    "explanation": "FAR 91.103 The preflight action for flights away from the vicinity of an airport include checking weather reports and forecasts, fuel requirements, alternatives available if the flight cannot be completed as planned, and any known traffic delays. 12-24 Chapter 12 - Federal Aviation Regulations 12-73 PLT440 In addition to other preflight actions for a VFR flight away from the vicinity of the departure airport, regulations specifically require the pilot in command to A-review traffic control light signal procedures. B - check the accuracy of the navigation equipment and the emergency locator transmitter (ELT). C - determine runway lengths at airports of intended use and the aircraft's takeoff and landing distance data. 12-74 PLT465 Flight crewmembers are required to keep their safety belts and shoulder harnesses fastened during A-takeoffs and landings. B -all flight conditions. C - flight in turbulent air.",
+    "explanation": "FAR 91.103 The preflight action for flights away from the vicinity of an airport include checking weather reports and forecasts, fuel requirements, alternatives available if the flight cannot be completed as planned, and any known traffic delays. 12-24.",
     "id": "12-72"
   },
   {
@@ -9111,7 +9064,7 @@
       "C": "Safety belts during takeoff and landing and while en route; shoulder harnesses during takeoff and landing."
     },
     "correct": "C",
-    "explanation": "FAR 91.105 During takeoff and landing, and while enroute, each required flight crewmember shall keep the safety belt fastened while at the crewmember station. In addition, each required flight crewmember shall, during takeoff and landing, keep the shoulder harness fastened while at the crewmember station. 12=76 PLT465 With respect to passengers, what obligation, if any, does a pilot in command have concerning the use of safety belts? A -The pilot in command must instruct the passengers to keep safety belts fastened for the entire flight. B - The pilot in command must brief the passengers on the use of safety belts and notify them to fasten their safety belts during taxi, takeoff, and landing. C- The pilot in command has no obligation in regard to passengers' use of safety belts.",
+    "explanation": "FAR 91.105 During takeoff and landing, and while enroute, each required flight crewmember shall keep the safety belt fastened while at the crewmember station. In addition, each required flight crewmember shall, during takeoff and landing, keep the shoulder harness fastened while at the crewmember station.",
     "id": "12-75"
   },
   {
@@ -9126,19 +9079,6 @@
     "correct": "B",
     "explanation": "FAR 91.303 No person may operate an aircraft in aerobatic flight over any congested area of a city, town, or settlement.,.",
     "id": "12-76"
-  },
-  {
-    "plt": "PLT465",
-    "category": "Regulations & Airspace",
-    "text": "With certain exceptions, safety belts are required to be secured about passengers during",
-    "options": {
-      "A": "taxi, takeoffs, and landings.",
-      "B": "all flight conditions.",
-      "C": "flight in turbulent air."
-    },
-    "correct": "A",
-    "explanation": "FAR 91.107 Passengers are only required to have safety belts (and shoulder harnesses, if installed) fastened during taxi, takeoff, and landing.",
-    "id": "12-77"
   },
   {
     "plt": "PLT369",
@@ -9219,19 +9159,6 @@
     "id": "12-83"
   },
   {
-    "plt": "PLT161",
-    "category": "Regulations & Airspace",
-    "text": "When flying in a VFR corridor designated through Class B airspace the maximum speed authorized is",
-    "options": {
-      "A": "180 knots.",
-      "B": "200 knots.",
-      "C": "250 knots."
-    },
-    "correct": "B",
-    "explanation": "FAR 91.117 No person may operate an aircraft in a VFR corridor designated through a Class B airspace area, or in the airspace underlying a Class B airspace area, at an indicated airspeed of more than 200 knots.",
-    "id": "12-84"
-  },
-  {
     "plt": "PLT370",
     "category": "Regulations & Airspace",
     "text": "When an ATC clearance has been obtained, no pilot in command may deviate from that clearance, unless that pilot obtains an amended clearance. The one exception to this regulation is",
@@ -9241,7 +9168,7 @@
       "C": "if the clearance contains a restriction."
     },
     "correct": "B",
-    "explanation": "FAR 91.123 According the FAR 91.23(a), when an ATC clearance has been obtained, no pilot in command may deviate from that clearance, except in an emergency, unless an amended clearance is obtained. 12=86. Answer A. FAR 91.3, FAR 91.123 According to FAR 91.123(d), a pilot in command who deviates from a clearance and then is given priority by ATC because of that emergency, shall submit a detailed report of that emergency within 48 hours to the manager of that ATC facility, if requested by ATC. Section C - 14 CFR Part 91—General Operating and Flight Rules 12-27 12-87 PLT403 What action, if any, is appropriate if the pilot deviates from an ATC instruction during an emergency and is given priority? A-Take no special action since you are pilot in command. B - File a detailed report within 48 hours to the chief of the appropriate ATC facility, if requested. C - File a report to the FAA Administrator, as soon as possible. 12-88 PLT435 Which is the correct traffic pattern departure procedure to use at a noncontrolled airport? A-Depart in any direction consistent with safety, after crossing the airport boundary. B - Make all turns to the left. C - Comply with any FAA traffic pattern established for the airport. 12-89 PLT413 What is the specific fuel requirement for flight under VFR during daylight hours in an airplane? A -Enough to complete the flight at normal cruising speed with adverse wind conditions. B - Enough to fly to the first point of intended landing and to fly after that for 30 minutes at normal cruising speed. C - Enough to fly to the first point of intended landing and to fly after that for 45 minutes at normal cruising speed. 12-90 PLT413 What is the specific fuel requirement for flight under VFR at night in an airplane? A-Enough to complete the flight at normal cruising speed with adverse wind conditions. B - Enough to fly to the first point of intended landing and to fly after that for 30 minutes at normal cruising speed. C - Enough to fly to the first point of intended landing and to fly after that for 45 minutes at normal cruising speed.",
+    "explanation": "FAR 91.123 According the FAR 91.23(a), when an ATC clearance has been obtained, no pilot in command may deviate from that clearance, except in an emergency, unless an amended clearance is obtained. 12=86. Answer A. FAR 91.3, FAR 91.123 According to FAR 91.123(d), a pilot in command who deviates from a clearance and then is given priority by ATC because of that emergency, shall submit a detailed report of that emergency within 48 hours to the manager of that ATC facility, if requested by ATC.",
     "id": "12-85"
   },
   {
@@ -9269,19 +9196,6 @@
     "correct": "C",
     "explanation": "FAR 91.405 Each owner or operator of an aircraft shall ensure that maintenance personnel make appropriate entries in the aircraft maintenance records indicating the aircraft has been approved for return to service. The owner or operator of an aircraft is primarily responsible for maintaining that aircraft in an airworthy condition, including compliance with 14 CFR Part 39 (ADs). Federal Aviation Regulations",
     "id": "12-88"
-  },
-  {
-    "plt": "PLT413",
-    "category": "Regulations & Airspace",
-    "text": "What is the specific fuel requirement for flight under VFR during daylight hours in an airplane?",
-    "options": {
-      "A": "Enough to complete the flight at normal cruising speed with adverse wind conditions.",
-      "B": "Enough to fly to the first point of intended landing and to fly after that for 30 minutes at normal cruising speed.",
-      "C": "Enough to fly to the first point of intended landing and to fly after that for 45 minutes at normal cruising speed."
-    },
-    "correct": "B",
-    "explanation": "FAR 91.151 For day VFR flight in an airplane, there must be enough fuel (considering wind and forecast weather conditions) to fly to the first point of intended landing, and, assuming normal cruising speed, 30 minutes thereafter.",
-    "id": "12-89"
   },
   {
     "plt": "PLT375",
@@ -9349,19 +9263,6 @@
     "id": "12-94"
   },
   {
-    "plt": "PLT461",
-    "category": "Regulations & Airspace",
-    "text": "Except in Alaska, during what time period should lighted position lights be displayed on an aircraft?",
-    "options": {
-      "A": "End of evening civil twilight to the beginning of morning civil twilight.",
-      "B": "1 hour after sunset to 1 hour before sunrise.",
-      "C": "Sunset to sunrise."
-    },
-    "correct": "C",
-    "explanation": "FAR 91.209 No person may, during the period from sunset to sunrise, operate an aircraft unless it has lighted position lights.",
-    "id": "12-96"
-  },
-  {
     "plt": "PLT438",
     "category": "Regulations & Airspace",
     "text": "When operating an aircraft at cabin pressure altitudes above 12,500 feet MSL up to and including 14,000 feet MSL, supplemental oxygen shall be used during",
@@ -9371,7 +9272,7 @@
       "C": "that flight time in excess of 30 minutes at those altitudes."
     },
     "correct": "C",
-    "explanation": "FAR 91.211 Between cabin pressure altitudes of 12,500 feet MSL and 14,000 feet MSL, the required minimum flight crew is required to use supplemental oxygen for any duration of the flight past 30 minutes. 12-98 PLT438 Unless each occupant is provided with supplemental oxygen, no person may operate a civil aircraft of U.S. registry above a maximum cabin pressure altitude of A - 12,500 feet MSL. B - 14,000 feet MSL. C - 15,000 feet MSL. 12-99 PLT369 No person may operate an aircraft in acrobatic flight when A-flight visibility is less than 5 miles. B - over any congested area of a city, town, or settlement. C - less than 2,500 feet AGL.",
+    "explanation": "FAR 91.211 Between cabin pressure altitudes of 12,500 feet MSL and 14,000 feet MSL, the required minimum flight crew is required to use supplemental oxygen for any duration of the flight past 30 minutes.",
     "id": "12-97"
   },
   {
@@ -9531,32 +9432,6 @@
     "id": "12-109"
   },
   {
-    "plt": "PLT426",
-    "category": "Regulations & Airspace",
-    "text": "The responsibility for ensuring that maintenance personnel make the appropriate entries in the aircraft maintenance records indicating the aircraft has been approved for return to service lies with the",
-    "options": {
-      "A": "owner or operator.",
-      "B": "pilot in command.",
-      "C": "mechanic who performed the work."
-    },
-    "correct": "A",
-    "explanation": "FAR 91.405 Each owner or operator of an aircraft shall ensure that maintenance personnel make appropriate entries in the aircraft maintenance record. 12-32 Chapter 12 - Federal Aviation Regulations 12-111 PLT374 Who is responsible for ensuring appropriate entries are made in maintenance records indicating the aircraft has been approved for return to service? A-Repair station. B - Certified mechanic. C - Owner or operator. 12-112 PLT374 Who is responsible for ensuring Airworthiness Directives (ADs) are complied with? A-Mechanic with inspection authorization (IA). B - Owner or operator. C-Repair station. 12-113 PLT375 Completion of an annual inspection and the return of the aircraft to service should always be indicated by A -the relicensing date on the Registration Certificate. B - an appropriate notation in the aircraft maintenance records. C - an inspection sticker placed on the instrument panel that lists the annual inspection completion date. 12-114 PLT375 If an alteration or repair substantially affects an aircraft's operation in flight, that aircraft must be test flown by an appropriately-rated pilot and approved for return to service prior to being operated A -by any private pilot. B - with passengers aboard. C -for compensation or hire.",
-    "id": "12-110"
-  },
-  {
-    "plt": "PLT374",
-    "category": "Regulations & Airspace",
-    "text": "Who is responsible for ensuring appropriate entries are made in maintenance records indicating the aircraft has been approved for return to service?",
-    "options": {
-      "A": "Repair station.",
-      "B": "Certified mechanic.",
-      "C": "Owner or operator."
-    },
-    "correct": "C",
-    "explanation": "FAR 91.405 Each owner or operator of an aircraft shall ensure that maintenance personnel make appropriate entries in the aircraft maintenance records indicating the aircraft has been approved for return to service.",
-    "id": "12-111"
-  },
-  {
     "plt": "PLT374",
     "category": "Regulations & Airspace",
     "text": "Who is responsible for ensuring Airworthiness Directives (ADs) are complied with?",
@@ -9572,32 +9447,6 @@
   {
     "plt": "PLT375",
     "category": "Regulations & Airspace",
-    "text": "Completion of an annual inspection and the return of the aircraft to service should always be indicated by",
-    "options": {
-      "A": "the relicensing date on the Registration Certificate.",
-      "B": "an appropriate notation in the aircraft maintenance records.",
-      "C": "an inspection sticker placed on the instrument panel that lists the annual inspection completion date."
-    },
-    "correct": "B",
-    "explanation": "FAR 91.409 No person may operate an aircraft unless, within the preceding 12 calendar months it has had an annual inspection by a person authorized to do that type of inspection and is entered as an annual inspection in the required maintenance records.",
-    "id": "12-113"
-  },
-  {
-    "plt": "PLT375",
-    "category": "Regulations & Airspace",
-    "text": "If an alteration or repair substantially affects an aircraft's operation in flight, that aircraft must be test flown by an appropriately-rated pilot and approved for return to service prior to being operated",
-    "options": {
-      "A": "by any private pilot.",
-      "B": "with passengers aboard.",
-      "C": "for compensation or hire."
-    },
-    "correct": "B",
-    "explanation": "FAR 91.407 Before any person (other than a crewmember) can fly in an aircraft that has been maintained, rebuilt, or altered in a manner that may have appreciably changed its flight characteristics or substantially affected the operation in flight, an appropriately rated pilot with at least a private pilot certificate must first conduct a test flight and log the flight in aircraft records. Section C - 14 CFR Part 91—General Operating and Flight Rules 12-33 12-115 PLT375 Before passengers can be carried in an aircraft that has been altered in a manner that may have appreciably changed its flight characteristics, it must be flight tested by an appropriately rated pilot who holds at least a A-Commercial Pilot Certificate with an instrument rating. B - Private Pilot Certificate. C - Commercial Pilot Certificate and a mechanic's certificate.",
-    "id": "12-114"
-  },
-  {
-    "plt": "PLT375",
-    "category": "Regulations & Airspace",
     "text": "Before passengers can be carried in an aircraft that has been altered in a manner that may have appreciably changed its flight characteristics, it must be flight tested by an appropriately rated pilot who holds at least a",
     "options": {
       "A": "Commercial Pilot Certificate with an instrument rating.",
@@ -9605,7 +9454,7 @@
       "C": "Commercial Pilot Certificate and a mechanic's certificate."
     },
     "correct": "B",
-    "explanation": "FAR 91.407 An appropriately rated pilot with at least a private pilot certificate is authorized to flight test the aircraft. 12-116 PLT372 An aircraft's annual inspection was performed on July 12, this year. The next annual inspection will be due no later than A-July 1, next year. B-July 13, next year. C-July 31, next year. 12-117 PLT372 To determine the expiration date of the last annual aircraft inspection, a person should refer to the A-Airworthiness Certificate. B - Registration Certificate. C - aircraft maintenance records.",
+    "explanation": "FAR 91.407 An appropriately rated pilot with at least a private pilot certificate is authorized to flight test the aircraft.",
     "id": "12-115"
   },
   {
@@ -9631,7 +9480,7 @@
       "C": "aircraft maintenance records."
     },
     "correct": "C",
-    "explanation": "FAR 91.417 The registered owner or operator shall keep records of the maintenance, preventive maintenance, alterations, records of the 100-hour, annual, progressive, and other required or approved inspections, as appropriate, for each aircraft. This information is found in the aircraft’s maintenance records. 12-118 PLT372 What aircraft inspections are required for rental aircraft that are also used for flight instruction? A-Annual and 100-hour inspections. B-Biannual and 100-hour inspections. C - Annual and 50-hour inspections.",
+    "explanation": "FAR 91.417 The registered owner or operator shall keep records of the maintenance, preventive maintenance, alterations, records of the 100-hour, annual, progressive, and other required or approved inspections, as appropriate, for each aircraft. This information is found in the aircraft’s maintenance records.",
     "id": "12-117"
   },
   {
@@ -9644,7 +9493,7 @@
       "C": "Annual and 50-hour inspections."
     },
     "correct": "A",
-    "explanation": "FAR 91.409 No person may operate an aircraft carrying any person (other than a crewmember) for hire, or give flight instruction for hire in an aircraft, which that person provides, unless within the preceding 100-hours of time in service, the aircraft has received an annual or 100-hour inspection. 12419 PLT372 An aircraft had a 100-hour inspection when the iachometer read 1259.6. When is the next 100-hour inspection clue? A 1349.6 hours. B- 1359.6 hours. A- ■ 1369.6 hours. 12419. Answer B. FAR 91.409 No person may operate an aircraft carrying any person (other than a crewmember) for hire, or give flight instruction for hire in an aircraft, which that person provides, unless within the preceding iOO-hours of time in service, the aircraft has received an annual or 100-hour inspection. 12-34 Chapter 12 - Federal Aviation Regulations 12-120 PLT372 A 100-hour inspection was due at 3302.5 hours on the tachometer. The 100-hour inspection was actually done at 3309.5 hours. When is the next 100-hour inspection due? A-3312.5 hours. B - 3402.5 hours. C - 3409.5 hours. 12-121 PLT372 Maintenance records show the last transponder inspection was performed on September 1, 2006. The next inspection will be due no later than A-September 1, 2008. B-September 30, 2007. C-September 30, 2008. 12-122 PLT374 Which records or documents shall the owner or operator of an aircraft keep to show compliance with an applicable Airworthiness Directive? A-Aircraft maintenance records. B - Airworthiness Certificate and Pilot's Operating Handbook. C-Airworthiness and Registration Certificates.",
+    "explanation": "FAR 91.409 No person may operate an aircraft carrying any person (other than a crewmember) for hire, or give flight instruction for hire in an aircraft, which that person provides, unless within the preceding 100-hours of time in service, the aircraft has received an annual or 100-hour inspection.",
     "id": "12-118"
   },
   {
@@ -9674,19 +9523,6 @@
     "id": "12-121"
   },
   {
-    "plt": "PLT374",
-    "category": "Regulations & Airspace",
-    "text": "Which records or documents shall the owner or operator of an aircraft keep to show compliance with an applicable Airworthiness Directive?",
-    "options": {
-      "A": "Aircraft maintenance records.",
-      "B": "Airworthiness Certificate and Pilot's Operating Handbook.",
-      "C": "Airworthiness and Registration Certificates."
-    },
-    "correct": "A",
-    "explanation": "FAR 91.417 The owner or operator of an aircraft shall keep a record of current status of applicable airworthiness directives (ADs) in the appropriate aircraft maintenance records. 12-123 PLT161 All operations within Class C airspace must be in A-accordance with instrument flight rules. B - compliance with ATC clearances and instructions. C— an aircraft equipped with a 4096-code transponder with Mode C encoding capability.",
-    "id": "12-122"
-  },
-  {
     "plt": "PLT161",
     "category": "Regulations & Airspace",
     "text": "All operations within Class C airspace must be in",
@@ -9696,7 +9532,7 @@
       "C": "an aircraft equipped with a 4096-code transponder with Mode C encoding capability."
     },
     "correct": "C",
-    "explanation": "FAR 91.215, FAR 91.130 All aircraft must have an altitude encoding transponder in order to operate within Class C airspace. Section D - NTSB 830—Aircraft Accident and Incident Reporting 12-35 SECTION D - NTSB 830—AIRCRAFT ACCIDENT AND INCIDENT REPORTING Pilots need to be familiar with the procedures and requirements for reporting aircraft accidents, incidents and overdue aircraft to the National Transportation Safety Board (NTSB). ACCIDENTS • If an aircraft is involved in an accident which results in substantial damage to the aircraft, the nearest NTSB field office should be notified immediately. • Aircraft wreckage may be moved prior to the time the NTSB takes custody, but only to protect the wreckage from further damage. • The owner of an aircraft that has been involved in an accident is required to file an accident report within 10 days. INCIDENTS • A flight control system malfunction or failure, and an in flight fire are two incidents that require immediate notification to the nearest NTSB field office. • An overdue aircraft that is believed to be involved in an accident must be immediately reported to the nearest NTSB field office. • The operator of an aircraft that has been involved in an incident is required to submit a report to the nearest NTSB field office when requested. 12-124 PLT366 If an aircraft is involved in an accident which results in substantial damage to the aircraft, the nearest NTSB field office should be notified A -immediately. B - within 48 hours. C - within 7 days. 12-125 PLT366 Which incident requires an immediate notification to the nearest NTSB field office? A -A forced landing due to engine failure. B-Landing gear damage, due to a hard landing. C - Flight control system malfunction or failure. 12-126 PLT366 Which incident would necessitate an immediate notification to the nearest NTSB field office? A -An in-flight generator/alternator failure. B -A n in-flight fire. C— An in-flight loss of VOR receiver capability.",
+    "explanation": "FAR 91.215, FAR 91.130 All aircraft must have an altitude encoding transponder in order to operate within Class C airspace.",
     "id": "12-123"
   },
   {
@@ -9735,7 +9571,7 @@
       "C": "An in-flight loss of VOR receiver capability."
     },
     "correct": "B",
-    "explanation": "NTSB 830.5 The operator of an aircraft shall immediately, and by the most expeditious means available, notify the nearest National Transportation Safety Board field office when a fire in flight occurs. 12-36 Chapter 12 - Federal Aviation Regulations 12-127 PLT366 Which incident requires an immediate notification be made to the nearest NTSB field office? A -A n overdue aircraft that is believed to be involved in an accident. B - An in-flight radio communications failure. C - An in-flight generator or alternator failure.",
+    "explanation": "NTSB 830.5 The operator of an aircraft shall immediately, and by the most expeditious means available, notify the nearest National Transportation Safety Board field office when a fire in flight occurs. 12-36.",
     "id": "12-126"
   },
   {
@@ -9748,7 +9584,7 @@
       "C": "An in-flight generator or alternator failure."
     },
     "correct": "A",
-    "explanation": "NTSB 830.5 The operator of an aircraft shall immediately, and by the most expeditious means available, notify the nearest National Transportation Safety Board field office when an overdue aircraft is believed to be involved in an accident. 12-128 PLT366 May aircraft wreckage be moved prior to the time the NTSB takes custody? A-Yes, but only if moved by a federal, state, or local law enforcement officer. B - Yes, but only to protect the wreckage from further damage. C -N o, it may not be moved under any circumstances.",
+    "explanation": "NTSB 830.5 The operator of an aircraft shall immediately, and by the most expeditious means available, notify the nearest National Transportation Safety Board field office when an overdue aircraft is believed to be involved in an accident.",
     "id": "12-127"
   },
   {
@@ -9761,7 +9597,7 @@
       "C": "N o, it may not be moved under any circumstances."
     },
     "correct": "B",
-    "explanation": "NTSB 830.10 Prior to the time the Board or its authorized representative takes custody of aircraft wreckage, mail, or cargo, such wreckage may not be disturbed or moved except to the extent necessary to protect the wreckage from further damage. 12-129 PLT366 The operator of an aircraft that has been involved in an accident is required to file an accident report within how many days? A -5. B -7. C -10. 12-130 PLT366 The operator of an aircraft that has been involved in an incident is required to submit a report to the nearest field office of the NTSB",
+    "explanation": "NTSB 830.10 Prior to the time the Board or its authorized representative takes custody of aircraft wreckage, mail, or cargo, such wreckage may not be disturbed or moved except to the extent necessary to protect the wreckage from further damage.",
     "id": "12-128"
   }
 ]

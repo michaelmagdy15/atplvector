@@ -3,7 +3,8 @@ import { LandingView } from './LandingView';
 import { KeyboardHelp } from './KeyboardHelp';
 import { useFAAProgress } from '../../hooks/useFAAProgress';
 import { setProgressUserId } from '../../lib/faaProgressTracker';
-import { FAAQuestion as Question, FAATestMode as TestMode, View } from '../../types';
+import { FAAQuestion as Question, FAATestMode as TestMode, User, View } from '../../types';
+import { clearQuizSession, getQuizSession, FAAQuizSession } from '../../lib/faaQuizSession';
 import { getFAAQuestions } from '../../lib/faaQuestionsData';
 import { ArrowLeft, Sparkles, Plane, Loader2 } from 'lucide-react';
 import { sfx } from '../../utils/sfx';
@@ -17,10 +18,10 @@ const DrillMode = lazy(() => import('./DrillMode').then(m => ({ default: m.Drill
 const PPLStudyGuide = lazy(() => import('../ppl-guide/PPLStudyGuide').then(m => ({ default: m.PPLStudyGuide })));
 
 const pplChapterTitles: Record<string, string> = {
-  "1": "Discovering Aviation", "2": "Airplane Systems", "3": "Aerodynamic Principles",
-  "4": "The Flight Environment", "5": "Communication and Flight Information",
-  "6": "Meteorology for Pilots", "7": "Interpreting Weather Data", "8": "Airplane Performance",
-  "9": "Navigation", "10": "Human Factors", "11": "Flying Cross-Country", "12": "Regulations & Airspace"
+  "1": "Aviation Fundamentals", "2": "Aircraft Systems", "3": "Aerodynamics",
+  "4": "Flight Environment", "5": "Weather", "6": "Flight Instruments",
+  "7": "Navigation", "8": "Cross-Country Flying", "9": "Night Flying",
+  "10": "Emergency Procedures", "11": "Special Operations", "12": "Regulations & Airspace"
 };
 const irChapterTitles: Record<string, string> = {
   "1": "Building Professional Experience",
@@ -78,9 +79,11 @@ type ViewMode = 'landing' | 'chapter' | 'quiz-setup' | 'quiz' | 'exam' | 'drill'
 interface FAATestGuideProps {
   onChangeView?: (view: View) => void;
   initialMode?: TestMode;
+  user?: User | null;
 }
 
-export const FAATestGuide: React.FC<FAATestGuideProps> = ({ onChangeView, initialMode = 'ppl' }) => {
+export const FAATestGuide: React.FC<FAATestGuideProps> = ({ onChangeView, initialMode = 'ppl', user }) => {
+  setProgressUserId(user?.id ?? null);
   const [loading, setLoading] = useState(true);
   const [mode, setMode] = useState<TestMode>(initialMode);
   const [viewMode, setViewMode] = useState<ViewMode>('landing');
@@ -89,6 +92,7 @@ export const FAATestGuide: React.FC<FAATestGuideProps> = ({ onChangeView, initia
   const [questionsData, setQuestionsData] = useState<Question[]>([]);
   const [quizQuestions, setQuizQuestions] = useState<Question[]>([]);
   const [quizCategory, setQuizCategory] = useState('all');
+  const [quizResume, setQuizResume] = useState<FAAQuizSession | null>(null);
   const [examType, setExamType] = useState<'ppl' | 'ir' | 'cpl' | 'airline'>('ppl');
 
   // Load questions when mode changes
@@ -107,9 +111,11 @@ export const FAATestGuide: React.FC<FAATestGuideProps> = ({ onChangeView, initia
   const progressPrefix = prefixMap[mode];
   const chapters = getChapters(questionsData, titleMap[mode]);
 
-  const { chapterProgress, reviewQuestions, resetAllProgress, resetChapterProgress } = useFAAProgress(
-    progressPrefix, questionsData, selectedChapter, reviewMode
+  const { chapterProgress, reviewQuestions, resetAllProgress, resetChapterProgress, loadProgress } = useFAAProgress(
+    progressPrefix, questionsData, selectedChapter, reviewMode, mode
   );
+
+  const savedQuiz = viewMode === 'landing' ? getQuizSession(mode) : null;
 
   const handleModeSwitch = (newMode: TestMode) => {
     setMode(newMode);
@@ -136,6 +142,7 @@ export const FAATestGuide: React.FC<FAATestGuideProps> = ({ onChangeView, initia
     setViewMode('landing');
     setSelectedChapter(null);
     setReviewMode(false);
+    loadProgress();
   };
 
   const handleNavigateToQuestion = (questionId: string) => {
@@ -148,9 +155,31 @@ export const FAATestGuide: React.FC<FAATestGuideProps> = ({ onChangeView, initia
   };
 
   const handleStartQuiz = (selected: Question[], category: string) => {
+    clearQuizSession(mode);
+    setQuizResume(null);
     setQuizQuestions(selected);
     setQuizCategory(category);
     setViewMode('quiz');
+  };
+
+  const handleResumeQuiz = () => {
+    const session = getQuizSession(mode);
+    if (!session) return;
+    const byId = new Map(questionsData.map(q => [q.id, q]));
+    const resumed = session.questionIds.map(id => byId.get(id)).filter((q): q is Question => Boolean(q));
+    if (resumed.length === 0) {
+      clearQuizSession(mode);
+      return;
+    }
+    setQuizResume(session);
+    setQuizQuestions(resumed);
+    setQuizCategory(session.category || 'Custom Test');
+    setViewMode('quiz');
+  };
+
+  const handleDiscardQuiz = () => {
+    clearQuizSession(mode);
+    setQuizResume(null);
   };
 
   const handleStartExam = (type: 'ppl' | 'ir' | 'cpl' | 'airline') => {
@@ -184,7 +213,7 @@ export const FAATestGuide: React.FC<FAATestGuideProps> = ({ onChangeView, initia
       case 'quiz':
         return (
           <Suspense fallback={<div className="p-8 text-center text-slate-400">Loading Quiz...</div>}>
-            <QuizMode questions={quizQuestions} category={quizCategory} mode={mode} onBack={handleBack} />
+            <QuizMode questions={quizQuestions} category={quizCategory} mode={mode} resumeSession={quizResume} onBack={() => { setQuizResume(null); handleBack(); }} />
           </Suspense>
         );
       case 'exam':
@@ -196,7 +225,7 @@ export const FAATestGuide: React.FC<FAATestGuideProps> = ({ onChangeView, initia
       case 'drill':
         return (
           <Suspense fallback={<div className="p-8 text-center text-slate-400">Loading Rapid Drill...</div>}>
-            <DrillMode questions={questionsData} mode={mode} onBack={handleBack} />
+            <DrillMode questions={questionsData} mode={mode} chapters={chapters} onBack={handleBack} />
           </Suspense>
         );
       case 'ppl-study':
@@ -208,7 +237,7 @@ export const FAATestGuide: React.FC<FAATestGuideProps> = ({ onChangeView, initia
       case 'quiz-setup':
         return (
           <Suspense fallback={<div className="p-8 text-center text-slate-400">Loading Setup...</div>}>
-            <QuizSetup questions={questionsData} mode={mode} onStart={handleStartQuiz} onClose={handleBack} />
+            <QuizSetup questions={questionsData} mode={mode} chapters={chapters} onStart={handleStartQuiz} onClose={handleBack} />
           </Suspense>
         );
       case 'chapter':
@@ -238,6 +267,9 @@ export const FAATestGuide: React.FC<FAATestGuideProps> = ({ onChangeView, initia
             onResetChapter={resetChapterProgress}
             onNavigateToQuestion={handleNavigateToQuestion}
             onStartQuiz={() => setViewMode('quiz-setup')}
+            savedQuiz={savedQuiz ? { answered: Object.keys(savedQuiz.answers).length, total: savedQuiz.questionIds.length, category: savedQuiz.category } : null}
+            onResumeQuiz={handleResumeQuiz}
+            onDiscardQuiz={handleDiscardQuiz}
             onStartExam={handleStartExam}
             onStartDrill={() => setViewMode('drill')}
             onStudyGuide={handleOpenStudyGuide}

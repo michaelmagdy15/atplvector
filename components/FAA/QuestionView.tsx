@@ -4,6 +4,8 @@ import { sfx } from '../../utils/sfx';
 import ConfettiExplosion from '../ui/ConfettiExplosion';
 import { Plane, Navigation, Zap, ArrowLeft, Bookmark, BookmarkCheck, Search, X } from 'lucide-react';
 import { getFAAFigureUrl } from '../../src/assets/figures/index';
+import { QuestionFigures } from './QuestionFigures';
+import { getReasoningChain } from '../../data/faaReasoningChains';
 import { toggleBookmark, isBookmarked } from '../../lib/faaBookmarks';
 
 import { QuestionNavigator } from './QuestionNavigator';
@@ -15,7 +17,6 @@ import { Achievements } from './Achievements';
 import { ConceptExplorer } from './ConceptExplorer';
 import { StudyTimer } from './StudyTimer';
 import { ExplainItPrompt } from './ExplainItPrompt';
-import { FigureModal } from './FigureModal';
 import { ChapterSummaryCard } from './ChapterSummaryCard';
 import { recordChapterComplete, recordQuestionAnswer } from '../../lib/faaProgressTracker';
 
@@ -44,8 +45,6 @@ export const QuestionView: React.FC<QuestionViewProps> = ({ chapter, questions, 
     const [bookmarked, setBookmarked] = useState(false);
     const [searchQuery, setSearchQuery] = useState('');
     const [showSearch, setShowSearch] = useState(false);
-    const [figureModalOpen, setFigureModalOpen] = useState(false);
-    const [selectedFigure, setSelectedFigure] = useState<{ url: string; number: number } | null>(null);
 
     const question = questions[currentIndex];
 
@@ -113,7 +112,19 @@ export const QuestionView: React.FC<QuestionViewProps> = ({ chapter, questions, 
             isCorrect: isNowCorrect,
             timeSeconds: elapsed,
             timestamp: new Date().toISOString(),
+            category: question.category,
+            usedReasoningChain: Boolean(getReasoningChain(question.id)?.steps?.length),
         });
+
+        if (chapter === 'REVIEW') {
+            const srcChapter = question.id.split('-')[1] ?? question.id.split('-')[0];
+            const srcKey = `${progressPrefix}_${srcChapter}`;
+            try {
+                const saved = JSON.parse(localStorage.getItem(srcKey) || '{}');
+                saved[question.id] = key;
+                localStorage.setItem(srcKey, JSON.stringify(saved));
+            } catch { /* ignore */ }
+        }
 
         setSelectedAnswers(prev => {
             const updated = { ...prev, [question.id]: key };
@@ -359,32 +370,7 @@ export const QuestionView: React.FC<QuestionViewProps> = ({ chapter, questions, 
                             </button>
                         </div>
                     </div>
-                    {(() => {
-                        const figRef = question.figureRef;
-                        const figUrl = getFAAFigureUrl(mode, figRef);
-                        if (!figRef || !figUrl) return null;
-                        return (
-                            <div style={{ marginBottom: '1rem', textAlign: 'center' }}>
-                                <img
-                                    src={figUrl}
-                                    alt={`FAA Figure ${figRef}`}
-                                    style={{ maxWidth: '100%', maxHeight: '300px', objectFit: 'contain', borderRadius: '8px', border: '1px solid var(--glass-border)', cursor: 'pointer' }}
-                                    onError={(e) => {
-                                        const parent = e.currentTarget.parentElement;
-                                        if (parent) parent.style.display = 'none';
-                                    }}
-                                    onClick={() => {
-                                        setSelectedFigure({ url: figUrl, number: figRef });
-                                        setFigureModalOpen(true);
-                                        sfx.playSelect();
-                                    }}
-                                />
-                                <div style={{ marginTop: '0.4rem', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-                                    Figure {figRef} — Click to enlarge
-                                </div>
-                            </div>
-                        );
-                    })()}
+                    <QuestionFigures mode={mode} question={question} />
                     <h2 style={{ fontSize: '1.15rem', lineHeight: 1.4, marginBottom: '1rem' }}>{question.text}</h2>
 
                     <QuestionOptions
@@ -470,18 +456,7 @@ export const QuestionView: React.FC<QuestionViewProps> = ({ chapter, questions, 
                 }
             `}</style>
 
-            {/* Figure Modal */}
-            {selectedFigure && (
-                <FigureModal
-                    isOpen={figureModalOpen}
-                    onClose={() => {
-                        setFigureModalOpen(false);
-                        setSelectedFigure(null);
-                    }}
-                    figureUrl={selectedFigure.url}
-                    figureNumber={selectedFigure.number}
-                />
-            )}
+
         </div>
     );
 };

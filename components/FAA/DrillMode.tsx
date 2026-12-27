@@ -15,8 +15,8 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import { FAAQuestion as Question } from '../../types';
-import { getFAAFigureUrl } from '../../src/assets/figures/index';
-import { FigureModal } from './FigureModal';
+import { QuestionFigures } from './QuestionFigures';
+import { recordQuestionAnswer } from '../../lib/faaProgressTracker';
 import { ChapterSummaryCard } from './ChapterSummaryCard';
 import { sfx } from '../../utils/sfx';
 import {
@@ -29,6 +29,7 @@ export interface DrillModeProps {
   questions: Question[];
   mode: string;
   chapter?: string;
+  chapters?: { id: string; title: string; total: number }[];
   onBack: () => void;
 }
 
@@ -101,7 +102,7 @@ function getOneLineExplanation(explanation: string | undefined): { short: string
   return { short: cleaned.slice(0, 177).trimEnd() + '...', hasMore: true };
 }
 
-export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, onBack }) => {
+export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, chapters, onBack }) => {
   const metaStorageKey = `faa_${mode}_drill_meta`;
   const loadDrillMeta = (): { target?: MasteryTarget; streak?: number; bestStreak?: number; retryIds?: string[]; lastQuestionId?: string } => {
     try {
@@ -113,13 +114,46 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
   };
   const initialMeta = useMemo(() => loadDrillMeta(), [metaStorageKey]);
 
+  const allChapters = useMemo(() => {
+    if (chapters && chapters.length > 0) return chapters;
+    const map = new Map<string, number>();
+    questions.forEach((q) => {
+      const id = getChapterFromId(q.id);
+      map.set(id, (map.get(id) || 0) + 1);
+    });
+    return Array.from(map.entries())
+      .map(([id, total]) => ({ id, title: 'Chapter ' + id, total }))
+      .sort((a, b) => parseInt(a.id, 10) - parseInt(b.id, 10));
+  }, [chapters, questions]);
+
+  const [selectedChapters, setSelectedChapters] = useState<string[]>(() => {
+    const saved = (initialMeta as any).chapters;
+    const validIds = new Set(allChapters.map(c => c.id));
+    if (Array.isArray(saved) && saved.length > 0 && saved.every((id: any) => typeof id === 'string' && validIds.has(id))) {
+      return saved;
+    }
+    return allChapters.map(c => c.id);
+  });
+  const [showChapterPicker, setShowChapterPicker] = useState(false);
+  const [tempChapters, setTempChapters] = useState<string[]>(selectedChapters);
+  const filteredQuestions = useMemo(
+    () => questions.filter((q) => selectedChapters.includes(getChapterFromId(q.id))),
+    [questions, selectedChapters]
+  );
+
   const [masteryTarget, setMasteryTarget] = useState<MasteryTarget>(() => initialMeta.target === 2 ? 2 : 1);
   const [masteryMap, setMasteryMap] = useState<Record<string, number>>(() => loadMasteryMap(mode));
   const [queue, setQueue] = useState<Question[]>(() => {
     const savedMap = loadMasteryMap(mode);
     const tgt: MasteryTarget = initialMeta.target === 2 ? 2 : 1;
-    const unmastered = questions.filter((q) => (savedMap[q.id] || 0) < tgt);
-    return unmastered.length > 0 ? unmastered : [...questions];
+    const validIds = new Set(allChapters.map(c => c.id));
+    const saved = (initialMeta as any).chapters;
+    const allowed: string[] = Array.isArray(saved) && saved.length > 0 && saved.every((id: any) => typeof id === 'string' && validIds.has(id))
+      ? saved
+      : allChapters.map(c => c.id);
+    const pool = questions.filter((q) => allowed.includes(getChapterFromId(q.id)));
+    const unmastered = pool.filter((q) => (savedMap[q.id] || 0) < tgt);
+    return unmastered.length > 0 ? unmastered : pool;
   });
   const [retryIds, setRetryIds] = useState<Set<string>>(() => new Set(initialMeta.retryIds || []));
   const [phase, setPhase] = useState<CardPhase>('answering');
@@ -132,8 +166,7 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
   const [showSummary, setShowSummary] = useState(false);
   const [showFullExp, setShowFullExp] = useState(false);
   const [filterMode, setFilterMode] = useState<'all' | 'unmastered'>('unmastered');
-  const [figureModalOpen, setFigureModalOpen] = useState(false);
-  const [selectedFigure, setSelectedFigure] = useState<{ url: string; number: number } | null>(null);
+  const cardStartRef = useRef<number>(Date.now());
 
   // Persist drill meta (streak, target, retryIds) immediately to localStorage + debounced Firestore sync
   const cloudSaveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -166,6 +199,7 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
           streak,
           bestStreak,
           retryIds: Array.from(retryIds),
+          chapters: selectedChapters,
           lastQuestionId: queue[0]?.id,
           updatedAt: Date.now(),
         })
@@ -180,7 +214,7 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
         flushCloudSave();
       }, 1500);
     }
-  }, [metaStorageKey, masteryTarget, streak, bestStreak, retryIds, queue, masteryMap, flushCloudSave]);
+  }, [metaStorageKey, masteryTarget, streak, bestStreak, retryIds, queue, masteryMap, selectedChapters, flushCloudSave]);
 
   // Flush pending cloud save on tab hide / unmount
   useEffect(() => {
@@ -264,23 +298,34 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
     }
   }, [mode]);
 
-  // Reset queue only when questions identity/length genuinely changes (keep unmastered progress!)
+  // Reset queue when questions, mode or selected chapters change.
   useEffect(() => {
     const loadedMap = loadMasteryMap(mode);
-    const unmastered = questions.filter((q) => (loadedMap[q.id] || 0) < masteryTarget);
-    setQueue(unmastered.length > 0 ? unmastered : [...questions]);
+    const pool = questions.filter((q) => selectedChapters.includes(getChapterFromId(q.id)));
+    const unmastered = pool.filter((q) => (loadedMap[q.id] || 0) < masteryTarget);
+    setQueue(unmastered.length > 0 ? unmastered : pool);
+    const poolIds = new Set(pool.map((q) => q.id));
+    setRetryIds((prev) => {
+      const next = new Set(Array.from(prev).filter((id) => poolIds.has(id)));
+      return next.size === prev.size ? prev : next;
+    });
     setPhase('answering');
     setWrongKey(null);
     setSelectedKey(null);
     setShowFullExp(false);
-  }, [questions]);
+    cardStartRef.current = Date.now();
+  }, [questions, selectedChapters, mode]);
 
   const currentQuestion = queue[0] ?? null;
 
-  const totalCount = questions.length;
+  useEffect(() => {
+    cardStartRef.current = Date.now();
+  }, [currentQuestion?.id]);
+
+  const totalCount = filteredQuestions.length;
   const masteredCount = useMemo(
-    () => questions.filter((q) => (masteryMap[q.id] || 0) >= masteryTarget).length,
-    [questions, masteryMap, masteryTarget]
+    () => filteredQuestions.filter((q) => (masteryMap[q.id] || 0) >= masteryTarget).length,
+    [filteredQuestions, masteryMap, masteryTarget]
   );
   const masteredPercent = totalCount > 0 ? Math.round((masteredCount / totalCount) * 100) : 0;
 
@@ -336,6 +381,15 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
 
       setSelectedKey(key);
       setCardsReviewed((c) => c + 1);
+      const elapsed = Math.max(0, Math.round((Date.now() - cardStartRef.current) / 1000));
+      recordQuestionAnswer({
+        questionId: currentQuestion.id,
+        mode,
+        isCorrect: key === currentQuestion.correct,
+        timeSeconds: elapsed,
+        timestamp: new Date().toISOString(),
+        category: currentQuestion.category,
+      });
 
       if (key === currentQuestion.correct) {
         sfx.playCorrect();
@@ -368,7 +422,7 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
         });
       }
     },
-    [currentQuestion, phase, masteryMap, masteryTarget, updateMastery]
+    [currentQuestion, phase, masteryMap, masteryTarget, updateMastery, mode]
   );
 
   const handleNext = useCallback(() => {
@@ -428,8 +482,8 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
       setFilterMode(nextFilter);
       const nextList =
         nextFilter === 'unmastered'
-          ? questions.filter((q) => (masteryMap[q.id] || 0) < masteryTarget)
-          : [...questions];
+          ? filteredQuestions.filter((q) => (masteryMap[q.id] || 0) < masteryTarget)
+          : [...filteredQuestions];
       setQueue(nextList);
       setRetryIds(new Set());
       setPhase('answering');
@@ -443,7 +497,7 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
 
   const handleRestartAll = useCallback(
     (shouldShuffle: boolean) => {
-      const list = shouldShuffle ? shuffleArray(questions) : [...questions];
+      const list = shouldShuffle ? shuffleArray(filteredQuestions) : [...filteredQuestions];
       setQueue(list);
       setRetryIds(new Set());
       setPhase('answering');
@@ -453,7 +507,7 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
       setFilterMode('all');
       sfx.playSelect();
     },
-    [questions]
+    [filteredQuestions]
   );
 
   const handleResetMastery = useCallback(() => {
@@ -465,14 +519,14 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
     setRetryIds(new Set());
     try { localStorage.removeItem(metaStorageKey); } catch {}
     flushCloudSave({}, true);
-    setQueue([...questions]);
+    setQueue([...filteredQuestions]);
     setPhase('answering');
     setWrongKey(null);
     setSelectedKey(null);
     setShowFullExp(false);
     setFilterMode('all');
     sfx.playSelect();
-  }, [mode, questions, metaStorageKey, flushCloudSave]);
+  }, [mode, filteredQuestions, metaStorageKey, flushCloudSave]);
 
   // Keyboard shortcuts: A/B/C/D (or 1/2/3/4) to answer, Enter/Space for Next, S to shuffle remaining
   useEffect(() => {
@@ -481,7 +535,7 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
         return;
       }
-      if (figureModalOpen) return;
+      if (showChapterPicker) return;
 
       const keyUpper = e.key.toUpperCase();
 
@@ -518,13 +572,58 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [figureModalOpen, phase, peekMode, handleNext, handleShuffleRemaining, currentQuestion, optionEntries, handleSelectOption]);
+  }, [showChapterPicker, phase, peekMode, handleNext, handleShuffleRemaining, currentQuestion, optionEntries, handleSelectOption]);
+
+  const applyChapterSelection = () => {
+    if (tempChapters.length === 0) return;
+    setSelectedChapters(tempChapters);
+    setShowChapterPicker(false);
+    sfx.playSelect();
+  };
+
+  const chapterPickerModal = showChapterPicker ? (
+    <div style={{ position: 'fixed', inset: 0, background: 'rgba(2,6,23,0.78)', zIndex: 1200, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }} onClick={() => setShowChapterPicker(false)}>
+      <div className="glass-card" style={{ width: '100%', maxWidth: '560px', maxHeight: '85vh', display: 'flex', flexDirection: 'column', padding: '1.25rem' }} onClick={e => e.stopPropagation()}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
+          <h3 style={{ margin: 0, fontSize: '1rem' }}>Choose Drill Chapters</h3>
+          <button className="btn-secondary" onClick={() => setShowChapterPicker(false)} style={{ padding: '0.3rem 0.6rem', fontSize: '0.75rem' }}>Close</button>
+        </div>
+        <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.75rem' }}>
+          <button className="btn-secondary" style={{ flex: 1, padding: '0.4rem', fontSize: '0.78rem' }} onClick={() => setTempChapters(allChapters.map(c => c.id))}>Select All</button>
+          <button className="btn-secondary" style={{ flex: 1, padding: '0.4rem', fontSize: '0.78rem' }} onClick={() => setTempChapters([])}>Clear</button>
+        </div>
+        <div style={{ overflowY: 'auto', display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '0.4rem', marginBottom: '0.9rem' }}>
+          {allChapters.map(ch => {
+            const active = tempChapters.includes(ch.id);
+            return (
+              <label key={ch.id} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.5rem 0.6rem', borderRadius: '8px', border: '1px solid ' + (active ? 'rgba(16,185,129,0.45)' : 'var(--glass-border)'), background: active ? 'rgba(16,185,129,0.1)' : 'transparent', cursor: 'pointer', fontSize: '0.82rem' }}>
+                <input
+                  type="checkbox"
+                  checked={active}
+                  onChange={() => setTempChapters(prev => active ? prev.filter(id => id !== ch.id) : [...prev, ch.id])}
+                />
+                <span style={{ flex: 1 }}>{ch.title}</span>
+                <span style={{ color: 'var(--text-secondary)', fontSize: '0.72rem' }}>{ch.total}</span>
+              </label>
+            );
+          })}
+        </div>
+        <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
+          <span style={{ flex: 1, fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
+            {questions.filter((q) => tempChapters.includes(getChapterFromId(q.id))).length} questions · {tempChapters.length} chapter{tempChapters.length === 1 ? '' : 's'} selected
+          </span>
+          <button className="btn-primary" disabled={tempChapters.length === 0} onClick={applyChapterSelection} style={{ padding: '0.55rem 1rem', opacity: tempChapters.length === 0 ? 0.5 : 1 }}>Apply</button>
+        </div>
+      </div>
+    </div>
+  ) : null;
 
   // Empty / Completed state
   if (!currentQuestion) {
-    const remainingUnmastered = questions.filter((q) => (masteryMap[q.id] || 0) < masteryTarget);
+    const remainingUnmastered = filteredQuestions.filter((q) => (masteryMap[q.id] || 0) < masteryTarget);
     return (
       <div className="animate-in" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', flex: 1, padding: '1.5rem' }}>
+        {chapterPickerModal}
         <div className="glass-card" style={{ width: '100%', maxWidth: '520px', textAlign: 'center', padding: '2rem' }}>
           <div style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '56px', height: '56px', borderRadius: '16px', background: 'rgba(16, 185, 129, 0.15)', color: '#10b981', marginBottom: '1rem' }}>
             <Award size={30} />
@@ -572,6 +671,13 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
             <div style={{ display: 'flex', gap: '0.6rem' }}>
               <button
                 className="btn-secondary"
+                onClick={() => { setTempChapters(selectedChapters); setShowChapterPicker(true); sfx.playSelect(); }}
+                style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem', padding: '0.65rem' }}
+              >
+                <BookOpen size={15} /> Chapters
+              </button>
+              <button
+                className="btn-secondary"
                 onClick={onBack}
                 style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem', padding: '0.65rem' }}
               >
@@ -591,8 +697,6 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
     );
   }
 
-  const figRef = currentQuestion.figureRef;
-  const figUrl = getFAAFigureUrl(mode, figRef);
   const canAdvance = phase === 'correct' || phase === 'reinforced' || (phase === 'answering' && peekMode);
   const headerLabel =
     chapter === 'REVIEW'
@@ -603,6 +707,7 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden' }}>
+      {chapterPickerModal}
       {/* Top Toolbar */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.6rem', flexShrink: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
@@ -612,6 +717,14 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
             style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', padding: '0.38rem 0.75rem', fontSize: '0.82rem' }}
           >
             <ArrowLeft size={14} /> Exit
+          </button>
+          <button
+            className="btn-secondary"
+            onClick={() => { setTempChapters(selectedChapters); setShowChapterPicker(true); sfx.playSelect(); }}
+            title="Pick chapters to drill"
+            style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', padding: '0.38rem 0.7rem', fontSize: '0.78rem' }}
+          >
+            <BookOpen size={13} /> Chapters ({selectedChapters.length}/{allChapters.length})
           </button>
           <span
             className="chip"
@@ -828,38 +941,10 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
               </span>
             )
           )}
-          {figRef && figUrl && (
-            <span className="chip" style={{ fontSize: '0.72rem', background: 'rgba(16, 185, 129, 0.12)', color: 'var(--success-color)', borderColor: 'rgba(16, 185, 129, 0.25)' }}>
-              Figure {figRef}
-            </span>
-          )}
+
         </div>
 
-        {/* Figure (only when verified URL exists) */}
-        {figRef && figUrl && (
-          <div style={{ marginBottom: '0.9rem', textAlign: 'center' }}>
-            <img
-              src={figUrl}
-              alt={`FAA Figure ${figRef}`}
-              style={{
-                maxWidth: '100%',
-                maxHeight: '260px',
-                objectFit: 'contain',
-                borderRadius: '8px',
-                border: '1px solid var(--glass-border)',
-                cursor: 'pointer',
-              }}
-              onClick={() => {
-                setSelectedFigure({ url: figUrl, number: figRef });
-                setFigureModalOpen(true);
-                sfx.playSelect();
-              }}
-            />
-            <div style={{ marginTop: '0.3rem', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-              Figure {figRef} — Click to enlarge
-            </div>
-          </div>
-        )}
+        <QuestionFigures mode={mode} question={currentQuestion} compact />
 
         {/* Question Stem */}
         <h2 style={{ fontSize: '1.12rem', lineHeight: 1.45, marginBottom: '1rem', fontWeight: 600 }}>
@@ -1059,19 +1144,6 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
           {canAdvance && <ChevronRight size={16} />}
         </button>
       </div>
-
-      {/* Figure Modal */}
-      {selectedFigure && (
-        <FigureModal
-          isOpen={figureModalOpen}
-          onClose={() => {
-            setFigureModalOpen(false);
-            setSelectedFigure(null);
-          }}
-          figureUrl={selectedFigure.url}
-          figureNumber={selectedFigure.number}
-        />
-      )}
     </div>
   );
 };

@@ -13,7 +13,7 @@ function collectAllProgressData(): Record<string, string> {
     if (key) {
       // Export user-scoped progress keys (userId_progress_*, userId_ir_progress_*, etc.)
       // Also export the pilot_guide_progress key and bookmarks
-      if (key.includes('_progress_') || key === 'pilot_guide_progress' || key.includes('_pilot_guide_progress') || key === 'pilot_guide_bookmarks' || key.includes('_bookmarks')) {
+      if (key.includes('_progress_') || key === 'atpl_faa_progress' || key.includes('_atpl_faa_progress') || key.startsWith('faa_') || key === 'pilot_guide_progress' || key.includes('_pilot_guide_progress') || key === 'atpl_faa_bookmarks' || key === 'pilot_guide_bookmarks' || key.includes('_bookmarks')) {
         const val = localStorage.getItem(key);
         if (val !== null) data[key] = val;
       }
@@ -48,7 +48,11 @@ export function importProgressFile(file: File): Promise<{ imported: number; tota
         let currentUserId: string | null = null;
         for (let i = 0; i < localStorage.length; i++) {
           const key = localStorage.key(i);
-          if (key && key.includes('_progress_')) {
+          if (key && key.endsWith('_atpl_faa_progress')) {
+            currentUserId = key.slice(0, -'_atpl_faa_progress'.length);
+            break;
+          }
+          if (key && key.includes('_progress_') && !key.startsWith('faa_') && !key.startsWith('atpl_faa')) {
             currentUserId = key.split('_progress_')[0];
             break;
           }
@@ -56,7 +60,9 @@ export function importProgressFile(file: File): Promise<{ imported: number; tota
         
         for (const [key, val] of Object.entries(data)) {
           // If importing data from another user, remap to current user
-          if (currentUserId && key.includes('_progress_') && !key.startsWith(currentUserId + '_')) {
+          if (currentUserId && key.endsWith('_atpl_faa_progress') && !key.startsWith(currentUserId + '_')) {
+            localStorage.setItem(`${currentUserId}_atpl_faa_progress`, val);
+          } else if (currentUserId && key.includes('_progress_') && !key.startsWith('faa_') && !key.startsWith('atpl_faa') && !key.startsWith(currentUserId + '_')) {
             const suffix = key.replace(/^[^_]+_/, ''); // Remove old user prefix
             const newKey = `${currentUserId}_${suffix}`;
             localStorage.setItem(newKey, val);

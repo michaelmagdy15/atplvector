@@ -4,7 +4,7 @@
  */
 
 export interface DailyGoal {
-  date: string;       // "2026-08-08"
+  date: string;       // "2026-08-08" (local date)
   questionsAnswered: number;
   correctCount: number;
   goalMet: boolean;
@@ -13,7 +13,7 @@ export interface DailyGoal {
 export interface Streak {
   current: number;
   longest: number;
-  lastDate: string;   // "2026-08-08"
+  lastDate: string;
 }
 
 export interface Achievement {
@@ -57,6 +57,8 @@ export interface QuestionRecord {
   isCorrect: boolean;
   timeSeconds: number;
   timestamp: string;
+  category?: string;
+  usedReasoningChain?: boolean;
 }
 
 export interface ProgressData {
@@ -75,18 +77,23 @@ export interface ProgressData {
   weakCategoryHistory: Record<string, number>;
   examHistory: ExamRecord[];
   questionRecords: QuestionRecord[];
-  answeredQuestionIds: Record<string, string[]>;  // mode -> question IDs answered correctly
+  answeredQuestionIds: Record<string, string[]>;
 }
 
 const DAILY_GOAL_TARGET = 15;
+const LEGACY_STORAGE_KEY = 'atpl_faa_progress';
 let _userId: string | null = null;
 
 export function setProgressUserId(userId: string | null): void {
   _userId = userId;
 }
 
+export function getProgressUserId(): string | null {
+  return _userId;
+}
+
 function getStorageKey(): string {
-  return _userId ? `${_userId}_atpl_faa_progress` : 'atpl_faa_progress';
+  return _userId ? `${_userId}_atpl_faa_progress` : LEGACY_STORAGE_KEY;
 }
 
 function getDefaultAchievements(): Achievement[] {
@@ -130,24 +137,41 @@ function getDefaultProgress(): ProgressData {
   };
 }
 
+function normalizeProgress(data: any): ProgressData {
+  if (!data.achievements) data.achievements = getDefaultAchievements();
+  if (!Array.isArray(data.dailyGoals)) data.dailyGoals = [];
+  if (!data.streak) data.streak = { current: 0, longest: 0, lastDate: "" };
+  if (!data.mistakePatterns) data.mistakePatterns = [];
+  if (!data.studySessions) data.studySessions = [];
+  if (!data.categoryAccuracy) data.categoryAccuracy = {};
+  if (!data.recentQuestionTimes) data.recentQuestionTimes = [];
+  if (data.consecutiveCorrectNoHints === undefined) data.consecutiveCorrectNoHints = 0;
+  if (data.maxConsecutiveCorrectNoHints === undefined) data.maxConsecutiveCorrectNoHints = 0;
+  if (!data.perfectChapterChecked) data.perfectChapterChecked = [];
+  if (!data.weakCategoryHistory) data.weakCategoryHistory = {};
+  if (!data.examHistory) data.examHistory = [];
+  if (!data.questionRecords) data.questionRecords = [];
+  if (!data.answeredQuestionIds) data.answeredQuestionIds = {};
+  if (typeof data.totalQuestionsAnswered !== 'number') data.totalQuestionsAnswered = 0;
+  if (typeof data.totalCorrect !== 'number') data.totalCorrect = 0;
+  delete data._recordedQuestionIds;
+  return data as ProgressData;
+}
+
 function loadProgress(): ProgressData {
   try {
-    const raw = localStorage.getItem(getStorageKey());
+    const key = getStorageKey();
+    let raw = localStorage.getItem(key);
+    // Migrate legacy global progress to the signed-in user's key once.
+    if (!raw && _userId) {
+      const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+      if (legacy) {
+        localStorage.setItem(key, legacy);
+        raw = legacy;
+      }
+    }
     if (raw) {
-      const data = JSON.parse(raw) as ProgressData;
-      if (!data.achievements) data.achievements = getDefaultAchievements();
-      if (!data.mistakePatterns) data.mistakePatterns = [];
-      if (!data.studySessions) data.studySessions = [];
-      if (!data.categoryAccuracy) data.categoryAccuracy = {};
-      if (!data.recentQuestionTimes) data.recentQuestionTimes = [];
-      if (data.consecutiveCorrectNoHints === undefined) data.consecutiveCorrectNoHints = 0;
-      if (data.maxConsecutiveCorrectNoHints === undefined) data.maxConsecutiveCorrectNoHints = 0;
-      if (!data.perfectChapterChecked) data.perfectChapterChecked = [];
-      if (!data.weakCategoryHistory) data.weakCategoryHistory = {};
-      if (!data.examHistory) data.examHistory = [];
-      if (!data.questionRecords) data.questionRecords = [];
-      if (!data.answeredQuestionIds) data.answeredQuestionIds = {};
-      return data;
+      return normalizeProgress(JSON.parse(raw));
     }
   } catch { /* ignore */ }
   return getDefaultProgress();
@@ -159,34 +183,40 @@ function saveProgress(data: ProgressData): void {
   } catch { /* ignore */ }
 }
 
-function todayStr(): string {
-  return new Date().toISOString().slice(0, 10);
+export function localDateStr(date: Date = new Date()): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function yesterdayLocalStr(): string {
+  const d = new Date();
+  d.setDate(d.getDate() - 1);
+  return localDateStr(d);
 }
 
 export function getProgress(): ProgressData {
   return loadProgress();
 }
 
-export function recordAnswer(
-  questionId: string,
+function unlockAchievement(data: ProgressData, id: string): void {
+  const a = data.achievements.find(x => x.id === id);
+  if (a && !a.unlocked) {
+    a.unlocked = true;
+    a.unlockedAt = new Date().toISOString();
+  }
+}
+
+function applyAnswerToStats(
+  data: ProgressData,
   category: string | undefined,
   isCorrect: boolean,
   timeSeconds: number,
   usedReasoningChain: boolean = false
-): ProgressData {
-  const data = loadProgress();
-  const today = todayStr();
+): void {
+  const today = localDateStr();
   const cat = category || "General";
-
-  const recordedKey = '_recordedQuestionIds';
-  if (!(data as any)[recordedKey]) (data as any)[recordedKey] = [];
-  if ((data as any)[recordedKey].includes(questionId)) {
-    return data;
-  }
-  (data as any)[recordedKey].push(questionId);
-  if ((data as any)[recordedKey].length > 2000) {
-    (data as any)[recordedKey] = (data as any)[recordedKey].slice(-1500);
-  }
 
   data.totalQuestionsAnswered++;
   if (isCorrect) data.totalCorrect++;
@@ -197,14 +227,11 @@ export function recordAnswer(
   data.categoryAccuracy[cat].total++;
   if (isCorrect) data.categoryAccuracy[cat].correct++;
 
-  // Update streak
+  // Update streak using local calendar dates.
   if (data.streak.lastDate !== today) {
-    const yesterday = new Date();
-    yesterday.setDate(yesterday.getDate() - 1);
-    const yesterdayStr = yesterday.toISOString().slice(0, 10);
-    if (data.streak.lastDate === yesterdayStr) {
+    if (data.streak.lastDate === yesterdayLocalStr()) {
       data.streak.current++;
-    } else if (data.streak.lastDate !== today) {
+    } else {
       data.streak.current = 1;
     }
     data.streak.lastDate = today;
@@ -213,7 +240,7 @@ export function recordAnswer(
     }
   }
 
-  // Update daily goal
+  // Update daily goal.
   let dailyGoal = data.dailyGoals.find(g => g.date === today);
   if (!dailyGoal) {
     dailyGoal = { date: today, questionsAnswered: 0, correctCount: 0, goalMet: false };
@@ -235,30 +262,28 @@ export function recordAnswer(
     if (data.consecutiveCorrectNoHints > data.maxConsecutiveCorrectNoHints) {
       data.maxConsecutiveCorrectNoHints = data.consecutiveCorrectNoHints;
     }
-  } else if (!isCorrect || usedReasoningChain) {
+  } else {
     data.consecutiveCorrectNoHints = 0;
   }
 
-  if (cat && data.categoryAccuracy[cat]) {
-    const acc = data.categoryAccuracy[cat];
-    data.weakCategoryHistory[cat] = acc.total > 0 ? acc.correct / acc.total : 1;
+  // Track accuracy improvement against the previous baseline (checked before overwriting).
+  const acc = data.categoryAccuracy[cat];
+  const prevAcc = data.weakCategoryHistory[cat];
+  const currentAcc = acc.total > 0 ? acc.correct / acc.total : 1;
+  if (prevAcc === undefined) {
+    data.weakCategoryHistory[cat] = currentAcc;
+  } else if (acc.total >= 5 && currentAcc - prevAcc >= 0.2) {
+    unlockAchievement(data, 'weak-conqueror');
+    data.weakCategoryHistory[cat] = currentAcc;
   }
 
   if (!isCorrect) {
     const existing = data.mistakePatterns.find(p => p.category === cat);
     if (existing) {
-      if (!existing.questionIds.includes(questionId)) {
-        existing.questionIds.push(questionId);
-      }
       existing.count++;
       existing.lastSeen = today;
     } else {
-      data.mistakePatterns.push({
-        category: cat,
-        count: 1,
-        questionIds: [questionId],
-        lastSeen: today,
-      });
+      data.mistakePatterns.push({ category: cat, count: 1, questionIds: [], lastSeen: today });
     }
   }
 
@@ -272,6 +297,22 @@ export function recordAnswer(
   session.durationMinutes = Math.max(session.durationMinutes, Math.ceil(timeSeconds / 60));
 
   checkAchievements(data);
+}
+
+export function recordAnswer(
+  questionId: string,
+  category: string | undefined,
+  isCorrect: boolean,
+  timeSeconds: number,
+  usedReasoningChain: boolean = false
+): ProgressData {
+  const data = loadProgress();
+  applyAnswerToStats(data, category, isCorrect, timeSeconds, usedReasoningChain);
+  if (!isCorrect) {
+    const cat = category || 'General';
+    const pattern = data.mistakePatterns.find(p => p.category === cat);
+    if (pattern && !pattern.questionIds.includes(questionId)) pattern.questionIds.push(questionId);
+  }
   saveProgress(data);
   return data;
 }
@@ -280,52 +321,37 @@ function checkAchievements(data: ProgressData): void {
   const now = new Date().toISOString();
   const hour = new Date().getHours();
 
-  const unlock = (id: string) => {
-    const a = data.achievements.find(x => x.id === id);
-    if (a && !a.unlocked) {
-      a.unlocked = true;
-      a.unlockedAt = now;
-    }
-  };
-
-  if (data.totalQuestionsAnswered >= 10) unlock("first-10");
-  if (data.totalQuestionsAnswered >= 50) unlock("first-50");
-  if (data.totalQuestionsAnswered >= 100) unlock("first-100");
-  if (data.totalQuestionsAnswered >= 500) unlock("first-500");
-  if (data.streak.current >= 3) unlock("streak-3");
-  if (data.streak.current >= 7) unlock("streak-7");
-  if (data.streak.current >= 14) unlock("streak-14");
-  if (data.streak.current >= 30) unlock("streak-30");
+  if (data.totalQuestionsAnswered >= 10) unlockAchievement(data, "first-10");
+  if (data.totalQuestionsAnswered >= 50) unlockAchievement(data, "first-50");
+  if (data.totalQuestionsAnswered >= 100) unlockAchievement(data, "first-100");
+  if (data.totalQuestionsAnswered >= 500) unlockAchievement(data, "first-500");
+  if (data.streak.current >= 3) unlockAchievement(data, "streak-3");
+  if (data.streak.current >= 7) unlockAchievement(data, "streak-7");
+  if (data.streak.current >= 14) unlockAchievement(data, "streak-14");
+  if (data.streak.current >= 30) unlockAchievement(data, "streak-30");
 
   if (data.recentQuestionTimes.length >= 10) {
     const last10 = data.recentQuestionTimes.slice(-10);
     const totalTime = last10.reduce((sum, t) => sum + t, 0);
-    if (totalTime < 120) unlock("speed-demon");
+    if (totalTime < 120) unlockAchievement(data, "speed-demon");
   }
 
-  if (data.maxConsecutiveCorrectNoHints >= 20) unlock("no-hints");
-
-  for (const [cat, currentAcc] of Object.entries(data.categoryAccuracy)) {
-    const prevAcc = data.weakCategoryHistory[cat];
-    if (prevAcc !== undefined && currentAcc.total >= 5) {
-      const currentAccuracy = currentAcc.correct / currentAcc.total;
-      if (currentAccuracy - prevAcc >= 0.2) {
-        unlock("weak-conqueror");
-        break;
-      }
-    }
-  }
-
-  if (hour >= 0 && hour < 5) unlock("night-owl");
-  if (hour >= 4 && hour < 6) unlock("early-bird");
+  if (data.maxConsecutiveCorrectNoHints >= 20) unlockAchievement(data, "no-hints");
+  if (hour >= 0 && hour < 5) unlockAchievement(data, "night-owl");
+  if (hour >= 4 && hour < 6) unlockAchievement(data, "early-bird");
 
   const catsStudied = new Set(Object.keys(data.categoryAccuracy));
-  if (catsStudied.size >= 12) unlock("all-categories");
+  if (catsStudied.size >= 12) unlockAchievement(data, "all-categories");
+
+  // Ensure unlocked achievements carry a timestamp.
+  for (const a of data.achievements) {
+    if (a.unlocked && !a.unlockedAt) a.unlockedAt = now;
+  }
 }
 
 export function getTodayGoal(): { answered: number; target: number; met: boolean; correct: number } {
   const data = loadProgress();
-  const today = todayStr();
+  const today = localDateStr();
   const goal = data.dailyGoals.find(g => g.date === today);
   return {
     answered: goal?.questionsAnswered || 0,
@@ -367,12 +393,7 @@ export function recordChapterComplete(
   const data = loadProgress();
   if (data.perfectChapterChecked.includes(chapterId)) return;
   data.perfectChapterChecked.push(chapterId);
-
-  const a = data.achievements.find(x => x.id === "perfect-chapter");
-  if (a && !a.unlocked) {
-    a.unlocked = true;
-    a.unlockedAt = new Date().toISOString();
-  }
+  unlockAchievement(data, 'perfect-chapter');
   saveProgress(data);
 }
 
@@ -382,7 +403,7 @@ export function resetProgress(): void {
 
 export function recordExam(record: Omit<ExamRecord, 'id'>): void {
   const data = loadProgress();
-  const id = `exam-${Date.now()}`;
+  const id = `exam-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
   data.examHistory.push({ ...record, id });
   saveProgress(data);
 }
@@ -390,27 +411,66 @@ export function recordExam(record: Omit<ExamRecord, 'id'>): void {
 export function recordQuestionAnswer(record: QuestionRecord): void {
   const data = loadProgress();
   data.questionRecords.push(record);
+  if (data.questionRecords.length > 5000) {
+    data.questionRecords = data.questionRecords.slice(-4000);
+  }
   if (!data.answeredQuestionIds[record.mode]) {
     data.answeredQuestionIds[record.mode] = [];
   }
   if (record.isCorrect && !data.answeredQuestionIds[record.mode].includes(record.questionId)) {
     data.answeredQuestionIds[record.mode].push(record.questionId);
   }
+  applyAnswerToStats(data, record.category, record.isCorrect, record.timeSeconds, record.usedReasoningChain || false);
+  if (!record.isCorrect) {
+    const cat = record.category || 'General';
+    const pattern = data.mistakePatterns.find(p => p.category === cat);
+    if (pattern && !pattern.questionIds.includes(record.questionId)) pattern.questionIds.push(record.questionId);
+  }
   saveProgress(data);
+}
+
+export function getLatestQuestionResults(mode: string): Record<string, boolean> {
+  const data = loadProgress();
+  const latest: Record<string, boolean> = {};
+  for (const record of data.questionRecords) {
+    if (record.mode === mode) latest[record.questionId] = record.isCorrect;
+  }
+  return latest;
 }
 
 export function getExamHistory(): ExamRecord[] {
   return loadProgress().examHistory;
 }
 
-export function getAnsweredCount(mode: string): number {
-  const data = loadProgress();
-  return data.answeredQuestionIds[mode]?.length || 0;
-}
-
 export function getAnsweredIds(mode: string): string[] {
   const data = loadProgress();
-  return data.answeredQuestionIds[mode] || [];
+  const ids = new Set<string>();
+  for (const record of data.questionRecords) {
+    if (record.mode === mode) ids.add(record.questionId);
+  }
+  if (ids.size === 0) return data.answeredQuestionIds[mode] || [];
+  return Array.from(ids);
+}
+
+export function getAnsweredCount(mode: string): number {
+  return getAnsweredIds(mode).length;
+}
+
+export function clearQuestionAnswers(mode: string, questionIds: string[]): void {
+  const data = loadProgress();
+  const idSet = new Set(questionIds);
+  data.questionRecords = data.questionRecords.filter(r => !(r.mode === mode && idSet.has(r.questionId)));
+  if (data.answeredQuestionIds[mode]) {
+    data.answeredQuestionIds[mode] = data.answeredQuestionIds[mode].filter(id => !idSet.has(id));
+  }
+  saveProgress(data);
+}
+
+export function resetModeProgress(mode: string): void {
+  const data = loadProgress();
+  data.questionRecords = data.questionRecords.filter(r => r.mode !== mode);
+  delete data.answeredQuestionIds[mode];
+  saveProgress(data);
 }
 
 export function getCategoryStats(): { category: string; correct: number; total: number; accuracy: number }[] {

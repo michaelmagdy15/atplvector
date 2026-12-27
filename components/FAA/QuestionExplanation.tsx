@@ -6,7 +6,6 @@ import { LectureReferenceView } from './LectureReferenceView';
 import { getReasoningChain, ReasoningChain } from '../../data/faaReasoningChains';
 import { getConceptsForQuestion } from '../../data/faaConcepts';
 import { ConceptCard } from './ConceptCard';
-import { recordAnswer } from '../../lib/faaProgressTracker';
 
 const AirfoilAnim = React.lazy(() => import('./animations/AirfoilAnim').then(module => ({ default: module.AirfoilAnim })));
 const InstrumentAnim = React.lazy(() => import('./animations/InstrumentAnim').then(module => ({ default: module.InstrumentAnim })));
@@ -31,13 +30,6 @@ export const QuestionExplanation: React.FC<QuestionExplanationProps> = ({
     const [currentStep, setCurrentStep] = useState(0);
     const [showReveal, setShowReveal] = useState(false);
     const [showFullExplanation, setShowFullExplanation] = useState(false);
-
-    // Record the answer for progress tracking
-    useEffect(() => {
-        const chain = getReasoningChain(question.id);
-        const usedChain = chain !== null && chain.steps.length > 0;
-        recordAnswer(question.id, question.category, isCorrect, timeSpentSeconds, usedChain);
-    }, [question.id]); // Only on mount/question change
 
     // Load reasoning chain
     useEffect(() => {

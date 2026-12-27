@@ -1,25 +1,426 @@
 {
-  "source": "Commercial Airmen Knowledge Test Guide 2021 -by MaxAI.pdf",
-  "pdfPages": 317,
-  "dpi": 140,
-  "jpegQuality": 80,
-  "count": 0,
+  "source": "FAA-CT-8080-1E Airman Knowledge Testing Supplement for Commercial Pilot (2018)",
+  "pdfUrl": "https://www.faa.gov/sites/faa.gov/files/training_testing/testing/supplements/commercial_akts.pdf",
+  "pdfPages": 82,
+  "dpi": 200,
+  "jpegQuality": 85,
+  "count": 31,
   "inlineReferenceCount": 2,
-  "total_mb": 0.601,
-  "uiRecommendation": "HIDE_CPL_FIGURE_REFS",
-  "uiReason": "The 317-page CPL PDF omits both Appendix 1 (FAA Legends) and Appendix 2 (FAA Figures) even though the TOC (p. 3), Preface (p. 4), and Introduction (p. 8) reference them. Existing `src/assets/figures/` (PPL) and `public/faa-figures/ir/` (IR) use incompatible numbering and MUST NOT be substituted for CPL figures.",
+  "total_mb": 13.0,
+  "uiRecommendation": "SHOW_CPL_FIGURE_REFS",
+  "uiReason": "All 31 numbered FAA figures referenced by cpl_questions.json were extracted from the official FAA-CT-8080-1E supplement (Appendix 2, PDF pp. 29-82) as figure_<N>.jpg with the official figure caption included. These are the authoritative CPL figures; do not substitute PPL assets (PPL numbering conflicts).",
   "appendixScan": {
-    "pdfPages": 317,
+    "pdfPages": 82,
     "tocMentionsAppendixOnPages": [
-      3
+      7
     ],
-    "appendixBodyPagesFound": [],
+    "appendixBodyPagesFound": [
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79,
+      80,
+      81,
+      82
+    ],
     "appendix1Present": false,
-    "appendix2Present": false,
-    "lastPageSummary": "Page 317: Chapter 14 (p. 14-12, ends at QID 14-27)",
-    "lastPagePreview": "\"' | I. | a, | > | :::s | a, | C | n, | :E | ca | \u00b7o | I. | a, | E | E | 0 | V | \u25a0 | <( | z | 0 | 1-u | w | V') | 14-12 | CHAPTER 14 | 14-26 | CA.11.B.Kl | Each"
+    "appendix2Present": true,
+    "figureBodyPages": {
+      "start": 29,
+      "end": 82
+    },
+    "lastPageSummary": "Page 82: Figure 71 - Low-level Significant Weather Chart"
   },
-  "figures": {},
+  "figures": {
+    "1": {
+      "title": "Drag vs. Velocity.",
+      "page": 29,
+      "printed_page": "2-1",
+      "file": "/faa-figures/cpl/figure_1.jpg",
+      "width": 1378,
+      "height": 1107,
+      "size_kb": 90.4,
+      "method": "rendered",
+      "dpi": 200
+    },
+    "2": {
+      "title": "Stall Speeds.",
+      "page": 29,
+      "printed_page": "2-1",
+      "file": "/faa-figures/cpl/figure_2.jpg",
+      "width": 1375,
+      "height": 543,
+      "size_kb": 68.4,
+      "method": "rendered",
+      "dpi": 200
+    },
+    "3": {
+      "title": "Angle of Attack vs. Lift.",
+      "page": 30,
+      "printed_page": "2-2",
+      "file": "/faa-figures/cpl/figure_3.jpg",
+      "width": 1384,
+      "height": 1050,
+      "size_kb": 341.9,
+      "method": "rendered",
+      "dpi": 200
+    },
+    "4": {
+      "title": "Stall Speed vs. Load Factor.",
+      "page": 31,
+      "printed_page": "2-3",
+      "file": "/faa-figures/cpl/figure_4.jpg",
+      "width": 1383,
+      "height": 897,
+      "size_kb": 138.6,
+      "method": "rendered",
+      "dpi": 200
+    },
+    "5": {
+      "title": "Velocity vs. Load Factor.",
+      "page": 32,
+      "printed_page": "2-4",
+      "file": "/faa-figures/cpl/figure_5.jpg",
+      "width": 1384,
+      "height": 902,
+      "size_kb": 126.1,
+      "method": "rendered",
+      "dpi": 200
+    },
+    "8": {
+      "title": "Fuel Consumption vs. Brake Horsepower.",
+      "page": 34,
+      "printed_page": "2-6",
+      "file": "/faa-figures/cpl/figure_8.jpg",
+      "width": 1384,
+      "height": 1866,
+      "size_kb": 292.8,
+      "method": "rendered",
+      "dpi": 200
+    },
+    "9": {
+      "title": "Fuel, Time, and Distance to Climb.",
+      "page": 35,
+      "printed_page": "2-7",
+      "file": "/faa-figures/cpl/figure_9.jpg",
+      "width": 1385,
+      "height": 1404,
+      "size_kb": 185.5,
+      "method": "rendered",
+      "dpi": 200
+    },
+    "10": {
+      "title": "Fuel, Time, and Distance to Climb.",
+      "page": 36,
+      "printed_page": "2-8",
+      "file": "/faa-figures/cpl/figure_10.jpg",
+      "width": 1384,
+      "height": 1427,
+      "size_kb": 211.1,
+      "method": "rendered",
+      "dpi": 200
+    },
+    "11": {
+      "title": "Cruise and Range Performance.",
+      "page": 37,
+      "printed_page": "2-9",
+      "file": "/faa-figures/cpl/figure_11.jpg",
+      "width": 1385,
+      "height": 1163,
+      "size_kb": 201.3,
+      "method": "rendered",
+      "dpi": 200
+    },
+    "12": {
+      "title": "Cruise Performance.",
+      "page": 38,
+      "printed_page": "2-10",
+      "file": "/faa-figures/cpl/figure_12.jpg",
+      "width": 1384,
+      "height": 1096,
+      "size_kb": 204.6,
+      "method": "rendered",
+      "dpi": 200
+    },
+    "13": {
+      "title": "Fuel, Time, and Distance to Climb.",
+      "page": 39,
+      "printed_page": "2-11",
+      "file": "/faa-figures/cpl/figure_13.jpg",
+      "width": 1375,
+      "height": 1385,
+      "size_kb": 214.5,
+      "method": "rendered",
+      "dpi": 200
+    },
+    "14": {
+      "title": "Fuel, Time, and Distance to Climb.",
+      "page": 40,
+      "printed_page": "2-12",
+      "file": "/faa-figures/cpl/figure_14.jpg",
+      "width": 1384,
+      "height": 1313,
+      "size_kb": 170.5,
+      "method": "rendered",
+      "dpi": 200
+    },
+    "15": {
+      "title": "Fuel, Time, and Distance to Climb.",
+      "page": 41,
+      "printed_page": "2-13",
+      "file": "/faa-figures/cpl/figure_15.jpg",
+      "width": 1384,
+      "height": 1134,
+      "size_kb": 258.5,
+      "method": "rendered",
+      "dpi": 200
+    },
+    "17": {
+      "title": "Horizontal Situation Indicator (HSI).",
+      "page": 42,
+      "printed_page": "2-14",
+      "file": "/faa-figures/cpl/figure_17.jpg",
+      "width": 1384,
+      "height": 1885,
+      "size_kb": 361.9,
+      "method": "rendered",
+      "dpi": 200
+    },
+    "31": {
+      "title": "Wind Component Chart.",
+      "page": 48,
+      "printed_page": "2-20",
+      "file": "/faa-figures/cpl/figure_31.jpg",
+      "width": 1650,
+      "height": 1890,
+      "size_kb": 394.1,
+      "method": "rendered",
+      "dpi": 200
+    },
+    "32": {
+      "title": "Obstacle Take-off Chart.",
+      "page": 49,
+      "printed_page": "2-21",
+      "file": "/faa-figures/cpl/figure_32.jpg",
+      "width": 1384,
+      "height": 1865,
+      "size_kb": 266.7,
+      "method": "rendered",
+      "dpi": 200
+    },
+    "34": {
+      "title": "Cruise Performance Chart.",
+      "page": 51,
+      "printed_page": "2-23",
+      "file": "/faa-figures/cpl/figure_34.jpg",
+      "width": 1384,
+      "height": 1176,
+      "size_kb": 211.3,
+      "method": "rendered",
+      "dpi": 200
+    },
+    "35": {
+      "title": "Normal Landing Chart.",
+      "page": 52,
+      "printed_page": "2-24",
+      "file": "/faa-figures/cpl/figure_35.jpg",
+      "width": 1382,
+      "height": 1673,
+      "size_kb": 297.3,
+      "method": "rendered",
+      "dpi": 200
+    },
+    "38": {
+      "title": "Loading Graph and Center of Gravity Envelope.",
+      "page": 55,
+      "printed_page": "2-27",
+      "file": "/faa-figures/cpl/figure_38.jpg",
+      "width": 1383,
+      "height": 1742,
+      "size_kb": 363.0,
+      "method": "rendered",
+      "dpi": 200
+    },
+    "51": {
+      "title": "Airport Signs.",
+      "page": 67,
+      "printed_page": "2-39",
+      "file": "/faa-figures/cpl/figure_51.jpg",
+      "width": 1418,
+      "height": 1868,
+      "size_kb": 164.7,
+      "method": "rendered",
+      "dpi": 200
+    },
+    "52": {
+      "title": "Sectional Chart Excerpt. Note: Chart is not to scale and should not be used for navigation. Chart is for testing purposes only.",
+      "page": 68,
+      "printed_page": "2-40",
+      "file": "/faa-figures/cpl/figure_52.jpg",
+      "width": 2428,
+      "height": 3297,
+      "size_kb": 1963.0,
+      "method": "rendered",
+      "dpi": 350
+    },
+    "53": {
+      "title": "Sectional Chart Excerpt. Note: Chart is not to scale and should not be used for navigation. Chart is for testing purposes only.",
+      "page": 69,
+      "printed_page": "2-41",
+      "file": "/faa-figures/cpl/figure_53.jpg",
+      "width": 2412,
+      "height": 3305,
+      "size_kb": 1753.3,
+      "method": "rendered",
+      "dpi": 350
+    },
+    "54": {
+      "title": "Sectional Chart Excerpt. Note: Chart is not to scale and should not be used for navigation. Chart is for testing purposes only.",
+      "page": 70,
+      "printed_page": "2-42",
+      "file": "/faa-figures/cpl/figure_54.jpg",
+      "width": 2412,
+      "height": 3297,
+      "size_kb": 2220.1,
+      "method": "rendered",
+      "dpi": 350
+    },
+    "56": {
+      "title": "Two signs.",
+      "page": 73,
+      "printed_page": "2-45",
+      "file": "/faa-figures/cpl/figure_56.jpg",
+      "width": 1380,
+      "height": 486,
+      "size_kb": 39.5,
+      "method": "rendered",
+      "dpi": 200
+    },
+    "57": {
+      "title": "Sign.",
+      "page": 73,
+      "printed_page": "2-45",
+      "file": "/faa-figures/cpl/figure_57.jpg",
+      "width": 1382,
+      "height": 362,
+      "size_kb": 45.3,
+      "method": "rendered",
+      "dpi": 200
+    },
+    "60": {
+      "title": "Two Signs.",
+      "page": 74,
+      "printed_page": "2-46",
+      "file": "/faa-figures/cpl/figure_60.jpg",
+      "width": 1384,
+      "height": 902,
+      "size_kb": 82.6,
+      "method": "rendered",
+      "dpi": 200
+    },
+    "61": {
+      "title": "Sign.",
+      "page": 75,
+      "printed_page": "2-47",
+      "file": "/faa-figures/cpl/figure_61.jpg",
+      "width": 1382,
+      "height": 317,
+      "size_kb": 37.3,
+      "method": "rendered",
+      "dpi": 200
+    },
+    "64": {
+      "title": "Sign.",
+      "page": 76,
+      "printed_page": "2-48",
+      "file": "/faa-figures/cpl/figure_64.jpg",
+      "width": 884,
+      "height": 554,
+      "size_kb": 35.7,
+      "method": "rendered",
+      "dpi": 200
+    },
+    "66": {
+      "title": "Chart Supplement.",
+      "page": 77,
+      "printed_page": "2-49",
+      "file": "/faa-figures/cpl/figure_66.jpg",
+      "width": 2424,
+      "height": 3286,
+      "size_kb": 586.0,
+      "method": "rendered",
+      "dpi": 350
+    },
+    "67": {
+      "title": "Chart Supplement.",
+      "page": 78,
+      "printed_page": "2-50",
+      "file": "/faa-figures/cpl/figure_67.jpg",
+      "width": 2418,
+      "height": 3286,
+      "size_kb": 702.8,
+      "method": "rendered",
+      "dpi": 350
+    },
+    "68": {
+      "title": "Chart Supplement.",
+      "page": 79,
+      "printed_page": "2-51",
+      "file": "/faa-figures/cpl/figure_68.jpg",
+      "width": 2423,
+      "height": 3288,
+      "size_kb": 663.6,
+      "method": "rendered",
+      "dpi": 350
+    }
+  },
   "inlineReferencePages": {
     "ref_p085": {
       "id": "ref_p085",
@@ -116,8 +517,7 @@
       "67",
       "68"
     ],
-    "foundInCplPdf": [],
-    "missingFromCplPdf": [
+    "foundInCplPdf": [
       "1",
       "2",
       "3",
@@ -150,550 +550,9 @@
       "67",
       "68"
     ],
-    "missingCount": 31
+    "missingFromCplPdf": [],
+    "missingCount": 0,
+    "extractedFileCount": 31
   },
-  "missingFigures": [
-    {
-      "figure": "1",
-      "refType": "figureRef",
-      "questionIds": [
-        "12-26",
-        "12-27"
-      ],
-      "questionCount": 2,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 1.) At the airspeed represented by point A, in steady flight, the airplane will",
-      "presentInPplAssets": true,
-      "pplConflictNote": "conflict_or_unverified",
-      "presentInIrManifest": false,
-      "irFigureTitle": null
-    },
-    {
-      "figure": "2",
-      "refType": "figureRef",
-      "questionIds": [
-        "12-123",
-        "12-124"
-      ],
-      "questionCount": 2,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 2.) Select the correct statement regarding stall speeds.",
-      "presentInPplAssets": true,
-      "pplConflictNote": "conflict",
-      "presentInIrManifest": true,
-      "irFigureTitle": "Wind and Temperatures Aloft Forecast"
-    },
-    {
-      "figure": "3",
-      "refType": "figureRef",
-      "questionIds": [
-        "12-46",
-        "12-47",
-        "12-48"
-      ],
-      "questionCount": 3,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 3.) If an airplane glides at an angle of attack of 10\u00b0, how much altitude will it lose in 1 statute mil",
-      "presentInPplAssets": true,
-      "pplConflictNote": "conflict",
-      "presentInIrManifest": true,
-      "irFigureTitle": "Standard Conversion Chart"
-    },
-    {
-      "figure": "4",
-      "refType": "figureRef",
-      "questionIds": [
-        "12-55",
-        "12-56"
-      ],
-      "questionCount": 2,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 4.) What increase in load factor would take place if the angle of bank were increased from 60\u00b0 to 80\u00b0?",
-      "presentInPplAssets": true,
-      "pplConflictNote": "conflict",
-      "presentInIrManifest": true,
-      "irFigureTitle": "Weather Depiction Chart"
-    },
-    {
-      "figure": "5",
-      "refType": "figureRef",
-      "questionIds": [
-        "12-38",
-        "12-39",
-        "12-40"
-      ],
-      "questionCount": 3,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 5.) The horizontal line from point C to point E represents the",
-      "presentInPplAssets": true,
-      "pplConflictNote": "conflict",
-      "presentInIrManifest": true,
-      "irFigureTitle": "Symbol Used on Low-Level Significant Weather Prognostic Chart"
-    },
-    {
-      "figure": "8",
-      "refType": "figureRef",
-      "questionIds": [
-        "12-92",
-        "12-93",
-        "12-102",
-        "12-103",
-        "12-104"
-      ],
-      "questionCount": 5,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 8.) Approximately how much fuel would be consumed when climbing at 75 percent power for 7 minutes?",
-      "presentInPplAssets": true,
-      "pplConflictNote": "present_unverified_do_not_reuse",
-      "presentInIrManifest": false,
-      "irFigureTitle": null
-    },
-    {
-      "figure": "9",
-      "refType": "figureRef",
-      "questionIds": [
-        "12-94",
-        "12-95"
-      ],
-      "questionCount": 2,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 9.) GIVEN: Aircraft weight...3,500 lb Airport pressure altitude... 4,000 ft Temperature... 21\u00b0C Using a",
-      "presentInPplAssets": true,
-      "pplConflictNote": "present_unverified_do_not_reuse",
-      "presentInIrManifest": false,
-      "irFigureTitle": null
-    },
-    {
-      "figure": "10",
-      "refType": "figureRef",
-      "questionIds": [
-        "12-96",
-        "12-97"
-      ],
-      "questionCount": 2,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 10.) GIVEN: Aircraft weight...3,200 lb Airport pressure altitude... 2,000 ft Tern perature... 2 7\u00b0C Usi",
-      "presentInPplAssets": true,
-      "pplConflictNote": "conflict",
-      "presentInIrManifest": false,
-      "irFigureTitle": null
-    },
-    {
-      "figure": "11",
-      "refType": "figureRef",
-      "questionIds": [
-        "12-105",
-        "12-106",
-        "12-107"
-      ],
-      "questionCount": 3,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 11.) If the cruise altitude is 7,500 feet, using 64 percent power at 2500 RPM, what would be the range ",
-      "presentInPplAssets": true,
-      "pplConflictNote": "conflict",
-      "presentInIrManifest": false,
-      "irFigureTitle": null
-    },
-    {
-      "figure": "12",
-      "refType": "figureRef",
-      "questionIds": [
-        "12-108",
-        "12-109",
-        "12-110"
-      ],
-      "questionCount": 3,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 12.) GIVEN: Pressure altitude... 18,000 ft Temperature... -21\u00b0C Power... 2400 RPM, 28 inches MP Recomme",
-      "presentInPplAssets": true,
-      "pplConflictNote": "present_unverified_do_not_reuse",
-      "presentInIrManifest": false,
-      "irFigureTitle": null
-    },
-    {
-      "figure": "13",
-      "refType": "figureRef",
-      "questionIds": [
-        "12-98",
-        "12-99"
-      ],
-      "questionCount": 2,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 13.) GIVEN: Aircraft weight...3,400 lb Airport pressure altitude... 6,000 ft Temperature at 6,000 ft...",
-      "presentInPplAssets": true,
-      "pplConflictNote": "present_unverified_do_not_reuse",
-      "presentInIrManifest": true,
-      "irFigureTitle": "Microburst Section Chart"
-    },
-    {
-      "figure": "14",
-      "refType": "figureRef",
-      "questionIds": [
-        "12-100"
-      ],
-      "questionCount": 1,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 14.) GIVEN: Aircraft weight...3,700 lb Airport pressure altitude...4,000 ft Temperature at 4,000 ft... ",
-      "presentInPplAssets": true,
-      "pplConflictNote": "present_unverified_do_not_reuse",
-      "presentInIrManifest": false,
-      "irFigureTitle": null
-    },
-    {
-      "figure": "15",
-      "refType": "figureRef",
-      "questionIds": [
-        "12-101"
-      ],
-      "questionCount": 1,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 15.) GIVEN: Airport pressure altitude...4,000 ft Airport temperature... 12\u00b0C Cruise pressure altitude..",
-      "presentInPplAssets": true,
-      "pplConflictNote": "present_unverified_do_not_reuse",
-      "presentInIrManifest": false,
-      "irFigureTitle": null
-    },
-    {
-      "figure": "17",
-      "refType": "figureRef",
-      "questionIds": [
-        "2-34",
-        "2-35",
-        "2-36",
-        "2-37",
-        "2-38"
-      ],
-      "questionCount": 5,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 17.) Which illustration indicates that the airplane will intercept the 060\u00b0 radial at a 60\u00b0 angle inbou",
-      "presentInPplAssets": true,
-      "pplConflictNote": "conflict",
-      "presentInIrManifest": false,
-      "irFigureTitle": null
-    },
-    {
-      "figure": "31",
-      "refType": "figureRef",
-      "questionIds": [
-        "12-82",
-        "12-83",
-        "12-84",
-        "12-85"
-      ],
-      "questionCount": 4,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 31.) If the tower-reported surface wind is 010\u00b0 at 18 knots, what is the crosswind component for a Rwy ",
-      "presentInPplAssets": true,
-      "pplConflictNote": "conflict_generic_example",
-      "presentInIrManifest": true,
-      "irFigureTitle": "En Route Low-Altitude Chart Segment"
-    },
-    {
-      "figure": "32",
-      "refType": "figureRef",
-      "questionIds": [
-        "12-87",
-        "12-88",
-        "12-89",
-        "12-90",
-        "12-91"
-      ],
-      "questionCount": 5,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 32.) GIVEN: Temperature... 50\u00b0F Pressure altitude... 2,000 feet Weight... 2,700 lb Wind... Calm What is",
-      "presentInPplAssets": true,
-      "pplConflictNote": "present_unverified_do_not_reuse",
-      "presentInIrManifest": false,
-      "irFigureTitle": null
-    },
-    {
-      "figure": "34",
-      "refType": "figureRef",
-      "questionIds": [
-        "12-111",
-        "12-112",
-        "12-113"
-      ],
-      "questionCount": 3,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 34.) GIVEN: Pressure altitude... 6,000 ft Temperature +3\u00b0C.. \u00b7 Power... 2200 RPM, 22 inches MP Usable f",
-      "presentInPplAssets": true,
-      "pplConflictNote": "present_unverified_do_not_reuse",
-      "presentInIrManifest": true,
-      "irFigureTitle": "En Route Low-Altitude Chart Segment"
-    },
-    {
-      "figure": "35",
-      "refType": "figureRef",
-      "questionIds": [
-        "12-119",
-        "12-120",
-        "12-121",
-        "12-122"
-      ],
-      "questionCount": 4,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 35.) GIVEN: Temperature... 70\u00b0F Pressure altitude... Sea level Weight...3,400 lb Headwind... 16 kts Det",
-      "presentInPplAssets": true,
-      "pplConflictNote": "present_unverified_do_not_reuse",
-      "presentInIrManifest": false,
-      "irFigureTitle": null
-    },
-    {
-      "figure": "38",
-      "refType": "figureRef",
-      "questionIds": [
-        "12-149"
-      ],
-      "questionCount": 1,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 38.) Given the following information, does the weight of the aircraf gravny tall within allowable limit",
-      "presentInPplAssets": true,
-      "pplConflictNote": "present_unverified_do_not_reuse",
-      "presentInIrManifest": false,
-      "irFigureTitle": null
-    },
-    {
-      "figure": "51",
-      "refType": "figureRef",
-      "questionIds": [
-        "3-4"
-      ],
-      "questionCount": 1,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 51, item E.) This sign is a visual clue that",
-      "presentInPplAssets": true,
-      "pplConflictNote": "present_unverified_do_not_reuse",
-      "presentInIrManifest": false,
-      "irFigureTitle": null
-    },
-    {
-      "figure": "52",
-      "refType": "figureRef",
-      "questionIds": [
-        "3-63",
-        "3-64",
-        "3-65",
-        "3-66",
-        "3-67",
-        "3-68",
-        "3-69",
-        "3-70",
-        "3-71",
-        "3-72",
-        "3-73"
-      ],
-      "questionCount": 11,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 52, area 1.) The floor of the Class airspace above Georgetown Airport (Q61) is at",
-      "presentInPplAssets": true,
-      "pplConflictNote": "conflict",
-      "presentInIrManifest": false,
-      "irFigureTitle": null
-    },
-    {
-      "figure": "53",
-      "refType": "figureRef",
-      "questionIds": [
-        "3-74",
-        "3-75",
-        "3-76",
-        "3-77",
-        "3-78",
-        "3-79"
-      ],
-      "questionCount": 6,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 53.) You are planning a VFR west bound flight departing the Fresno Chandler Executive Airport (FCH) Air",
-      "presentInPplAssets": true,
-      "pplConflictNote": "present_unverified_do_not_reuse",
-      "presentInIrManifest": true,
-      "irFigureTitle": "En Route Low-Altitude Chart Segment"
-    },
-    {
-      "figure": "54",
-      "refType": "figureRef",
-      "questionIds": [
-        "3-80",
-        "3-81",
-        "3-82",
-        "3-83",
-        "3-84"
-      ],
-      "questionCount": 5,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 54, area 1.) What minimum altitude is required to avoid the Livermore Airport (LVK) Class D airspace?",
-      "presentInPplAssets": true,
-      "pplConflictNote": "present_unverified_do_not_reuse",
-      "presentInIrManifest": false,
-      "irFigureTitle": null
-    },
-    {
-      "figure": "56",
-      "refType": "figureRef",
-      "questionIds": [
-        "3-5",
-        "3-6"
-      ],
-      "questionCount": 2,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 56, Item 1.) This sign confirms your position on",
-      "presentInPplAssets": true,
-      "pplConflictNote": "present_unverified_do_not_reuse",
-      "presentInIrManifest": false,
-      "irFigureTitle": null
-    },
-    {
-      "figure": "57",
-      "refType": "figureRef",
-      "questionIds": [
-        "3-7"
-      ],
-      "questionCount": 1,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 57.) You are directed to taxi to Runway 10. You see this sign at a taxiway intersection while taxiing. ",
-      "presentInPplAssets": true,
-      "pplConflictNote": "present_unverified_do_not_reuse",
-      "presentInIrManifest": false,
-      "irFigureTitle": null
-    },
-    {
-      "figure": "60",
-      "refType": "figureRef",
-      "questionIds": [
-        "3-8"
-      ],
-      "questionCount": 1,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 60, item 1.) This sign is an indication",
-      "presentInPplAssets": false,
-      "pplConflictNote": "not_present",
-      "presentInIrManifest": false,
-      "irFigureTitle": null
-    },
-    {
-      "figure": "61",
-      "refType": "figureRef",
-      "questionIds": [
-        "3-9"
-      ],
-      "questionCount": 1,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 61.) Ground control has instructed you to taxi Alpha to Foxtrot to the active runway. According to the ",
-      "presentInPplAssets": true,
-      "pplConflictNote": "present_unverified_do_not_reuse",
-      "presentInIrManifest": true,
-      "irFigureTitle": "CDI Indicator"
-    },
-    {
-      "figure": "64",
-      "refType": "figureRef",
-      "questionIds": [
-        "3-10",
-        "3-11"
-      ],
-      "questionCount": 2,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 64.) If cleared for an intersection takeoff on Runway 8, you see this sign at the intersection hold sho",
-      "presentInPplAssets": true,
-      "pplConflictNote": "present_unverified_do_not_reuse",
-      "presentInIrManifest": true,
-      "irFigureTitle": "Excerpt from Chart Supplement (LFT)"
-    },
-    {
-      "figure": "66",
-      "refType": "figureRef",
-      "questionIds": [
-        "3-85"
-      ],
-      "questionCount": 1,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 66.) Which are characteristics of Runway 17R?",
-      "presentInPplAssets": true,
-      "pplConflictNote": "present_unverified_do_not_reuse",
-      "presentInIrManifest": true,
-      "irFigureTitle": "CDI and OBS Indicators"
-    },
-    {
-      "figure": "67",
-      "refType": "figureRef",
-      "questionIds": [
-        "3-86",
-        "3-87"
-      ],
-      "questionCount": 2,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 67.) What are the hours of operation (local time) of the control tower for the Yakima Air Terminal when",
-      "presentInPplAssets": true,
-      "pplConflictNote": "present_unverified_do_not_reuse",
-      "presentInIrManifest": true,
-      "irFigureTitle": "Localizer Symbol"
-    },
-    {
-      "figure": "68",
-      "refType": "figureRef",
-      "questionIds": [
-        "3-88"
-      ],
-      "questionCount": 1,
-      "inCplPdf": false,
-      "sampleQuestionStem": "(Refer to Figure 68.) What are the hours of operation (local time) of the control tower for the Addison Tower when dayli",
-      "presentInPplAssets": true,
-      "pplConflictNote": "present_unverified_do_not_reuse",
-      "presentInIrManifest": false,
-      "irFigureTitle": null
-    }
-  ],
-  "pplVisualConflicts": {
-    "1": {
-      "pplContent": "Lift vector (airfoil with chord line, relative wind, angle A, lift, drag, resultant force)",
-      "cplQuestionTopic": "Airspeed / Lift-Drag curve (point A in steady flight, Q12-26)",
-      "status": "conflict_or_unverified"
-    },
-    "2": {
-      "pplContent": "Load factor chart (bank angle vs G units table & graph)",
-      "cplQuestionTopic": "Stall speeds chart/statement (Q12-123)",
-      "status": "conflict"
-    },
-    "3": {
-      "pplContent": "Three altimeter faces (1, 2, 3)",
-      "cplQuestionTopic": "Glide angle / altitude loss chart (Q12-46)",
-      "status": "conflict"
-    },
-    "4": {
-      "pplContent": "Airspeed indicator dial",
-      "cplQuestionTopic": "Load factor vs bank angle chart (Q12-55)",
-      "status": "conflict"
-    },
-    "5": {
-      "pplContent": "Turn coordinator instrument",
-      "cplQuestionTopic": "Aerodynamic / wing line graph, horizontal line C to E (Q12-38)",
-      "status": "conflict"
-    },
-    "10": {
-      "pplContent": "Gyroplane rotor blade position (A, B, C, D)",
-      "cplQuestionTopic": "Takeoff/landing distance performance chart, 3,200 lb (Q12-96)",
-      "status": "conflict"
-    },
-    "11": {
-      "pplContent": "Glider yaw string (1-6)",
-      "cplQuestionTopic": "Cruise performance chart, 7,500 ft / 64% power / 2500 RPM (Q12-105)",
-      "status": "conflict"
-    },
-    "17": {
-      "pplContent": "Winds and temperatures aloft forecast (FD WBC 151745)",
-      "cplQuestionTopic": "VOR radial intercept illustrations, 060\u00b0 radial (Q2-34)",
-      "status": "conflict"
-    },
-    "31": {
-      "pplContent": "Synthetic/generic Wind Component Chart (120 kts example)",
-      "cplQuestionTopic": "FAA crosswind component chart, wind 010\u00b0 at 18 kts (Q12-82)",
-      "status": "conflict_generic_example"
-    },
-    "52": {
-      "pplContent": "Flight plan form (FAA Form 7233-1)",
-      "cplQuestionTopic": "Sectional chart excerpt, Georgetown Airport Q61 (Q3-63)",
-      "status": "conflict"
-    }
-  }
+  "missingFigures": []
 }
