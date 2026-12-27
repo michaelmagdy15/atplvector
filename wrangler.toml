@@ -1,0 +1,11 @@
+name = "atplvector"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-27"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "atpl-progress"
+database_id = "3205cbe2-e832-47b4-a0f5-87105bf6eb6f"
+
+[vars]
+CLERK_ISSUER = "https://flowing-vulture-34.clerk.accounts.dev"

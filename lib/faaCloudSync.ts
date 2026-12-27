@@ -1,8 +1,8 @@
-import {
-  isSupabaseSyncAvailable,
-  loadFaaProgressFromSupabase,
-  saveFaaProgressToSupabase,
-} from './supabase';
+import { getClerkSessionToken, hasClerkSession } from './supabase';
+
+const FAA_PROGRESS_ENDPOINT = '/api/faa-progress';
+
+const cloudSyncAvailable = (): boolean => hasClerkSession();
 
 const isFaaProgressKey = (key: string): boolean =>
   key.startsWith('faa_') ||
@@ -10,6 +10,47 @@ const isFaaProgressKey = (key: string): boolean =>
   key.endsWith('_atpl_faa_progress') ||
   key === 'atpl_faa_bookmarks' ||
   key.startsWith('atpl_faa_bookmarks');
+
+async function loadCloudFaaProgress(): Promise<{ data: Record<string, string>; updatedAt: number } | null> {
+  if (!cloudSyncAvailable()) return null;
+  const token = await getClerkSessionToken();
+  if (!token) return null;
+  const res = await fetch(FAA_PROGRESS_ENDPOINT, {
+    method: 'GET',
+    headers: { Authorization: `Bearer ${token}` },
+    cache: 'no-store',
+  });
+  if (res.status === 401) return null;
+  if (!res.ok) throw new Error(`FAA cloud load failed: ${res.status}`);
+  const json: any = await res.json();
+  if (!json || json.data === null || json.data === undefined) return null;
+  const data: Record<string, string> = {};
+  if (json.data && typeof json.data === 'object') {
+    for (const [k, v] of Object.entries(json.data)) {
+      if (typeof v === 'string') data[k] = v;
+    }
+  }
+  return { data, updatedAt: Number(json.updatedAt) || 0 };
+}
+
+async function saveCloudFaaProgress(data: Record<string, string>, updatedAt: number): Promise<boolean> {
+  if (!cloudSyncAvailable()) return false;
+  const token = await getClerkSessionToken();
+  if (!token) return false;
+  const res = await fetch(FAA_PROGRESS_ENDPOINT, {
+    method: 'PUT',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ data, updatedAt }),
+  });
+  if (!res.ok) {
+    if (res.status !== 401) console.warn('FAA cloud save failed:', res.status);
+    return false;
+  }
+  return true;
+}
 
 export function collectFaaProgressSnapshot(): Record<string, string> {
   const data: Record<string, string> = {};
@@ -252,7 +293,7 @@ let pushTimer: ReturnType<typeof setTimeout> | null = null;
 let syncing = false;
 
 export function scheduleFaaCloudSync(delayMs: number = 900): void {
-  if (!isSupabaseSyncAvailable()) return;
+  if (!cloudSyncAvailable()) return;
   if (pushTimer) clearTimeout(pushTimer);
   pushTimer = setTimeout(() => {
     pushTimer = null;
@@ -261,13 +302,13 @@ export function scheduleFaaCloudSync(delayMs: number = 900): void {
 }
 
 export async function flushFaaCloudSync(): Promise<boolean> {
-  if (!isSupabaseSyncAvailable()) return false;
+  if (!cloudSyncAvailable()) return false;
   if (pushTimer) { clearTimeout(pushTimer); pushTimer = null; }
   if (syncing) return false;
   syncing = true;
   try {
     const snapshot = collectFaaProgressSnapshot();
-    return await saveFaaProgressToSupabase(snapshot, Date.now());
+    return await saveCloudFaaProgress(snapshot, Date.now());
   } finally {
     syncing = false;
   }
@@ -278,19 +319,19 @@ export async function flushFaaCloudSync(): Promise<boolean> {
  * write the merged state locally and push it back as the canonical snapshot.
  */
 export async function pullAndMergeFaaCloudProgress(): Promise<boolean> {
-  if (!isSupabaseSyncAvailable()) return false;
+  if (!cloudSyncAvailable()) return false;
   if (syncing) return false;
   syncing = true;
   try {
-    const remote = await loadFaaProgressFromSupabase();
+    const remote = await loadCloudFaaProgress();
     const local = collectFaaProgressSnapshot();
     if (!remote) {
-      if (Object.keys(local).length > 0) await saveFaaProgressToSupabase(local, Date.now());
+      if (Object.keys(local).length > 0) await saveCloudFaaProgress(local, Date.now());
       return false;
     }
     const merged = mergeFaaSnapshots(local, remote.data);
     const changed = applyFaaSnapshotToLocal(merged);
-    await saveFaaProgressToSupabase(merged, Date.now());
+    await saveCloudFaaProgress(merged, Date.now());
     if (changed) {
       try { window.dispatchEvent(new CustomEvent('faa-cloud-sync-applied')); } catch { /* ignore */ }
     }
@@ -315,7 +356,7 @@ const onOnline = () => { pullAndMergeFaaCloudProgress().catch(() => {}); };
 const onPageHide = () => { flushFaaCloudSync().catch(() => {}); };
 
 export function startFaaCloudSync(): () => void {
-  if (!isSupabaseSyncAvailable()) return () => {};
+  if (!cloudSyncAvailable()) return () => {};
   if (!listenersInstalled) {
     listenersInstalled = true;
     document.addEventListener('visibilitychange', onVisibility);

@@ -27,6 +27,19 @@ export function getActiveSupabaseUserId(): string | null {
   return currentClerkUserId;
 }
 
+export function hasClerkSession(): boolean {
+  return Boolean(currentClerkUserId && clerkTokenGetter);
+}
+
+export async function getClerkSessionToken(): Promise<string | null> {
+  if (!clerkTokenGetter) return null;
+  try {
+    return await clerkTokenGetter();
+  } catch {
+    return null;
+  }
+}
+
 export function isSupabaseSyncAvailable(): boolean {
   return Boolean(currentClerkUserId && clerkTokenGetter && !supabaseSyncDisabled);
 }
