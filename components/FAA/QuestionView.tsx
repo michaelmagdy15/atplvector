@@ -370,7 +370,7 @@ export const QuestionView: React.FC<QuestionViewProps> = ({ chapter, questions, 
                             </button>
                         </div>
                     </div>
-                    <QuestionFigures mode={mode} question={question} />
+                    <QuestionFigures mode={mode} question={question} answered={answered} selectedAnswer={selectedAnswers[question.id]} />
                     <h2 style={{ fontSize: '1.15rem', lineHeight: 1.4, marginBottom: '1rem' }}>{question.text}</h2>
 
                     <QuestionOptions

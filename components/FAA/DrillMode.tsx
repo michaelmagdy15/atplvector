@@ -944,7 +944,7 @@ export const DrillMode: React.FC<DrillModeProps> = ({ questions, mode, chapter, 
 
         </div>
 
-        <QuestionFigures mode={mode} question={currentQuestion} compact />
+        <QuestionFigures mode={mode} question={currentQuestion} compact answered={phase !== 'answering'} selectedAnswer={selectedKey || undefined} />
 
         {/* Question Stem */}
         <h2 style={{ fontSize: '1.12rem', lineHeight: 1.45, marginBottom: '1rem', fontWeight: 600 }}>

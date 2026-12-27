@@ -6,15 +6,18 @@ import { sfx } from '../../utils/sfx';
 
 interface QuestionFiguresProps {
     mode: string | undefined;
-    question: Pick<Question, 'figureRef' | 'figureRefs'>;
+    question: Question;
     compact?: boolean;
     forceModal?: boolean;
+    selectedAnswer?: string;
+    answered?: boolean;
 }
 
-export const QuestionFigures: React.FC<QuestionFiguresProps> = ({ mode, question, compact = false, forceModal = false }) => {
-    const [selected, setSelected] = useState<{ url: string; number: number } | null>(null);
+export const QuestionFigures: React.FC<QuestionFiguresProps> = ({ mode, question, compact = false, forceModal = false, selectedAnswer, answered }) => {
+    const [openFigureNumber, setOpenFigureNumber] = useState<number | null>(null);
     const figures = getFAAFigureUrls(mode, question.figureRef, question.figureRefs);
     if (figures.length === 0) return null;
+    const availableCount = figures.filter(f => f.url).length;
 
     return (
         <>
@@ -26,13 +29,13 @@ export const QuestionFigures: React.FC<QuestionFiguresProps> = ({ mode, question
                             alt={`FAA Figure ${number}`}
                             style={{ maxWidth: '100%', maxHeight: compact ? '220px' : '300px', objectFit: 'contain', borderRadius: '8px', border: '1px solid var(--glass-border)', cursor: 'pointer' }}
                             onClick={() => {
-                                setSelected({ url, number });
+                                setOpenFigureNumber(number);
                                 sfx.playSelect();
                             }}
                             onError={(e) => { e.currentTarget.style.display = 'none'; }}
                         />
                         <div style={{ marginTop: '0.35rem', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
-                            Figure {number}{forceModal ? '' : ' — Click to enlarge'}
+                            Figure {number}{forceModal ? '' : (availableCount > 1 ? ' — Click to open side by side' : ' — Click to enlarge')}
                         </div>
                     </div>
                 ) : (
@@ -41,12 +44,15 @@ export const QuestionFigures: React.FC<QuestionFiguresProps> = ({ mode, question
                     </div>
                 ))}
             </div>
-            {selected && (
+            {openFigureNumber !== null && (
                 <FigureModal
                     isOpen={true}
-                    onClose={() => setSelected(null)}
-                    figureUrl={selected.url}
-                    figureNumber={selected.number}
+                    onClose={() => setOpenFigureNumber(null)}
+                    figures={figures}
+                    initialFigureNumber={openFigureNumber}
+                    question={question}
+                    selectedAnswer={selectedAnswer}
+                    answered={answered}
                 />
             )}
         </>

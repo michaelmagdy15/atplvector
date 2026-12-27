@@ -284,7 +284,7 @@ export const PracticeExam: React.FC<PracticeExamProps> = ({ questions, mode, exa
             {question.figureRef && <span className="chip" style={{ fontSize: '0.75rem', background: 'rgba(16, 185, 129, 0.12)', color: 'var(--success-color)', borderColor: 'rgba(16, 185, 129, 0.25)' }}>Figure {question.figureRef}{question.figureRefs && question.figureRefs.length > 1 ? ' +' + (question.figureRefs.length - 1) : ''}</span>}
             {flagged.has(question.id) && <span className="chip" style={{ fontSize: '0.75rem', background: 'rgba(245, 158, 11, 0.12)', color: '#f59e0b', borderColor: 'rgba(245, 158, 11, 0.25)' }}>Flagged</span>}
           </div>
-          <QuestionFigures mode={mode} question={question} />
+          <QuestionFigures mode={mode} question={question} answered={answered} selectedAnswer={answers[question.id]} />
           <h2 style={{ fontSize: '1.1rem', lineHeight: 1.4, marginBottom: '1rem' }}>{question.text}</h2>
           <QuestionOptions question={question} answered={answered} selectedAnswers={answers} handleSelect={handleSelect} />
         </div>
