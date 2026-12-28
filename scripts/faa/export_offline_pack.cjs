@@ -7,7 +7,7 @@
  */
 const fs = require('fs');
 const path = require('path');
-const XLSX = require('xlsx');
+const ExcelJS = require('exceljs');
 
 const root = path.resolve(__dirname, '../..');
 const bankDir = path.join(root, 'public/question-bank/faa');
@@ -58,8 +58,10 @@ const figureManifest = {
 };
 
 const chapterOf = (id) => {
-  const parts = String(id).split('-');
-  return parts.length >= 2 ? parts[1] : parts[0];
+  const s = String(id);
+  const parts = s.split('-');
+  if (s.startsWith('airline-')) return parts.length >= 2 ? parts[1] : parts[0];
+  return parts[0];
 };
 
 const allQuestions = [];
@@ -120,71 +122,382 @@ const offlinePack = {
 };
 
 // ---------- Excel workbook ----------
-const wb = XLSX.utils.book_new();
-const summaryRows = [
-  ['FAA Test Guide — Offline Question Bank'],
-  ['Generated', offlinePack.generatedAt],
-  [],
-  ['Exam', 'Questions', 'Chapters', 'With Figures'],
-];
-for (const mode of MODES) {
-  const m = offlineModes[mode];
-  const qs = m.questions;
-  summaryRows.push([
-    MODE_LABELS[mode] + ' (' + mode.toUpperCase() + ')',
-    qs.length,
-    m.chapters.length,
-    qs.filter(q => q.figures.length > 0).length,
-  ]);
+async function buildExcelWorkbook() {
+  const wb = new ExcelJS.Workbook();
+  wb.creator = 'FAA Test Guide Offline';
+  wb.created = new Date();
+  wb.modified = new Date();
+  if (wb.calcProperties) wb.calcProperties.fullCalcOnLoad = true;
+
+  const COLORS = {
+    titleBg: 'FF0B1220',
+    headerBg: 'FF1E40AF',
+    headerBg2: 'FF0F766E',
+    subBg: 'FFE2E8F0',
+    inputBg: 'FFFFFBEB',
+    formulaBg: 'FFF0F9FF',
+    answerBg: 'FFECFDF5',
+    border: 'FFCBD5E1',
+    text: 'FF0F172A',
+    muted: 'FF64748B',
+    link: 'FF0369A1',
+    white: 'FFFFFFFF',
+  };
+
+  const borderSide = { style: 'thin', color: { argb: COLORS.border } };
+  const thinBorder = { top: borderSide, left: borderSide, bottom: borderSide, right: borderSide };
+  const headerBorder = { top: borderSide, left: borderSide, bottom: borderSide, right: borderSide };
+
+  const styleTitle = (ws, range, text, colCount) => {
+    ws.mergeCells(range);
+    const cell = ws.getCell(range.split(':')[0]);
+    cell.value = text;
+    cell.font = { name: 'Calibri', size: 16, bold: true, color: { argb: COLORS.white } };
+    cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: COLORS.titleBg } };
+    cell.alignment = { vertical: 'middle', horizontal: 'left', indent: 1 };
+    const row = cell.row;
+    ws.getRow(row).height = 30;
+  };
+
+  const styleSection = (ws, rowNum, colCount, text, bg) => {
+    ws.mergeCells(1, rowNum, 1, colCount);
+    // mergeCells above wrong signature (number args) fix below
+  };
+
+  const mergeRow = (ws, rowNum, colCount, text, opts) => {
+    ws.mergeCells(rowNum, 1, rowNum, colCount);
+    const cell = ws.getCell(rowNum, 1);
+    cell.value = text;
+    cell.font = opts.font || { name: 'Calibri', size: 11, bold: true, color: { argb: COLORS.text } };
+    if (opts.fill) cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: opts.fill } };
+    cell.alignment = { vertical: 'middle', horizontal: 'left', indent: 1, wrapText: !!opts.wrap };
+    ws.getRow(rowNum).height = opts.height || 22;
+  };
+
+  const styleHeaderRow = (ws, rowNum, colCount, fillColor) => {
+    const row = ws.getRow(rowNum);
+    for (let c = 1; c <= colCount; c++) {
+      const cell = row.getCell(c);
+      cell.font = { name: 'Calibri', size: 11, bold: true, color: { argb: COLORS.white } };
+      cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: fillColor || COLORS.headerBg } };
+      cell.alignment = { vertical: 'middle', horizontal: 'center', wrapText: true };
+      cell.border = headerBorder;
+    }
+    row.height = 24;
+  };
+
+  const linkCell = (cell, targetSheet, targetCell, label) => {
+    const safeTarget = "'" + targetSheet.replace(/'/g, "''") + "'!" + (targetCell || 'A1');
+    cell.value = { formula: 'HYPERLINK("#' + safeTarget + '","' + label.replace(/"/g, '""') + '")', result: label };
+    cell.font = { name: 'Calibri', size: 11, bold: true, color: { argb: COLORS.link }, underline: true };
+    cell.alignment = { vertical: 'middle', horizontal: 'center' };
+    cell.border = thinBorder;
+  };
+
+  const estimateHeight = (q) => {
+    const optLens = ['A', 'B', 'C', 'D'].map(k => (q.options && q.options[k] ? String(q.options[k]).length : 0));
+    const lines = Math.max(
+      1,
+      Math.ceil(String(q.text || '').length / 58),
+      Math.ceil(Math.max.apply(null, optLens) / 30),
+      Math.ceil(String(q.explanation || '').length / 78)
+    );
+    return Math.min(330, Math.max(30, lines * 14 + 8));
+  };
+
+  const chapterSheetName = (mode, chapterId) => MODE_SHEETS[mode] + ' ' + String(chapterId).padStart(2, '0');
+  const overviewSheetName = (mode) => MODE_SHEETS[mode] + ' Overview';
+
+  const chapterSheetNames = {};
+  const modeStats = {};
+  for (const mode of MODES) {
+    const m = offlineModes[mode];
+    const withFigures = m.questions.filter(q => q.figures.length > 0).length;
+    modeStats[mode] = { label: MODE_LABELS[mode], total: m.questions.length, chapters: m.chapters.length, withFigures: withFigures };
+    for (const ch of m.chapters) chapterSheetNames[mode + ':' + ch.id] = chapterSheetName(mode, ch.id);
+  }
+
+  // ---- Start Here / Home ----
+  const home = wb.addWorksheet('Start Here', { views: [{ state: 'frozen', ySplit: 4 }] });
+  home.columns = [{ width: 28 }, { width: 11 }, { width: 50 }, { width: 12 }, { width: 16 }];
+  styleTitle(home, 'A1:E1', 'FAA Test Guide — Offline Question Bank');
+  home.mergeCells('A2:E2');
+  home.getCell('A2').value = 'Generated ' + offlinePack.generatedAt.slice(0, 10) + ' · ' + allQuestions.length + ' questions · ' + MODES.length + ' exams · categorized by chapter';
+  home.getCell('A2').font = { name: 'Calibri', size: 11, color: { argb: COLORS.muted } };
+  home.getCell('A2').alignment = { vertical: 'middle', indent: 1 };
+  home.getRow(2).height = 20;
+  home.mergeCells('A3:E3');
+  home.getCell('A3').value = 'Tap any blue link to jump to an exam or chapter. In chapter sheets, type A / B / C / D in the yellow "Your Answer" column — the "Check" column immediately marks it correct or wrong. Use the filter arrows on the header row to search or sort.';
+  home.getCell('A3').font = { name: 'Calibri', size: 10, italic: true, color: { argb: COLORS.muted } };
+  home.getCell('A3').alignment = { vertical: 'middle', indent: 1, wrapText: true };
+  home.getRow(3).height = 30;
+
+  const summaryHeaderRow = 5;
+  ['Exam', 'Questions', 'Chapters', 'With Figures', 'Open Exam'].forEach((h, i) => { home.getCell(summaryHeaderRow, i + 1).value = h; });
+  styleHeaderRow(home, summaryHeaderRow, 5);
+  let r = summaryHeaderRow + 1;
+  for (const mode of MODES) {
+    const st = modeStats[mode];
+    const row = home.getRow(r);
+    row.getCell(1).value = st.label + ' (' + mode.toUpperCase() + ')';
+    row.getCell(2).value = st.total;
+    row.getCell(3).value = st.chapters;
+    row.getCell(4).value = st.withFigures;
+    linkCell(row.getCell(5), overviewSheetName(mode), 'A1', 'Open ' + MODE_SHEETS[mode]);
+    for (let c = 1; c <= 5; c++) {
+      const cell = row.getCell(c);
+      if (c === 5) continue;
+      cell.font = { name: 'Calibri', size: 11, bold: c === 1, color: { argb: COLORS.text } };
+      cell.alignment = { vertical: 'middle', horizontal: c === 1 ? 'left' : 'center' };
+      cell.border = thinBorder;
+      if (c === 3) cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFF8FAFC' } };
+    }
+    row.height = 20;
+    r++;
+  }
+
+  r++;
+  mergeRow(home, r, 5, 'All chapters — tap to open a chapter sheet', { fill: COLORS.subBg, height: 22 });
+  r++;
+  ['Exam', 'Ch #', 'Chapter Title', 'Questions', 'Open Chapter'].forEach((h, i) => { home.getCell(r, i + 1).value = h; });
+  styleHeaderRow(home, r, 5, COLORS.headerBg2);
+  r++;
+  for (const mode of MODES) {
+    const m = offlineModes[mode];
+    for (const ch of m.chapters) {
+      const row = home.getRow(r);
+      row.getCell(1).value = MODE_LABELS[mode] + ' (' + mode.toUpperCase() + ')';
+      row.getCell(2).value = 'Ch ' + ch.id;
+      row.getCell(3).value = ch.title;
+      row.getCell(4).value = ch.total;
+      linkCell(row.getCell(5), chapterSheetNames[mode + ':' + ch.id], 'A1', 'Open chapter');
+      for (let c = 1; c <= 4; c++) {
+        const cell = row.getCell(c);
+        cell.font = { name: 'Calibri', size: 10.5, bold: c === 3, color: { argb: COLORS.text } };
+        cell.alignment = { vertical: 'middle', horizontal: (c === 2 || c === 4) ? 'center' : 'left', wrapText: c === 3 };
+        cell.border = thinBorder;
+      }
+      row.height = 20;
+      r++;
+    }
+  }
+  home.autoFilter = { from: { row: summaryHeaderRow, column: 1 }, to: { row: summaryHeaderRow, column: 5 } };
+
+  // ---- Exam Overview sheets ----
+  for (const mode of MODES) {
+    const m = offlineModes[mode];
+    const st = modeStats[mode];
+    const ws = wb.addWorksheet(overviewSheetName(mode), { views: [{ state: 'frozen', ySplit: 4 }] });
+    ws.columns = [{ width: 10 }, { width: 54 }, { width: 12 }, { width: 12 }, { width: 16 }];
+    styleTitle(ws, 'A1:E1', st.label + ' — Question Bank');
+    ws.getRow(2).height = 22;
+    linkCell(ws.getCell('A2'), 'Start Here', 'A1', '← Start Here');
+    ws.mergeCells('B2:E2');
+    ws.getCell('B2').value = st.total + ' questions · ' + st.chapters + ' chapters · ' + st.withFigures + ' with figures';
+    ws.getCell('B2').font = { name: 'Calibri', size: 11, color: { argb: COLORS.muted } };
+    ws.getCell('B2').alignment = { vertical: 'middle', indent: 1 };
+    ws.mergeCells('A3:E3');
+    ws.getCell('A3').value = 'Tap a chapter to open it. Each chapter sheet has filters, a "Your Answer" input column and an instant check formula.';
+    ws.getCell('A3').font = { name: 'Calibri', size: 10, italic: true, color: { argb: COLORS.muted } };
+    ws.getCell('A3').alignment = { vertical: 'middle', indent: 1 };
+    ws.getRow(3).height = 20;
+    ['Ch #', 'Chapter Title', 'Questions', 'With Figures', 'Open Chapter'].forEach((h, i) => { ws.getCell(4, i + 1).value = h; });
+    styleHeaderRow(ws, 4, 5);
+    let rr = 5;
+    for (const ch of m.chapters) {
+      const chQs = chapterQuestionsFor(mode, ch.id);
+      const chFigs = chQs.filter(q => q.figures.length > 0).length;
+      const row = ws.getRow(rr);
+      row.getCell(1).value = ch.id;
+      row.getCell(2).value = ch.title;
+      row.getCell(3).value = ch.total;
+      row.getCell(4).value = chFigs;
+      linkCell(row.getCell(5), chapterSheetNames[mode + ':' + ch.id], 'A1', 'Open');
+      for (let c = 1; c <= 4; c++) {
+        const cell = row.getCell(c);
+        cell.font = { name: 'Calibri', size: 11, bold: c === 2, color: { argb: COLORS.text } };
+        cell.alignment = { vertical: 'middle', horizontal: (c === 1 || c === 3 || c === 4) ? 'center' : 'left', wrapText: c === 2 };
+        cell.border = thinBorder;
+      }
+      row.height = 21;
+      rr++;
+    }
+    ws.autoFilter = { from: { row: 4, column: 1 }, to: { row: 4, column: 5 } };
+  }
+
+  function chapterQuestionsFor(mode, chapterId) {
+    return offlineModes[mode].questions.filter(q => q.chapter === chapterId);
+  }
+
+  // ---- Chapter sheets ----
+  const HEADERS = ['ID', 'Question', 'A', 'B', 'C', 'D', 'Your Answer', 'Check', 'Correct', 'Correct Answer', 'Explanation', 'Figure', 'Category'];
+  const WIDTHS = [9, 52, 26, 26, 26, 26, 12, 25, 9, 32, 64, 9, 22];
+
+  const addChapterSheet = (mode, ch, qs) => {
+    const sheetName = chapterSheetNames[mode + ':' + ch.id];
+    const ws = wb.addWorksheet(sheetName, { views: [{ state: 'frozen', xSplit: 0, ySplit: 4 }] });
+    ws.columns = WIDTHS.map(w => ({ width: w }));
+    styleTitle(ws, 'A1:M1', MODE_SHEETS[mode] + ' · Chapter ' + ch.id + ' — ' + ch.title);
+    ws.getRow(2).height = 22;
+    linkCell(ws.getCell('A2'), 'Start Here', 'A1', '← Start Here');
+    ws.getCell('C2').value = qs.length + ' questions';
+    ws.getCell('C2').font = { name: 'Calibri', size: 10, color: { argb: COLORS.muted } };
+    ws.getCell('C2').alignment = { vertical: 'middle' };
+    linkCell(ws.getCell('E2'), overviewSheetName(mode), 'A1', '← ' + MODE_SHEETS[mode] + ' chapters');
+    ws.mergeCells('A3:M3');
+    ws.getCell('A3').value = 'Type A / B / C / D in "Your Answer" (yellow column) to check yourself instantly. Filter arrows let you search questions or explanations.';
+    ws.getCell('A3').font = { name: 'Calibri', size: 10, italic: true, color: { argb: COLORS.muted } };
+    ws.getCell('A3').alignment = { vertical: 'middle', indent: 1 };
+    ws.getRow(3).height = 19;
+    HEADERS.forEach((h, i) => { ws.getCell(4, i + 1).value = h; });
+    styleHeaderRow(ws, 4, HEADERS.length);
+    // Highlight interactive input header
+    const inputHeader = ws.getCell(4, 7);
+    inputHeader.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFB45309' } };
+    const checkHeader = ws.getCell(4, 8);
+    checkHeader.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: COLORS.headerBg2 } };
+
+    let rowIdx = 5;
+    for (const q of qs) {
+      const row = ws.getRow(rowIdx);
+      row.getCell(1).value = q.id;
+      row.getCell(2).value = q.text;
+      row.getCell(3).value = q.options.A || '';
+      row.getCell(4).value = q.options.B || '';
+      row.getCell(5).value = q.options.C || '';
+      row.getCell(6).value = q.options.D || '';
+      row.getCell(7).value = '';
+      row.getCell(8).value = { formula: 'IF(G' + rowIdx + '="","",IF(UPPER(TRIM(G' + rowIdx + '))=I' + rowIdx + ',"✓ Correct","✗ Incorrect — answer: "&I' + rowIdx + '))', result: '' };
+      row.getCell(9).value = q.correct;
+      row.getCell(10).value = q.answerText || '';
+      row.getCell(11).value = q.explanation || '';
+      row.getCell(12).value = q.figures.join(', ');
+      row.getCell(13).value = q.category || '';
+      row.height = estimateHeight(q);
+      for (let c = 1; c <= HEADERS.length; c++) {
+        const cell = row.getCell(c);
+        cell.border = thinBorder;
+        cell.font = { name: 'Calibri', size: 10.5, color: { argb: COLORS.text } };
+        cell.alignment = { vertical: 'top', horizontal: (c === 1 || c === 7 || c === 9 || c === 12) ? 'center' : 'left', wrapText: c === 2 || c === 3 || c === 4 || c === 5 || c === 6 || c === 8 || c === 10 || c === 11 };
+        if (c === 7) cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: COLORS.inputBg } };
+        if (c === 8) cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: COLORS.formulaBg } };
+        if (c === 9) {
+          cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: COLORS.answerBg } };
+          cell.font = { name: 'Calibri', size: 10.5, bold: true, color: { argb: 'FF047857' } };
+        }
+        if (c === 10) cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: COLORS.answerBg } };
+      }
+      rowIdx++;
+    }
+    const lastRow = rowIdx - 1;
+    if (lastRow >= 5) {
+      ws.dataValidations.add('G5:G' + lastRow, {
+        type: 'list', allowBlank: true, formulae: ['"A,B,C,D"'],
+        showInputMessage: true, promptTitle: 'Your answer', prompt: 'Type A, B, C, or D',
+        showErrorMessage: true, errorTitle: 'Invalid answer', error: 'Enter A, B, C, or D',
+      });
+      ws.autoFilter = { from: { row: 4, column: 1 }, to: { row: 4, column: HEADERS.length } };
+      try {
+        ws.addConditionalFormatting({
+          ref: 'H5:H' + lastRow,
+          rules: [
+            { type: 'expression', priority: 1, formulae: ['LEFT(H5,1)="✓"'], style: { font: { bold: true, color: { argb: 'FF065F46' } }, fill: { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFD1FAE5' } } } },
+            { type: 'expression', priority: 2, formulae: ['LEFT(H5,1)="✗"'], style: { font: { bold: true, color: { argb: 'FF991B1B' } }, fill: { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFEE2E2' } } } },
+          ],
+        });
+      } catch (e) {
+        console.warn('conditional formatting skipped for', sheetName, e.message);
+      }
+    }
+    return ws;
+  };
+
+  for (const mode of MODES) {
+    const m = offlineModes[mode];
+    for (const ch of m.chapters) {
+      addChapterSheet(mode, ch, chapterQuestionsFor(mode, ch.id));
+    }
+  }
+
+  // ---- All Questions (searchable across everything) ----
+  const all = wb.addWorksheet('All Questions', { views: [{ state: 'frozen', xSplit: 0, ySplit: 4 }] });
+  const ALL_HEADERS = ['Mode', 'Chapter', 'ID', 'Question', 'A', 'B', 'C', 'D', 'Your Answer', 'Check', 'Correct', 'Correct Answer', 'Explanation', 'Figure', 'Category'];
+  const ALL_WIDTHS = [9, 26, 9, 52, 24, 24, 24, 24, 12, 25, 9, 32, 60, 9, 22];
+  all.columns = ALL_WIDTHS.map(w => ({ width: w }));
+  styleTitle(all, 'A1:O1', 'All Questions — every FAA exam and chapter');
+  all.getRow(2).height = 22;
+  linkCell(all.getCell('A2'), 'Start Here', 'A1', '← Start Here');
+  all.mergeCells('C2:O2');
+  all.getCell('C2').value = allQuestions.length + ' questions · filter by Mode, Chapter or keywords to find anything';
+  all.getCell('C2').font = { name: 'Calibri', size: 11, color: { argb: COLORS.muted } };
+  all.getCell('C2').alignment = { vertical: 'middle', indent: 1 };
+  all.mergeCells('A3:O3');
+  all.getCell('A3').value = 'Tip: use the Mode or Chapter filter arrows to build your own study set. Type A / B / C / D in "Your Answer" for instant checking.';
+  all.getCell('A3').font = { name: 'Calibri', size: 10, italic: true, color: { argb: COLORS.muted } };
+  all.getCell('A3').alignment = { vertical: 'middle', indent: 1 };
+  all.getRow(3).height = 19;
+  ALL_HEADERS.forEach((h, i) => { all.getCell(4, i + 1).value = h; });
+  styleHeaderRow(all, 4, ALL_HEADERS.length);
+  all.getCell(4, 9).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFB45309' } };
+  all.getCell(4, 10).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: COLORS.headerBg2 } };
+  let ar = 5;
+  for (const q of allQuestions) {
+    const row = all.getRow(ar);
+    row.getCell(1).value = q.mode.toUpperCase();
+    row.getCell(2).value = q.chapter + ' - ' + q.chapterTitle;
+    row.getCell(3).value = q.id;
+    row.getCell(4).value = q.text;
+    row.getCell(5).value = q.options.A || '';
+    row.getCell(6).value = q.options.B || '';
+    row.getCell(7).value = q.options.C || '';
+    row.getCell(8).value = q.options.D || '';
+    row.getCell(9).value = '';
+    row.getCell(10).value = { formula: 'IF(I' + ar + '="","",IF(UPPER(TRIM(I' + ar + '))=K' + ar + ',"✓ Correct","✗ Incorrect — answer: "&K' + ar + '))', result: '' };
+    row.getCell(11).value = q.correct;
+    row.getCell(12).value = q.answerText || '';
+    row.getCell(13).value = q.explanation || '';
+    row.getCell(14).value = q.figures.join(', ');
+    row.getCell(15).value = q.category || '';
+    row.height = estimateHeight(q);
+    for (let c = 1; c <= ALL_HEADERS.length; c++) {
+      const cell = row.getCell(c);
+      cell.border = thinBorder;
+      cell.font = { name: 'Calibri', size: 10.5, color: { argb: COLORS.text } };
+      cell.alignment = { vertical: 'top', horizontal: (c === 1 || c === 3 || c === 9 || c === 11 || c === 14) ? 'center' : 'left', wrapText: c === 2 || c === 4 || c === 5 || c === 6 || c === 7 || c === 8 || c === 10 || c === 12 || c === 13 };
+      if (c === 9) cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: COLORS.inputBg } };
+      if (c === 10) cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: COLORS.formulaBg } };
+      if (c === 11) {
+        cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: COLORS.answerBg } };
+        cell.font = { name: 'Calibri', size: 10.5, bold: true, color: { argb: 'FF047857' } };
+      }
+      if (c === 12) cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: COLORS.answerBg } };
+    }
+    ar++;
+  }
+  const lastAll = ar - 1;
+  if (lastAll >= 5) {
+    all.dataValidations.add('I5:I' + lastAll, {
+      type: 'list', allowBlank: true, formulae: ['"A,B,C,D"'],
+      showInputMessage: true, promptTitle: 'Your answer', prompt: 'Type A, B, C, or D',
+      showErrorMessage: true, errorTitle: 'Invalid answer', error: 'Enter A, B, C, or D',
+    });
+    all.autoFilter = { from: { row: 4, column: 1 }, to: { row: 4, column: ALL_HEADERS.length } };
+    try {
+      all.addConditionalFormatting({
+        ref: 'J5:J' + lastAll,
+        rules: [
+          { type: 'expression', priority: 1, formulae: ['LEFT(J5,1)="✓"'], style: { font: { bold: true, color: { argb: 'FF065F46' } }, fill: { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFD1FAE5' } } } },
+          { type: 'expression', priority: 2, formulae: ['LEFT(J5,1)="✗"'], style: { font: { bold: true, color: { argb: 'FF991B1B' } }, fill: { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFFEE2E2' } } } },
+        ],
+      });
+    } catch (e) {
+      console.warn('conditional formatting skipped for All Questions', e.message);
+    }
+  }
+
+  const buffer = await wb.xlsx.writeBuffer();
+  return Buffer.from(buffer);
 }
-summaryRows.push(['Total', allQuestions.length, '', allQuestions.filter(q => q.figures.length > 0).length]);
-summaryRows.push([]);
-summaryRows.push(['Tip: use the mode sheets (PPL / IR / CPL / Airline / C172) or the All Questions sheet. Correct answer is in column I and full answer text in column J.']);
-const wsSummary = XLSX.utils.aoa_to_sheet(summaryRows);
-wsSummary['!cols'] = [{ wch: 36 }, { wch: 12 }, { wch: 12 }, { wch: 14 }];
-XLSX.utils.book_append_sheet(wb, wsSummary, 'Summary');
-
-const HEADERS = ['ID', 'Chapter', 'Category', 'Question', 'A', 'B', 'C', 'D', 'Correct', 'Correct Answer', 'Explanation', 'Figure'];
-const questionRow = (q) => [
-  q.id,
-  q.chapter + ' - ' + q.chapterTitle,
-  q.category,
-  q.text,
-  q.options.A || '',
-  q.options.B || '',
-  q.options.C || '',
-  q.options.D || '',
-  q.correct,
-  q.answerText,
-  q.explanation,
-  q.figures.join(', '),
-];
-const addQuestionSheet = (name, qs) => {
-  const rows = [HEADERS, ...qs.map(questionRow)];
-  const ws = XLSX.utils.aoa_to_sheet(rows);
-  ws['!cols'] = [
-    { wch: 10 }, { wch: 28 }, { wch: 28 }, { wch: 60 },
-    { wch: 28 }, { wch: 28 }, { wch: 28 }, { wch: 28 },
-    { wch: 9 }, { wch: 36 }, { wch: 70 }, { wch: 10 },
-  ];
-  ws['!autofilter'] = { ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: Math.max(1, rows.length - 1), c: HEADERS.length - 1 } }) };
-  XLSX.utils.book_append_sheet(wb, ws, name);
-};
-for (const mode of MODES) addQuestionSheet(MODE_SHEETS[mode], offlineModes[mode].questions);
-const allRows = [
-  ['Mode', ...HEADERS],
-  ...allQuestions.map(q => [q.mode.toUpperCase(), ...questionRow(q)]),
-];
-const wsAll = XLSX.utils.aoa_to_sheet(allRows);
-wsAll['!cols'] = [
-  { wch: 8 }, { wch: 10 }, { wch: 28 }, { wch: 28 }, { wch: 60 },
-  { wch: 28 }, { wch: 28 }, { wch: 28 }, { wch: 28 },
-  { wch: 9 }, { wch: 36 }, { wch: 70 }, { wch: 10 },
-];
-wsAll['!autofilter'] = { ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: Math.max(1, allRows.length - 1), c: allRows[0].length - 1 } }) };
-XLSX.utils.book_append_sheet(wb, wsAll, 'All Questions');
-
-const excelBuffer = XLSX.write(wb, { type: 'buffer', bookType: 'xlsx', compression: true });
 
 // ---------- Offline app data pack ----------
 const offlineDir = path.join(root, 'public/offline');
@@ -324,13 +637,15 @@ fs.mkdirSync(path.join(root, 'exports'), { recursive: true });
 fs.mkdirSync(path.join(root, 'public/downloads'), { recursive: true });
 const xlsxPath = path.join(root, 'exports/FAA_Question_Bank.xlsx');
 const finderPath = path.join(root, 'exports/FAA_Question_Finder.html');
-fs.writeFileSync(xlsxPath, excelBuffer);
 fs.writeFileSync(finderPath, finderHtml);
-fs.copyFileSync(xlsxPath, path.join(root, 'public/downloads/FAA_Question_Bank.xlsx'));
 fs.copyFileSync(finderPath, path.join(root, 'public/downloads/FAA_Question_Finder.html'));
 
-console.log('Built FAA offline artifacts:');
-console.log('  questions:', allQuestions.length, 'across', MODES.length, 'modes');
-console.log('  offline data:', path.relative(root, path.join(offlineDir, 'questions.json')), Math.round(fs.statSync(path.join(offlineDir, 'questions.json')).size / 1024) + ' KB');
-console.log('  excel:', path.relative(root, xlsxPath), Math.round(excelBuffer.length / 1024) + ' KB');
-console.log('  finder:', path.relative(root, finderPath), Math.round(Buffer.byteLength(finderHtml) / 1024) + ' KB');
+buildExcelWorkbook().then((excelBuffer) => {
+  fs.writeFileSync(xlsxPath, excelBuffer);
+  fs.copyFileSync(xlsxPath, path.join(root, 'public/downloads/FAA_Question_Bank.xlsx'));
+  console.log('Built FAA offline artifacts:');
+  console.log('  questions:', allQuestions.length, 'across', MODES.length, 'modes');
+  console.log('  offline data:', path.relative(root, path.join(offlineDir, 'questions.json')), Math.round(fs.statSync(path.join(offlineDir, 'questions.json')).size / 1024) + ' KB');
+  console.log('  excel:', path.relative(root, xlsxPath), Math.round(excelBuffer.length / 1024) + ' KB');
+  console.log('  finder:', path.relative(root, finderPath), Math.round(Buffer.byteLength(finderHtml) / 1024) + ' KB');
+}).catch((err) => { console.error('Excel build failed:', err); process.exit(1); });
