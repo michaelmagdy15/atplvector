@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "ionic:build": "vite build && cap sync",
-    "validate:faa": "node scripts/faa/validate_faa_bank.cjs"
+    "validate:faa": "node scripts/faa/validate_faa_bank.cjs",
+    "export:faa": "node scripts/faa/export_offline_pack.cjs"
   },
   "dependencies": {
     "@capacitor/cli": "^5.7.8",
